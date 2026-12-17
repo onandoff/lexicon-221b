@@ -282,7 +282,7 @@
           <div class="w-16 h-[1px] bg-brass-500/50 mx-auto my-3"></div>
           <p class="text-xs text-parchment-200/85 leading-relaxed">
             雨夜霧都 • 紅線證據板 • Google 雲端跨裝置同步。<br/>
-            連破六宗懸案，拼湊幕後黑手《♠️ 黑桃密令》真相！
+            四大倫敦分級世界，連破懸案拼湊《♠️ 黑桃密令》真相！
           </p>
         </div>
 
@@ -296,8 +296,8 @@
             <div>紅線證據板</div>
           </div>
           <div class="bg-noir-850/90 brass-border rounded-lg py-2 px-1.5">
-            <div class="text-base mb-0.5">📥</div>
-            <div>AI 劇本擴充</div>
+            <div class="text-base mb-0.5">🌀</div>
+            <div>迴旋溫書引擎</div>
           </div>
         </div>
       </div>
@@ -329,11 +329,11 @@
       <div id="onboard-select-pane" class="flex-1 flex flex-col min-h-0">
         <div class="shrink-0 px-4 pt-3 pb-1 flex items-center justify-between">
           <button id="btn-onboard-back-login" type="button" class="px-2.5 py-1 rounded-lg bg-noir-800/90 hover:bg-noir-700 border border-brass-500/35 text-xs font-semibold text-brass-300 active:scale-95 transition">← 返回登入頁</button>
-          <span class="px-2.5 py-0.5 rounded-full bg-brass-500/20 border border-brass-400/40 text-brass-300 text-[10px] font-bold tracking-widest uppercase">CEFR A1–C2 Placement</span>
+          <span class="px-2.5 py-0.5 rounded-full bg-brass-500/20 border border-brass-400/40 text-brass-300 text-[10px] font-bold tracking-widest uppercase">4 Worlds • A1–C2</span>
         </div>
         <div class="shrink-0 px-4 pt-1 pb-2 text-center">
-          <h2 class="font-serif text-xl font-bold text-parchment-50 mt-1.5">選擇你的偵探起步等級</h2>
-          <p class="text-xs text-parchment-200/75 mt-1">定級後直接空降對應的 4 大倫敦世界地圖，隨時可自由切換！</p>
+          <h2 class="font-serif text-xl font-bold text-parchment-50 mt-1.5">選擇你的倫敦起步世界</h2>
+          <p class="text-xs text-parchment-200/75 mt-1">四大分級世界對應不同詞彙難度，進入後可隨時自由切換！</p>
         </div>
 
         <div class="shrink-0 px-4 pb-2">
@@ -348,8 +348,8 @@
         </div>
 
         <div class="px-4 pt-1 pb-1.5 flex items-center justify-between">
-          <span class="text-xs font-bold text-brass-300">或直接自選起步等級</span>
-          <span class="text-[10px] text-parchment-200/60">預設推薦 B1</span>
+          <span class="text-xs font-bold text-brass-300">或直接自選起步世界（4 大世界）</span>
+          <span class="text-[10px] text-parchment-200/60">可隨時切換</span>
         </div>
 
         <div id="onboard-level-grid" class="flex-1 overflow-y-auto noir-scroll px-4 pb-3 space-y-2"></div>
@@ -436,6 +436,10 @@
             <button id="btn-daily-spiral" type="button" class="hidden w-full rounded-xl bg-gradient-to-r from-teal-950/90 via-noir-850 to-noir-900 border border-teal-400/45 px-3 py-1.5 flex items-center justify-between gap-2 text-left active:scale-[0.98] transition">
               <span class="text-[11px] font-bold text-teal-200 flex items-center gap-1.5"><span>🌀</span><span>迴旋溫書（精選 3 題）</span></span>
               <span id="daily-spiral-hint" class="text-[10px] font-semibold text-brass-300 shrink-0">30s 特訓 ▸</span>
+            </button>
+            <button id="btn-jump-next-case" type="button" class="hidden w-full rounded-xl bg-noir-850/95 hover:bg-noir-800 border border-brass-400/50 px-3 py-1.5 flex items-center justify-between gap-2 text-left active:scale-[0.98] transition">
+              <span class="text-[11px] font-bold text-brass-300 flex items-center gap-1.5"><span>🎯</span><span id="jump-next-case-label">跳至目前進度關卡</span></span>
+              <span class="text-[10px] font-semibold text-parchment-200/80 shrink-0">定位 ▾</span>
             </button>
 
             <div class="flex items-center gap-1.5">
@@ -758,7 +762,7 @@
         </div>
 
         <div id="preview-fog-notice" class="hidden mt-2.5 rounded-lg bg-amber-900/15 border border-amber-800/35 px-2.5 py-1.5 text-[11px] font-semibold text-wax-700 relative z-10">
-          🌫️ 完成上一關即可依序點亮迷霧，或點擊下方按鈕立即跳級挑戰！
+          🔒 迷霧封鎖中：請先完成上一關，才能依序解鎖本關卡！
         </div>
 
         <div class="mt-3 relative z-10">
@@ -837,8 +841,8 @@
       <div class="w-full max-w-[390px] rounded-2xl bg-noir-850 border border-brass-500/45 p-4 shadow-2xl animate-fade-up">
         <div class="flex items-center justify-between mb-2">
           <div>
-            <h3 class="font-serif text-base font-bold text-brass-300">🎯 切換 CEFR 難度等級</h3>
-            <p class="text-[11px] text-parchment-200/65">A1–C2 各級獨立案件劇本</p>
+            <h3 class="font-serif text-base font-bold text-brass-300">🗺️ 切換倫敦難度世界</h3>
+            <p class="text-[11px] text-parchment-200/65">四大分級世界（A1–C2），各世界依序解鎖關卡</p>
           </div>
           <button id="btn-close-cefr" type="button" class="text-parchment-200/60 hover:text-white text-lg px-1">✕</button>
         </div>
@@ -2098,9 +2102,11 @@
     const DETECTIVE_RANKS = [
       { minCases: 0, title: "見習探員" },
       { minCases: 1, title: "倫敦巡查" },
-      { minCases: 3, title: "貝克街探員" },
-      { minCases: 5, title: "蘇格蘭場顧問" },
-      { minCases: 6, title: "貝克街傳奇" }
+      { minCases: 5, title: "貝克街探員" },
+      { minCases: 15, title: "霧都街區督察" },
+      { minCases: 30, title: "蘇格蘭場顧問" },
+      { minCases: 45, title: "白廳特派偵探" },
+      { minCases: 60, title: "貝克街傳奇" }
     ];
 
     const OFFICE_UPGRADES = [
@@ -2164,8 +2170,8 @@
 
     const DefaultState = () => ({
       user: null,
-      cefrLevel: "B1",
-      activeWorldId: "world-2",
+      cefrLevel: "A1",
+      activeWorldId: "world-1",
       onboarded: false,
       pounds: 25,
       solvedCaseIds: [],
@@ -2189,7 +2195,7 @@
 
     let AppState = DefaultState();
     let currentTab = "cases";
-    let selectedOnboardLevel = "B1";
+    let selectedOnboardLevel = "A1";
     let placementIdx = 0;
     let placementScore = 0;
     let activeCase = null;
@@ -2680,7 +2686,7 @@
 
     function openOnboarding(startQuiz = false) {
       showTopView("view-onboarding");
-      selectedOnboardLevel = AppState.cefrLevel || "B1";
+      selectedOnboardLevel = AppState.cefrLevel || "A1";
       if (startQuiz) startPlacementQuiz();
       else {
         document.getElementById("onboard-quiz-pane").classList.add("hidden");
@@ -2689,28 +2695,61 @@
       }
     }
 
+    function getWorldLevelLabel(world) {
+      if (!world || !Array.isArray(world.levels)) return "A1–A2";
+      return world.levels.join("–");
+    }
+
+    function getCaseLockState(caseId) {
+      const all = getAllCases();
+      const target = all.find(x => x.id === caseId);
+      if (!target) return { unlocked: false, prevCase: null, nextCase: null };
+      const worldId = getWorldIdByLevel(target.level);
+      const worldCases = getCasesForWorld(worldId);
+      const solvedSet = new Set(AppState.solvedCaseIds || []);
+      const coldSet = new Set(AppState.coldCaseIds || []);
+      const idx = worldCases.findIndex(x => x.id === caseId);
+      const firstUnsolved = worldCases.find(x => !solvedSet.has(x.id)) || null;
+      if (idx <= 0 || solvedSet.has(caseId) || coldSet.has(caseId)) {
+        return { unlocked: true, prevCase: idx > 0 ? worldCases[idx - 1] : null, nextCase: firstUnsolved };
+      }
+      const prevCase = worldCases[idx - 1];
+      const unlocked = solvedSet.has(prevCase.id);
+      return { unlocked, prevCase, nextCase: firstUnsolved };
+    }
+
     function renderOnboardLevels() {
       const grid = document.getElementById("onboard-level-grid");
-      grid.innerHTML = ["A1", "A2", "B1", "B2", "C1", "C2"].map(lv => {
-        const m = CEFR_META[lv], act = selectedOnboardLevel === lv;
+      const activeWorldId = getWorldIdByLevel(selectedOnboardLevel || "A1");
+      const activeWorld = WORLD_MAPS.find(w => w.id === activeWorldId) || WORLD_MAPS[0];
+      selectedOnboardLevel = activeWorld.levels[0];
+
+      grid.innerHTML = WORLD_MAPS.map((w, i) => {
+        const act = w.id === activeWorld.id;
+        const lvLabel = getWorldLevelLabel(w);
+        const wCases = getCasesForWorld(w.id);
+        const isRecommended = w.id === "world-1";
         return `
-          <button data-lv="${lv}" type="button" class="btn-onb-lv w-full p-3 rounded-xl border text-left flex items-center justify-between gap-2 transition active:scale-[0.98] ${
+          <button data-lv="${w.levels[0]}" data-wid="${w.id}" type="button" class="btn-onb-lv w-full p-3 rounded-xl border text-left flex items-center justify-between gap-2 transition active:scale-[0.98] ${
             act ? "bg-brass-500/20 border-brass-400" : "bg-noir-850/90 border-brass-500/20"
           }">
             <div class="flex items-center gap-3 min-w-0">
-              <span class="w-10 h-10 rounded-lg font-serif font-bold text-sm flex items-center justify-center shrink-0 ${act ? "bg-brass-400 text-noir-950" : "bg-noir-900 text-brass-300 border border-brass-500/30"}">${lv}</span>
+              <span class="w-11 h-11 rounded-lg font-serif font-bold text-xs flex flex-col items-center justify-center shrink-0 leading-tight ${act ? "bg-brass-400 text-noir-950" : "bg-noir-900 text-brass-300 border border-brass-500/30"}">
+                <span class="text-sm leading-none">${w.icon}</span>
+                <span class="text-[9px] font-mono mt-0.5">${lvLabel}</span>
+              </span>
               <div class="min-w-0">
-                <div class="flex items-center gap-1.5">
-                  <span class="text-xs font-bold text-parchment-50">${m.badge}</span>
-                  ${m.recommended ? `<span class="px-1.5 py-0.5 rounded bg-emerald-800/80 text-emerald-200 text-[9px] font-bold">推薦起點</span>` : ""}
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="text-xs font-bold text-parchment-50">W${i + 1} ${w.title}</span>
+                  ${isRecommended ? `<span class="px-1.5 py-0.5 rounded bg-emerald-800/80 text-emerald-200 text-[9px] font-bold">推薦起點</span>` : ""}
                 </div>
-                <div class="text-[11px] text-parchment-200/70 truncate mt-0.5">${m.desc}</div>
+                <div class="text-[11px] text-parchment-200/70 truncate mt-0.5">${w.subtitle} • 現有 ${wCases.length} 宗案件</div>
               </div>
             </div>
             <span class="text-xs ${act ? "text-brass-300 font-bold" : "text-parchment-200/30"}">${act ? "●" : "○"}</span>
           </button>`;
       }).join("");
-      document.getElementById("btn-confirm-onboard-level").textContent = `以 ${selectedOnboardLevel} 等級進入貝克街 221B →`;
+      document.getElementById("btn-confirm-onboard-level").textContent = `進入 ${activeWorld.icon} ${activeWorld.title} (${getWorldLevelLabel(activeWorld)}) →`;
       grid.querySelectorAll(".btn-onb-lv").forEach(b => b.addEventListener("click", () => {
         SoundEngine.playTypewriter(); selectedOnboardLevel = b.dataset.lv; renderOnboardLevels();
       }));
@@ -2747,36 +2786,38 @@
     }
 
     function renderPlacementRes() {
-      const rec = ["A2", "B1", "B2", "C1"][placementScore] || "B1";
-      const destWorld = WORLD_MAPS.find(w => w.id === getWorldIdByLevel(rec)) || WORLD_MAPS[1];
+      const rec = ["A1", "B1", "C1", "C2"][placementScore] || "A1";
+      const destWorld = WORLD_MAPS.find(w => w.id === getWorldIdByLevel(rec)) || WORLD_MAPS[0];
+      const worldLv = getWorldLevelLabel(destWorld);
       SoundEngine.playClueChime();
       document.getElementById("placement-progress").textContent = "定級完成！";
       document.getElementById("placement-question-area").innerHTML = `
         <div class="rounded-2xl bg-noir-850 brass-border p-5 text-center animate-fade-up">
           <div class="text-3xl mb-1">${destWorld.icon}</div>
-          <div class="text-xs text-brass-400 uppercase tracking-widest">推薦起步等級與空降世界</div>
-          <div class="font-serif text-4xl font-black text-brass-300 mt-1">${rec}</div>
+          <div class="text-xs text-brass-400 uppercase tracking-widest">推薦空降世界</div>
+          <div class="font-serif text-3xl font-black text-brass-300 mt-1">${worldLv}</div>
           <div class="text-sm font-bold text-parchment-50 mt-1">${destWorld.title}（${destWorld.subtitle}）</div>
           <p class="text-xs text-parchment-200/75 mt-2">答對 ${placementScore} / 3 題！將直接空降對應倫敦世界地圖，隨時可自由切換 4 大世界。</p>
         </div>`;
       const optArea = document.getElementById("placement-options-area");
       optArea.innerHTML = `
-        <button id="btn-acc-rec" type="button" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-brass-600 via-brass-500 to-brass-400 text-noir-950 font-bold text-sm shadow-lg">以 ${rec} 等級開始破案！</button>
-        <button id="btn-chg-rec" type="button" class="w-full py-2.5 rounded-xl bg-noir-800 border border-brass-500/30 text-xs font-semibold text-parchment-200">手動改選其他等級</button>`;
-      document.getElementById("btn-acc-rec").addEventListener("click", () => finishOnboarding(rec));
-      document.getElementById("btn-chg-rec").addEventListener("click", () => { selectedOnboardLevel = rec; openOnboarding(false); });
+        <button id="btn-acc-rec" type="button" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-brass-600 via-brass-500 to-brass-400 text-noir-950 font-bold text-sm shadow-lg">空降 ${destWorld.title} (${worldLv}) 開始破案！</button>
+        <button id="btn-chg-rec" type="button" class="w-full py-2.5 rounded-xl bg-noir-800 border border-brass-500/30 text-xs font-semibold text-parchment-200">手動改選其他世界</button>`;
+      document.getElementById("btn-acc-rec").addEventListener("click", () => finishOnboarding(destWorld.levels[0]));
+      document.getElementById("btn-chg-rec").addEventListener("click", () => { selectedOnboardLevel = destWorld.levels[0]; openOnboarding(false); });
     }
 
     function finishOnboarding(lv) {
-      AppState.cefrLevel = lv;
-      AppState.activeWorldId = getWorldIdByLevel(lv);
+      const wId = getWorldIdByLevel(lv);
+      const w = WORLD_MAPS.find(x => x.id === wId) || WORLD_MAPS[0];
+      AppState.cefrLevel = w.levels[0];
+      AppState.activeWorldId = w.id;
       AppState.onboarded = true;
       currentTab = "cases";
       saveState();
-      const w = WORLD_MAPS.find(x => x.id === AppState.activeWorldId) || WORLD_MAPS[1];
       SoundEngine.playClueChime();
       showMainView();
-      showToast(`已空降 ${lv} • ${w.icon} ${w.title}！`, "success");
+      showToast(`已空降 ${w.icon} ${w.title} (${getWorldLevelLabel(w)})！`, "success");
     }
 
     function renderHUD(popCoin = false) {
@@ -2785,7 +2826,8 @@
       p.textContent = `£${AppState.pounds}`;
       if (popCoin) { p.classList.remove("animate-coin"); void p.offsetWidth; p.classList.add("animate-coin"); }
       document.getElementById("hud-streak").textContent = `🔥${AppState.streak}`;
-      document.getElementById("hud-cefr").textContent = AppState.cefrLevel;
+      const hudWorld = WORLD_MAPS.find(w => w.id === AppState.activeWorldId) || WORLD_MAPS.find(w => w.id === getWorldIdByLevel(AppState.cefrLevel)) || WORLD_MAPS[0];
+      document.getElementById("hud-cefr").textContent = getWorldLevelLabel(hudWorld);
       document.getElementById("btn-toggle-accent").textContent = AppState.accent === "en-GB" ? "🇬🇧UK" : "🇺🇸US";
       document.getElementById("btn-toggle-sound").textContent = AppState.soundEnabled ? "🔊" : "🔇";
 
@@ -2938,13 +2980,35 @@
         badge.className = "hidden";
       }
 
+      const lockState = getCaseLockState(c.id);
+      const actuallyLocked = !lockState.unlocked;
       const spiralStatus = getCaseSpiralStatus(c);
       const polishBtn = document.getElementById("btn-preview-polish-case");
-      if (polishBtn) polishBtn.classList.toggle("hidden", !spiralStatus.needsPolish);
-      const startBtn = document.getElementById("btn-preview-start-case");
-      if (startBtn) startBtn.textContent = isSolved ? "重玩劇情 →" : "開展調查 →";
+      if (polishBtn) polishBtn.classList.toggle("hidden", actuallyLocked || !spiralStatus.needsPolish);
 
-      document.getElementById("preview-fog-notice").classList.toggle("hidden", !isFogLocked);
+      const fogNotice = document.getElementById("preview-fog-notice");
+      if (fogNotice) {
+        fogNotice.classList.toggle("hidden", !actuallyLocked);
+        if (actuallyLocked) {
+          const prevTitle = lockState.prevCase ? `「${lockState.prevCase.title}」` : "上一關";
+          fogNotice.textContent = `🔒 迷霧封鎖中：請先破獲上一關${prevTitle}，才能依序解鎖本關卡！`;
+        }
+      }
+
+      const startBtn = document.getElementById("btn-preview-start-case");
+      if (startBtn) {
+        if (actuallyLocked) {
+          startBtn.dataset.lockedRedirect = lockState.nextCase ? lockState.nextCase.id : "1";
+          startBtn.className = "flex-1 py-3 px-4 rounded-xl bg-noir-800 border border-noir-600 text-parchment-200/80 font-bold text-xs shadow active:scale-[0.98] transition";
+          startBtn.textContent = "🔒 前往目前解鎖關卡 →";
+        } else {
+          delete startBtn.dataset.lockedRedirect;
+          startBtn.className = "flex-1 py-3 px-4 rounded-xl bg-gradient-to-r from-noir-950 via-noir-850 to-noir-900 border border-brass-400/70 text-brass-300 font-black text-sm shadow-lg active:scale-[0.98] transition";
+          startBtn.textContent = nodeType === "review"
+            ? (isSolved ? "🌀 重玩溫書關 →" : "🌀 進入溫書測驗 →")
+            : (isSolved ? "重玩劇情 →" : "開展調查 →");
+        }
+      }
       document.getElementById("preview-vocab-chips").innerHTML = (c.vocab || []).map(v => `
         <span class="px-2.5 py-1 rounded-lg bg-noir-900 text-brass-300 font-mono text-xs font-bold shadow-xs">${v.word}</span>
       `).join("");
@@ -3159,6 +3223,15 @@
 
     function openTeaRoomReview(optionsArg = {}) {
       const mode = optionsArg.mode || "world";
+      if (mode === "review_gate" && optionsArg.caseId) {
+        const lockState = getCaseLockState(optionsArg.caseId);
+        if (!lockState.unlocked) {
+          SoundEngine.playTypewriter();
+          const prevTitle = lockState.prevCase ? `「${lockState.prevCase.title}」` : "上一關";
+          showToast(`🔒 請先破獲上一關${prevTitle}再進入本溫書關！`, "gold");
+          return;
+        }
+      }
       const questions = buildTeaReviewQuestions(AppState.activeWorldId, optionsArg);
       if (questions.length < 3) {
         showToast(mode === "spiral" ? "請先破獲至少 1 宗案件（掌握 3 個單字）再開啟迴旋特訓！" : "本世界需掌握至少 3 個單字才能開啟復習茶室！", "gold");
@@ -3193,6 +3266,13 @@
         s.awardedPounds = gateTotal;
         s.dailyCapReached = false;
         if (!AppState.solvedCaseIds.includes(s.caseId)) AppState.solvedCaseIds.push(s.caseId);
+        if (!AppState.spadeClues.includes(s.caseId)) AppState.spadeClues.push(s.caseId);
+        if (gateCase && Array.isArray(gateCase.vocab)) {
+          gateCase.vocab.forEach(v => {
+            const w = String(v.word || "").toLowerCase();
+            if (w && !AppState.masteredWords.includes(w)) AppState.masteredWords.push(w);
+          });
+        }
         if (!s.hadAnyMistake && !AppState.perfectCaseIds.includes(s.caseId)) AppState.perfectCaseIds.push(s.caseId);
         AppState.lastJustSolvedCaseId = s.caseId;
         SoundEngine.playCoin();
@@ -3231,15 +3311,26 @@
       if (s.finished) {
         document.getElementById("tea-progress").textContent = "完成 ✓";
         const isPolish = s.mode === "case";
-        const rewardHtml = s.dailyCapReached
-          ? `<div class="rounded-xl bg-noir-900/10 border border-noir-700/20 px-3 py-2 text-xs font-bold text-noir-900">☕ 今日領賞已滿，繼續純粹鍛鍊記憶力！</div>`
-          : `<div class="inline-block px-4 py-1.5 rounded-xl bg-noir-900 text-brass-300 font-serif text-xl font-black shadow">+£${s.awardedPounds} 茶室小費 <span class="text-xs font-mono opacity-80">(${AppState.teaRewardsCount}/2)</span></div>`;
+        const isReviewGate = s.mode === "review_gate";
+        const rewardHtml = isReviewGate
+          ? `<div class="inline-block px-4 py-1.5 rounded-xl bg-noir-900 text-brass-300 font-serif text-xl font-black shadow">+£${s.awardedPounds} 破案賞金</div>`
+          : (s.dailyCapReached
+            ? `<div class="rounded-xl bg-noir-900/10 border border-noir-700/20 px-3 py-2 text-xs font-bold text-noir-900">☕ 今日領賞已滿，繼續純粹鍛鍊記憶力！</div>`
+            : `<div class="inline-block px-4 py-1.5 rounded-xl bg-noir-900 text-brass-300 font-serif text-xl font-black shadow">+£${s.awardedPounds} 茶室小費 <span class="text-xs font-mono opacity-80">(${AppState.teaRewardsCount}/2)</span></div>`);
+
+        const doneIcon = isReviewGate ? "🌀✨" : (isPolish ? "🕯️✨" : "☕✨");
+        const doneTitle = isReviewGate ? "溫書關卡突破！" : (isPolish ? "本案煤氣燈擦亮完成！" : "迴旋特訓完成！");
+        const doneDesc = isReviewGate
+          ? "你已通過本階段迴旋溫書檢核，迷霧已驅散，下一宗案件已於地圖解鎖！"
+          : (isPolish
+            ? "這 3 個單字的記憶盒已成功升級，地圖上的霧氣已驅散並恢復亮金光芒！"
+            : "你已完成 3 題迴旋記憶特訓，核心單字的長期記憶盒已自動升級！");
 
         body.innerHTML = `
           <div class="parchment-card rounded-2xl p-5 text-center space-y-2.5 animate-fade-up">
-            <div class="text-4xl">${isPolish ? "🕯️✨" : "☕✨"}</div>
-            <h4 class="font-serif text-lg font-black text-noir-950">${isPolish ? "本案煤氣燈擦亮完成！" : "迴旋特訓完成！"}</h4>
-            <p class="text-xs text-noir-800 leading-relaxed">${isPolish ? "這 3 個單字的記憶盒已成功升級，地圖上的霧氣已驅散並恢復亮金光芒！" : "你已完成 3 題迴旋記憶特訓，核心單字的長期記憶盒已自動升級！"}</p>
+            <div class="text-4xl">${doneIcon}</div>
+            <h4 class="font-serif text-lg font-black text-noir-950">${doneTitle}</h4>
+            <p class="text-xs text-noir-800 leading-relaxed">${doneDesc}</p>
             ${rewardHtml}
             <button id="btn-tea-done" type="button" class="mt-2 w-full py-3 rounded-xl bg-gradient-to-r from-brass-600 to-brass-400 text-noir-950 font-black text-sm shadow active:scale-95 transition">${s.awardedPounds > 0 ? "收下英鎊，返回地圖" : "返回世界地圖"}</button>
           </div>`;
@@ -3444,8 +3535,33 @@
       const firstUnsolvedIdx = cases.findIndex(c => !solvedSet.has(c.id));
       const offsets = [0, -48, 0, 48];
 
+      const jumpBtn = document.getElementById("btn-jump-next-case");
+      const jumpLbl = document.getElementById("jump-next-case-label");
+      if (jumpBtn) {
+        const showJump = cases.length > 6 && firstUnsolvedIdx > 0;
+        jumpBtn.classList.toggle("hidden", !showJump);
+        if (showJump && jumpLbl) {
+          jumpLbl.textContent = `跳至目前進度：第 ${firstUnsolvedIdx + 1} / ${cases.length} 關`;
+        }
+      }
+
       const listEl = document.getElementById("case-list");
+      let lastDistrictKey = null;
       const nodesHtml = cases.map((c, idx) => {
+        let districtBanner = "";
+        const dKey = c.districtId || "";
+        if (dKey && dKey !== lastDistrictKey) {
+          lastDistrictKey = dKey;
+          const distMeta = (EXTERNAL_DISTRICTS || []).find(d => d.id === dKey);
+          const distTitle = distMeta ? distMeta.name : (c.district || dKey);
+          const distSub = distMeta && distMeta.subtitle ? distMeta.subtitle : "";
+          districtBanner = `
+            <div class="w-full max-w-[330px] my-1 px-3 py-1.5 rounded-xl bg-noir-900/95 border border-brass-500/45 shadow-md text-center relative z-10">
+              <div class="text-[10px] font-bold tracking-widest uppercase text-brass-400">📍 街區章節</div>
+              <div class="font-serif text-xs font-bold text-parchment-50 mt-0.5">${distTitle}</div>
+              ${distSub ? `<div class="text-[10px] text-parchment-200/65 mt-0.5">${distSub}</div>` : ""}
+            </div>`;
+        }
         const nodeType = getEffectiveNodeType(c, idx + 1);
         const isPerfect = perfectSet.has(c.id);
         const isSolved = solvedSet.has(c.id);
@@ -3498,7 +3614,7 @@
           iconChar = nodeType === "boss_review" ? "👑" : (nodeType === "review" ? "🌀" : (nodeType === "hard" ? "🔥" : "🔒"));
         }
 
-        return `
+        return `${districtBanner}
           <div class="flex flex-col items-center relative" style="transform: translateX(${dx}px);">
             ${typeBadge}
             ${topTag}
@@ -3572,11 +3688,17 @@
 `;
 
       listEl.querySelectorAll(".btn-map-node").forEach(b => b.addEventListener("click", () => {
-        if (b.dataset.mapNodeType === "review") {
-          openTeaRoomReview({ mode: "review_gate", caseId: b.dataset.mapCaseId });
+        const cid = b.dataset.mapCaseId;
+        const lockState = getCaseLockState(cid);
+        if (!lockState.unlocked) {
+          openNodePreviewModal(cid, true);
           return;
         }
-        openNodePreviewModal(b.dataset.mapCaseId, b.dataset.fogLocked === "1");
+        if (b.dataset.mapNodeType === "review") {
+          openTeaRoomReview({ mode: "review_gate", caseId: cid });
+          return;
+        }
+        openNodePreviewModal(cid, false);
       }));
       const teaBtn = document.getElementById("btn-map-tea-room");
       if (teaBtn) {
@@ -3678,6 +3800,24 @@
           </div>` + html;
       }
 
+      const externalCollected = (EXTERNAL_CASES || []).filter(c => AppState.spadeClues.includes(c.id) && c.spadeClue);
+      if (externalCollected.length > 0) {
+        html += `
+          <div class="pt-2 mt-2 border-t border-brass-500/25">
+            <div class="text-[11px] font-bold text-brass-300 mb-2">🗂️ 街區擴充檔案碎片（已收集 ${externalCollected.length} 份）</div>
+            <div class="space-y-2">
+              ${externalCollected.map(c => `
+                <div class="rounded-xl p-2.5 border bg-noir-900/90 border-brass-500/30">
+                  <div class="flex items-center justify-between text-[10px]">
+                    <span class="font-bold text-brass-300 truncate">${c.title} (${c.level})</span>
+                    <span class="text-emerald-400 shrink-0">已破譯 ✓</span>
+                  </div>
+                  <p class="text-[11px] mt-1 leading-relaxed text-parchment-100/90 font-serif">${c.spadeClue}</p>
+                </div>`).join("")}
+            </div>
+          </div>`;
+      }
+
       body.innerHTML = html;
       document.getElementById("modal-spade-wall").classList.remove("hidden");
     }
@@ -3688,6 +3828,15 @@
     function startCaseEngine(caseId, isColdRetrial = false) {
       const data = getAllCases().find(c => c.id === caseId);
       if (!data) return;
+      if (!isColdRetrial) {
+        const lockState = getCaseLockState(caseId);
+        if (!lockState.unlocked) {
+          SoundEngine.playTypewriter();
+          const prevTitle = lockState.prevCase ? `「${lockState.prevCase.title}」` : "上一關";
+          showToast(`🔒 迷霧封鎖中：請先破獲上一關${prevTitle}！`, "gold");
+          return;
+        }
+      }
       const { nodeType, rewardMultiplier } = getCaseNodeMeta(data);
       const isHardMode = nodeType === "hard" || nodeType === "boss_review";
       const maxP = AppState.upgrades.teapot ? 4 : 3;
@@ -4442,22 +4591,35 @@
 
     function openCefrModal() {
       const list = document.getElementById("modal-cefr-list");
-      list.innerHTML = ["A1", "A2", "B1", "B2", "C1", "C2"].map(lv => {
-        const m = CEFR_META[lv], act = AppState.cefrLevel === lv;
+      const activeWorldId = AppState.activeWorldId || getWorldIdByLevel(AppState.cefrLevel);
+      list.innerHTML = WORLD_MAPS.map((w, i) => {
+        const act = w.id === activeWorldId;
+        const lvLabel = getWorldLevelLabel(w);
+        const prog = getWorldProgress(w.id);
         return `
-          <button data-mlv="${lv}" type="button" class="btn-mlv w-full p-2.5 rounded-xl border text-left flex items-center justify-between gap-2 ${act ? "bg-brass-500/20 border-brass-400" : "bg-noir-900 border-brass-500/20"}">
+          <button data-wid="${w.id}" data-mlv="${w.levels[0]}" type="button" class="btn-mlv w-full p-2.5 rounded-xl border text-left flex items-center justify-between gap-2 ${act ? "bg-brass-500/20 border-brass-400" : "bg-noir-900 border-brass-500/20"}">
             <div class="flex items-center gap-2.5 min-w-0">
-              <span class="w-9 h-9 rounded-lg font-serif font-bold text-xs flex items-center justify-center shrink-0 ${act ? "bg-brass-400 text-noir-950" : "bg-noir-800 text-brass-300"}">${lv}</span>
-              <div class="min-w-0"><div class="text-xs font-bold text-parchment-50">${m.badge}</div><div class="text-[11px] text-parchment-200/65 truncate">${m.desc}</div></div>
+              <span class="w-11 h-10 rounded-lg font-serif font-bold text-xs flex flex-col items-center justify-center shrink-0 leading-tight ${act ? "bg-brass-400 text-noir-950" : "bg-noir-800 text-brass-300"}">
+                <span class="text-sm leading-none">${w.icon}</span>
+                <span class="text-[9px] font-mono mt-0.5">${lvLabel}</span>
+              </span>
+              <div class="min-w-0">
+                <div class="text-xs font-bold text-parchment-50">W${i + 1} ${w.title}</div>
+                <div class="text-[11px] text-parchment-200/65 truncate">${w.subtitle} • 進度 ${prog.solvedCases}/${prog.totalCases} 關</div>
+              </div>
             </div>
-            ${act ? `<span class="text-xs font-bold text-brass-300">目前</span>` : ""}
+            ${act ? `<span class="text-xs font-bold text-brass-300 shrink-0">目前</span>` : ""}
           </button>`;
       }).join("");
       list.querySelectorAll(".btn-mlv").forEach(b => b.addEventListener("click", () => {
-        SoundEngine.playTypewriter(); AppState.cefrLevel = b.dataset.mlv; AppState.activeWorldId = getWorldIdByLevel(b.dataset.mlv); saveState();
+        const w = WORLD_MAPS.find(x => x.id === b.dataset.wid) || WORLD_MAPS[0];
+        SoundEngine.playTypewriter();
+        AppState.activeWorldId = w.id;
+        AppState.cefrLevel = w.levels[0];
+        saveState();
         document.getElementById("modal-cefr").classList.add("hidden");
         renderHUD(); if (currentTab === "cases") renderCaseBoard();
-        showToast(`已切換至 ${AppState.cefrLevel}`, "gold");
+        showToast(`已切換至 ${w.icon} ${w.title} (${getWorldLevelLabel(w)})`, "gold");
       }));
       document.getElementById("modal-cefr").classList.remove("hidden");
     }
@@ -4590,13 +4752,40 @@
         document.getElementById("modal-node-preview").classList.add("hidden");
         openTeaRoomReview({ mode: "case", caseId: cid });
       });
-      document.getElementById("btn-preview-start-case").addEventListener("click", () => {
+      document.getElementById("btn-preview-start-case").addEventListener("click", (e) => {
         if (!previewCaseId) return;
+        const btn = e.currentTarget;
         document.getElementById("modal-node-preview").classList.add("hidden");
+        if (btn.dataset.lockedRedirect) {
+          SoundEngine.playTypewriter();
+          const nextLamp = document.querySelector('#case-list [data-is-next="1"]');
+          if (nextLamp) {
+            try { nextLamp.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (err) {}
+            showToast("🎯 已為你定位到目前可挑戰的最新關卡！", "gold");
+          } else {
+            showToast("🔒 請先依序破獲前置關卡！", "gold");
+          }
+          return;
+        }
+        const targetCase = getAllCases().find(x => x.id === previewCaseId);
+        if (targetCase && getCaseNodeMeta(targetCase).nodeType === "review") {
+          openTeaRoomReview({ mode: "review_gate", caseId: previewCaseId });
+          return;
+        }
         SoundEngine.playPageTurn();
         startCaseEngine(previewCaseId, false);
         if (activeCase && activeCase.data.vocab[0]) SpeechEngine.speak(activeCase.data.vocab[0].word);
       });
+      const jumpNextBtn = document.getElementById("btn-jump-next-case");
+      if (jumpNextBtn) {
+        jumpNextBtn.addEventListener("click", () => {
+          SoundEngine.playTypewriter();
+          const nextLamp = document.querySelector('#case-list [data-is-next="1"]');
+          if (nextLamp) {
+            try { nextLamp.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (err) {}
+          }
+        });
+      }
       document.getElementById("btn-daily-spiral").addEventListener("click", () => {
         openTeaRoomReview({ mode: "spiral" });
       });
@@ -4639,7 +4828,8 @@
           profModeEl.className = "text-parchment-200/80 font-semibold";
           profModeEl.textContent = "本機 Guest 存檔";
         }
-        document.getElementById("prof-cefr").textContent = `${AppState.cefrLevel} (${CEFR_META[AppState.cefrLevel].badge})`;
+        const profWorld = WORLD_MAPS.find(w => w.id === AppState.activeWorldId) || WORLD_MAPS.find(w => w.id === getWorldIdByLevel(AppState.cefrLevel)) || WORLD_MAPS[0];
+        document.getElementById("prof-cefr").textContent = `${getWorldLevelLabel(profWorld)} (${profWorld.title})`;
         document.getElementById("prof-spades").textContent = `${builtInSpades} / ${BUILTIN_CASES.length}`;
         document.getElementById("prof-cases").textContent = `${AppState.solvedCaseIds.length} 宗`;
         const isGoogleAccount = Boolean(AppState.user && AppState.user.uid);
