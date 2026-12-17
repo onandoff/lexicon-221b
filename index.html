@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>221B Lexicon 倫敦詞彙偵探社 v4.5 — 正式發布版</title>
+  <title>221B Lexicon 倫敦詞彙偵探社 v5.5 迴旋溫書版</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <!-- Firebase Compat SDKs (App, Auth, Firestore) for Single-File Production Hosting -->
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
@@ -276,7 +276,7 @@
           <div class="absolute top-2 right-2 w-2 h-2 rounded-full bg-brass-500/70"></div>
           <div class="absolute bottom-2 left-2 w-2 h-2 rounded-full bg-brass-500/70"></div>
           <div class="absolute bottom-2 right-2 w-2 h-2 rounded-full bg-brass-500/70"></div>
-          <p class="text-[11px] tracking-[0.2em] uppercase text-brass-400 font-semibold">Baker Street • v4.5 Cloud Edition</p>
+          <p class="text-[11px] tracking-[0.2em] uppercase text-brass-400 font-semibold">Baker Street • v5.5 迴旋溫書版</p>
           <h1 class="font-serif text-2xl font-bold text-parchment-50 mt-1 tracking-wide">221B Lexicon</h1>
           <p class="font-serif text-base text-brass-300 mt-0.5">倫敦詞彙偵探社</p>
           <div class="w-16 h-[1px] bg-brass-500/50 mx-auto my-3"></div>
@@ -2195,9 +2195,77 @@
     let activeCase = null;
     let typewriterTimers = [];
 
+    let EXTERNAL_CASES = [];
+    let EXTERNAL_DISTRICTS = [];
+
+    async function loadExternalPacks() {
+      try {
+        const res = await fetch("./data/manifest.json", { cache: "no-cache" });
+        if (!res || !res.ok) return;
+        const manifest = await res.json();
+        const packs = Array.isArray(manifest && manifest.packs) ? manifest.packs : [];
+        const seenCaseIds = new Set(EXTERNAL_CASES.map(c => c && c.id).filter(Boolean));
+        const seenDistrictIds = new Set(EXTERNAL_DISTRICTS.map(d => d && d.id).filter(Boolean));
+
+        for (const packEntry of packs) {
+          const packName = typeof packEntry === "string"
+            ? packEntry
+            : (packEntry && (packEntry.file || packEntry.path || packEntry.name));
+          if (!packName) continue;
+          try {
+            const pRes = await fetch("./data/" + packName, { cache: "no-cache" });
+            if (!pRes || !pRes.ok) continue;
+            const pack = await pRes.json();
+            if (!pack || typeof pack !== "object") continue;
+
+            if (Array.isArray(pack.cases)) {
+              for (const c of pack.cases) {
+                if (!c || !c.id || seenCaseIds.has(c.id)) continue;
+                seenCaseIds.add(c.id);
+                EXTERNAL_CASES.push(c);
+              }
+            }
+            if (Array.isArray(pack.districts)) {
+              for (const d of pack.districts) {
+                if (!d) continue;
+                if (d.id && seenDistrictIds.has(d.id)) continue;
+                if (d.id) seenDistrictIds.add(d.id);
+                EXTERNAL_DISTRICTS.push(d);
+              }
+            } else if (pack.district && typeof pack.district === "object") {
+              const d = pack.district;
+              if (!d.id || !seenDistrictIds.has(d.id)) {
+                if (d.id) seenDistrictIds.add(d.id);
+                EXTERNAL_DISTRICTS.push(d);
+              }
+            }
+            if (pack.miniDictAdditions && typeof pack.miniDictAdditions === "object") {
+              Object.assign(MINI_DICT, pack.miniDictAdditions);
+            }
+          } catch (e) {
+            // Silently ignore single pack load error
+          }
+        }
+      } catch (e) {
+        // Silently fallback to BUILTIN_CASES
+      }
+    }
+
+    const ExternalCaseLoader = {
+      loadExternalPacks
+    };
+
     function getAllCases() {
       const custom = Array.isArray(AppState.customCases) ? AppState.customCases : [];
-      return [...BUILTIN_CASES, ...custom];
+      const merged = [...BUILTIN_CASES, ...EXTERNAL_CASES, ...custom];
+      const seen = new Set();
+      const result = [];
+      for (const c of merged) {
+        if (!c || !c.id || seen.has(c.id)) continue;
+        seen.add(c.id);
+        result.push(c);
+      }
+      return result;
     }
 
     function getWorldIdByLevel(level) {
@@ -3498,11 +3566,7 @@
             })()}
           </div>
         </div>
-        <div class="pt-2 pb-1">
-          <button id="btn-open-importer" type="button" class="w-full py-3 px-4 rounded-2xl bg-noir-950/85 hover:bg-noir-850 border border-dashed border-brass-500/45 text-brass-300 text-xs font-bold flex items-center justify-center gap-2 active:scale-[0.98] transition">
-            <span>📥</span><span>AI 劇本工廠：匯入新案件（自動加入對應世界地圖 • ${(AppState.customCases || []).length} 宗自訂）</span>
-          </button>
-        </div>`;
+`;
 
       listEl.querySelectorAll(".btn-map-node").forEach(b => b.addEventListener("click", () => {
         if (b.dataset.mapNodeType === "review") {
@@ -3522,10 +3586,6 @@
           openTeaRoomReview();
         });
       }
-      document.getElementById("btn-open-importer").addEventListener("click", () => {
-        SoundEngine.playPageTurn();
-        document.getElementById("modal-importer").classList.remove("hidden");
-      });
 
       requestAnimationFrame(() => {
         drawGaslampMapPaths();
@@ -4685,6 +4745,7 @@
       SpeechEngine.init();
       wireEvents();
 
+      const externalPacksPromise = loadExternalPacks();
       const redirectUser = await CloudSync.handleRedirectResult();
       if (redirectUser) {
         await completeLogin(redirectUser);
@@ -4695,6 +4756,13 @@
       } else {
         updateStreak();
         showMainView();
+      }
+
+      await externalPacksPromise;
+      const mainViewEl = document.getElementById("view-main");
+      if (mainViewEl && !mainViewEl.classList.contains("hidden") && currentTab === "cases") {
+        renderHUD();
+        renderCaseBoard();
       }
 
       CloudSync.onAuthStateChanged(async (fbUser) => {
