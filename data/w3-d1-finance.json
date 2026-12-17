@@ -1,0 +1,330 @@
+{
+  "district": {
+    "id": "w3-d1-finance",
+    "worldId": "world-3",
+    "title": "金融與商業詐騙區",
+    "topicTag": "IELTS Finance & Economy"
+  },
+  "cases": [
+    {
+      "id": "case-c1-fin-01",
+      "level": "C1",
+      "districtId": "w3-d1-finance",
+      "title": "《倫敦證交所內線交易案》",
+      "district": "金融城 • 皇家證券交易所",
+      "summary": "一宗機密併購案曝光前夕，航運股突然異常暴漲，匿名電報亭流出巨額拋單。",
+      "reward": 75,
+      "spadeClue": "金融暗號 #1：「內線電報的加密前綴是 ♠️-FIN，黑桃組織正在操縱倫敦股市。」",
+      "vocab": [
+        {
+          "word": "lucrative",
+          "ipa": "/ˈluː.krə.tɪv/",
+          "pos": "adj.",
+          "zh": "有利可圖的；賺大錢的",
+          "synonym": "profitable",
+          "family": ["lucratively", "lucrativeness"],
+          "tip": "IELTS 商業與經濟話題必考高分詞，比 profitable 更具書面質感。",
+          "briefExample": "The leaked merger promised a lucrative return for early investors.",
+          "formalExample": "Renewable energy has evolved into an increasingly lucrative sector for institutional investors.",
+          "casualExample": "Turning his vintage watch hobby into a side business turned out to be surprisingly lucrative."
+        },
+        {
+          "word": "scrutinize",
+          "ipa": "/ˈskruː.tɪ.naɪz/",
+          "pos": "v.",
+          "zh": "仔細審查；嚴格檢視",
+          "synonym": "examine closely",
+          "family": ["scrutiny", "scrutinized", "scrutinizing"],
+          "tip": "比 check / look at 高級得多，形容監管機構或偵探「逐字逐句嚴密核查」。",
+          "briefExample": "Regulators arrived early to scrutinize the abnormal stock surge.",
+          "formalExample": "Financial watchdogs must scrutinize corporate mergers to prevent monopolistic practices.",
+          "casualExample": "Stop scrutinizing the restaurant bill—we already split it evenly!"
+        },
+        {
+          "word": "plausible",
+          "ipa": "/ˈplɔː.zə.bəl/",
+          "pos": "adj.",
+          "zh": "看似合理的；貌似可信的",
+          "synonym": "believable",
+          "family": ["plausibility", "plausibly", "implausible"],
+          "tip": "推理與 IELTS 閱讀高頻詞！指某個藉口或推論「聽起來很像真的，但未必屬實」。",
+          "briefExample": "The director offered a plausible excuse for the sudden price jump.",
+          "formalExample": "While the economic forecast appears plausible, it overlooks potential supply chain disruptions.",
+          "casualExample": "He gave a pretty plausible excuse for missing the train, so I let it slide."
+        }
+      ],
+      "timeline": [
+        {
+          "id": "c1f1-e1",
+          "order": 1,
+          "timeTag": "09:00 AM",
+          "text": "First, regulators began to scrutinize the shipping firm's sudden stock surge right after a lucrative merger leaked."
+        },
+        {
+          "id": "c1f1-e2",
+          "order": 2,
+          "timeTag": "10:30 AM",
+          "text": "Shortly thereafter, an anonymous broker dumped ten thousand shares from a private telegraph booth."
+        },
+        {
+          "id": "c1f1-e3",
+          "order": 3,
+          "timeTag": "12:00 PM",
+          "text": "Finally, the company's director offered a plausible explanation claiming the market rally was purely seasonal."
+        }
+      ],
+      "suspects": [
+        {
+          "name": "格蘭特 Grant",
+          "role": "券商首席分析師",
+          "avatar": "gentleman",
+          "statement1": "I spent the entire morning advising private clients on railway bonds.",
+          "hiddenStatement2": "Authorities didn't even scrutinize the shipping stock until late afternoon—nobody noticed any lucrative merger leak at nine o'clock!"
+        },
+        {
+          "name": "維多利亞 Victoria",
+          "role": "海運公司董事",
+          "avatar": "lady",
+          "statement1": "Market swings happen every week in the City of London.",
+          "hiddenStatement2": "At noon, I simply gave reporters a plausible explanation about seasonal cargo demand."
+        },
+        {
+          "name": "霍爾稽核員 Hall",
+          "role": "交易所稽核員",
+          "avatar": "inspector",
+          "statement1": "Our compliance desk flagged unusual trading volume right after the opening bell.",
+          "hiddenStatement2": "By half past ten, we traced a massive sell order to an anonymous telegraph booth."
+        }
+      ],
+      "solution": {
+        "guiltyIndex": 0,
+        "contradictingEventId": "c1f1-e1",
+        "confessionEn": "Blast it! I traded on Mr. Spade's lucrative merger tip before the regulators could scrutinize my desk!",
+        "confessionZh": "該死！我是趁監管機構還沒嚴查（scrutinize）我之前，靠黑桃先生給的豐厚（lucrative）併購內幕搶先交易的！",
+        "explanationZh": "格蘭特在追問下撒謊稱「當局直到傍晚才開始審查（scrutinize）股價、九點根本沒人發現有利可圖的（lucrative）併購外洩」，直接與時間線①「早上九點監管機構已開始嚴查該次併購外洩引發的股價暴漲」正面矛盾！"
+      }
+    },
+    {
+      "id": "case-c1-fin-02",
+      "level": "C1",
+      "districtId": "w3-d1-finance",
+      "title": "《泰晤士海運保險詐領案》",
+      "district": "泰晤士碼頭 • 海事保險公會",
+      "summary": "一艘投保天價的貨輪在風暴夜沉沒，但打撈上來的船艙卻異常空蕩。",
+      "reward": 80,
+      "spadeClue": "金融暗號 #2：「理賠金沒有流向船主，而是全數匯入了黑桃先生的離岸帳戶。」",
+      "vocab": [
+        {
+          "word": "mitigate",
+          "ipa": "/ˈmɪt.ɪ.ɡeɪt/",
+          "pos": "v.",
+          "zh": "減輕；緩和（傷害或風險）",
+          "synonym": "alleviate",
+          "family": ["mitigation", "mitigated", "mitigating"],
+          "tip": "IELTS Writing Task 2 萬用高分動詞！常搭配 mitigate risks / damage / flooding。",
+          "briefExample": "Crew members tried to mitigate the flooding before the ship went down.",
+          "formalExample": "Governments must invest in coastal barriers to mitigate the impact of rising sea levels.",
+          "casualExample": "Bringing extra snacks really helped mitigate the stress of that four-hour flight delay."
+        },
+        {
+          "word": "ambiguous",
+          "ipa": "/æmˈbɪɡ.ju.əs/",
+          "pos": "adj.",
+          "zh": "含糊不清的；模稜兩可的",
+          "synonym": "unclear",
+          "family": ["ambiguity", "ambiguously", "unambiguous"],
+          "tip": "詞根 ambi-（兩邊）= 兩邊都說得通、刻意寫得含糊讓人抓不到把柄。",
+          "briefExample": "The captain signed an ambiguous cargo manifest with missing serial numbers.",
+          "formalExample": "Legal contracts should avoid ambiguous phrasing that could trigger costly disputes.",
+          "casualExample": "His text message was super ambiguous—I still don't know if he's coming tonight."
+        },
+        {
+          "word": "allege",
+          "ipa": "/əˈledʒ/",
+          "pos": "v.",
+          "zh": "聲稱；指控（尚未經法庭證實）",
+          "synonym": "claim",
+          "family": ["allegation", "alleged", "allegedly"],
+          "tip": "新聞與法律英文超高頻字！用於「檢方或調查員指控某人違法」。",
+          "briefExample": "Port insurers began to allege deliberate fraud after inspecting the hull.",
+          "formalExample": "Whistleblowers allege that the corporation concealed safety violations for over a decade.",
+          "casualExample": "Are you seriously alleging that I ate your leftover scones without asking?"
+        }
+      ],
+      "timeline": [
+        {
+          "id": "c1f2-e1",
+          "order": 1,
+          "timeTag": "02:00 PM",
+          "text": "Prior to the storm, the captain signed an ambiguous cargo manifest that hid how lucrative the insured shipment was."
+        },
+        {
+          "id": "c1f2-e2",
+          "order": 2,
+          "timeTag": "05:15 PM",
+          "text": "Later that afternoon, crew members worked to mitigate the flooding, yet the empty hull still sank near the docks."
+        },
+        {
+          "id": "c1f2-e3",
+          "order": 3,
+          "timeTag": "08:00 PM",
+          "text": "Subsequently, port insurers arrived to scrutinize the wreckage and began to allege deliberate insurance fraud."
+        }
+      ],
+      "suspects": [
+        {
+          "name": "摩根船長 Morgan",
+          "role": "貨輪船長",
+          "avatar": "baron",
+          "statement1": "I have sailed the Thames for twenty years without losing a single vessel.",
+          "hiddenStatement2": "Yes, my cargo manifest looked somewhat ambiguous, because the shipping agent rushed me before the storm."
+        },
+        {
+          "name": "艾瑪 Emma",
+          "role": "貨輪輪機長",
+          "avatar": "lady",
+          "statement1": "Water poured into the lower deck far faster than our pumps could handle.",
+          "hiddenStatement2": "We did everything possible to mitigate the flooding, though the cargo hold felt strangely light."
+        },
+        {
+          "name": "貝克理算師 Baker",
+          "role": "海事保險代理人",
+          "avatar": "villain",
+          "statement1": "Maritime tragedies are tragic, which is why our firm processes claims promptly.",
+          "hiddenStatement2": "Nobody dared to allege insurance fraud at eight o'clock! The port insurers approved our claim immediately and refused to scrutinize the wreckage!"
+        }
+      ],
+      "solution": {
+        "guiltyIndex": 2,
+        "contradictingEventId": "c1f2-e3",
+        "confessionEn": "Fine! I approved the payout for Mr. Spade's empty ship before anyone could allege fraud!",
+        "confessionZh": "好吧！是我趁沒人指控（allege）詐保前，幫黑桃先生的空船火速批了天價理賠！",
+        "explanationZh": "貝克理算師撒謊稱「八點時沒人敢指控（allege）詐保、保險公會直接批准理賠且拒絕審查（scrutinize）殘骸」，直接與時間線③「海事保險員隨後到場嚴查殘骸並指控蓄意詐保」矛盾！（同時完成上一案 lucrative / scrutinize 的跨案回馬槍複習！）"
+      }
+    },
+    {
+      "id": "case-c1-fin-boss",
+      "level": "C1",
+      "districtId": "w3-d1-finance",
+      "title": "《♠️ 金融城黑桃洗錢終局》",
+      "district": "英格蘭銀行 • 地下金庫（區域 Boss 案）",
+      "summary": "金融城三間空殼銀行一夜轉移史無前例的黃金債券，幕後黑手竟直指銀行高層。",
+      "reward": 110,
+      "spadeClue": "金融區終極密令：「你毀了我的金融城洗錢網，但白廳的棋局才剛開始。—— ♠️ 黑桃先生」",
+      "vocab": [
+        {
+          "word": "implicate",
+          "ipa": "/ˈɪm.plɪ.keɪt/",
+          "pos": "v.",
+          "zh": "牽連；證明……涉案",
+          "synonym": "incriminate",
+          "family": ["implication", "implicated", "implicating"],
+          "tip": "偵探與 IELTS 法律／社會話題王牌字！指某項證據「把某人拖下水、證明其涉案」。",
+          "briefExample": "The secret ledger helped implicate the deputy governor in the laundering ring.",
+          "formalExample": "Newly declassified emails appear to implicate senior executives in the accounting scandal.",
+          "casualExample": "Don't implicate me in your prank—I wasn't even in the office yesterday!"
+        },
+        {
+          "word": "unprecedented",
+          "ipa": "/ʌnˈpres.ɪ.den.tɪd/",
+          "pos": "adj.",
+          "zh": "史無前例的；空前的",
+          "synonym": "unparalleled",
+          "family": ["precedent", "unprecedentedly"],
+          "tip": "IELTS 寫作開頭段最愛用的高分詞：un-（無）+ precedent（先例）= 前所未見。",
+          "briefExample": "An unprecedented transfer of gold bonds drained three shell banks overnight.",
+          "formalExample": "The digital era has created unprecedented opportunities for cross-border collaboration.",
+          "casualExample": "We had an unprecedented amount of sunshine in London this week—it actually didn't rain!"
+        },
+        {
+          "word": "elusive",
+          "ipa": "/iˈluː.sɪv/",
+          "pos": "adj.",
+          "zh": "難以捉摸的；行蹤飄忽的",
+          "synonym": "hard to catch",
+          "family": ["elusively", "elusiveness", "elude"],
+          "tip": "形容嫌犯「神出鬼沒抓不到」，或形容目標／答案「難以捉摸」。",
+          "briefExample": "The elusive mastermind vanished down the foggy Thames by riverboat.",
+          "formalExample": "Despite decades of diplomatic summits, a binding global consensus remains elusive.",
+          "casualExample": "A good night's sleep has been pretty elusive ever since I started drinking evening espresso."
+        }
+      ],
+      "timeline": [
+        {
+          "id": "c1f3-e1",
+          "order": 1,
+          "timeTag": "09:00 PM",
+          "text": "Before midnight, an unprecedented transfer of gold bonds moved through three shell banks using ambiguous accounts."
+        },
+        {
+          "id": "c1f3-e2",
+          "order": 2,
+          "timeTag": "10:20 PM",
+          "text": "Minutes later, a secret ledger surfaced that directly helped implicate the deputy governor in Mr. Spade's network."
+        },
+        {
+          "id": "c1f3-e3",
+          "order": 3,
+          "timeTag": "11:45 PM",
+          "text": "Ultimately, the elusive mastermind escaped by riverboat despite a plausible attempt by guards to mitigate the security breach."
+        }
+      ],
+      "suspects": [
+        {
+          "name": "史密斯副總裁 Smith",
+          "role": "銀行副總裁",
+          "avatar": "baron",
+          "statement1": "I have defended the honour of London's banking system for thirty years.",
+          "hiddenStatement2": "That secret ledger doesn't implicate me in the slightest! My name never appeared on any document linked to Mr. Spade's network!"
+        },
+        {
+          "name": "克拉克書記 Clark",
+          "role": "金庫首席審計員",
+          "avatar": "scholar",
+          "statement1": "The clearing house alarms tripped right after nine o'clock.",
+          "hiddenStatement2": "I witnessed an unprecedented transfer moving through three ambiguous shell accounts before midnight."
+        },
+        {
+          "name": "莉莉絲 Lilith",
+          "role": "泰晤士碼頭線人",
+          "avatar": "lady",
+          "statement1": "I keep watch by the foggy pier for Scotland Yard whenever alarms sound.",
+          "hiddenStatement2": "Just before midnight, I saw an elusive figure board a fast riverboat while guards rushed to mitigate the breach."
+        }
+      ],
+      "solution": {
+        "guiltyIndex": 0,
+        "contradictingEventId": "c1f3-e2",
+        "confessionEn": "Enough! Yes, the ledger implicates me—Mr. Spade offered an unprecedented fortune to open the vault!",
+        "confessionZh": "夠了！沒錯，那本帳冊確實牽連（implicate）到我——黑桃先生開出史無前例（unprecedented）的天價要我打開金庫！",
+        "explanationZh": "史密斯副總裁矢口否認帳冊與自己有關、稱絕不可能牽連（implicate）到他，直接與時間線②「數分鐘後浮現的秘密帳冊直接證明副總裁涉入黑桃組織網絡」矛盾！（本 Boss 案同時回馬槍重溫了 ambiguous、plausible 與 mitigate！）"
+      }
+    }
+  ],
+  "miniDictAdditions": {
+    "regulators": { "pos": "n.", "zh": "監管機構" },
+    "surge": { "pos": "n.", "zh": "暴漲；激增" },
+    "merger": { "pos": "n.", "zh": "企業併購" },
+    "leaked": { "pos": "v.", "zh": "外洩；走漏風聲" },
+    "anonymous": { "pos": "adj.", "zh": "匿名的" },
+    "broker": { "pos": "n.", "zh": "證券經紀人" },
+    "dumped": { "pos": "v.", "zh": "大量拋售" },
+    "shares": { "pos": "n.", "zh": "股票；股份" },
+    "rally": { "pos": "n.", "zh": "（股市）強勁反彈" },
+    "seasonal": { "pos": "adj.", "zh": "季節性的" },
+    "manifest": { "pos": "n.", "zh": "貨物艙單" },
+    "insured": { "pos": "adj.", "zh": "已投保的" },
+    "shipment": { "pos": "n.", "zh": "裝運貨物" },
+    "flooding": { "pos": "n.", "zh": "進水；淹水" },
+    "hull": { "pos": "n.", "zh": "船體；船身" },
+    "wreckage": { "pos": "n.", "zh": "殘骸；失事船體" },
+    "fraud": { "pos": "n.", "zh": "詐欺；詐騙" },
+    "bonds": { "pos": "n.", "zh": "債券" },
+    "shell": { "pos": "n.", "zh": "空殼（shell bank 空殼銀行）" },
+    "surfaced": { "pos": "v.", "zh": "浮出水面；曝光" },
+    "deputy": { "pos": "n.", "zh": "副手；副職" },
+    "governor": { "pos": "n.", "zh": "總裁；行長" },
+    "mastermind": { "pos": "n.", "zh": "幕後主腦" },
+    "breach": { "pos": "n.", "zh": "缺口；違規突破" }
+  }
+}
