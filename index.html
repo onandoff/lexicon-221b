@@ -2277,9 +2277,12 @@
     function getCasesForWorld(worldId) {
       const world = WORLD_MAPS.find(w => w.id === worldId);
       if (!world) return [];
-      return getAllCases()
-        .filter(c => world.levels.includes(String(c.level || "").toUpperCase()))
+      const matching = getAllCases().filter(c => world.levels.includes(String(c.level || "").toUpperCase()));
+      const builtinOrFlat = matching
+        .filter(c => !c.districtId)
         .sort((a, b) => CEFR_ORDER.indexOf(String(a.level || "").toUpperCase()) - CEFR_ORDER.indexOf(String(b.level || "").toUpperCase()));
+      const districted = matching.filter(c => Boolean(c.districtId));
+      return [...builtinOrFlat, ...districted];
     }
 
     function getEffectiveNodeType(caseObj, oneBasedIdx = 1) {
@@ -4759,10 +4762,12 @@
       }
 
       await externalPacksPromise;
+      backfillMasteredWordsFromSolved();
       const mainViewEl = document.getElementById("view-main");
-      if (mainViewEl && !mainViewEl.classList.contains("hidden") && currentTab === "cases") {
+      if (mainViewEl && !mainViewEl.classList.contains("hidden")) {
         renderHUD();
-        renderCaseBoard();
+        if (currentTab === "cases") renderCaseBoard();
+        else if (currentTab === "cold") renderColdCases();
       }
 
       CloudSync.onAuthStateChanged(async (fbUser) => {
