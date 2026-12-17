@@ -753,6 +753,10 @@
 
         <p id="preview-summary" class="text-xs text-noir-900 leading-relaxed mt-2 relative z-10"></p>
 
+        <div id="preview-hard-notice" class="hidden mt-2.5 rounded-lg bg-wax-700/15 border border-wax-600/40 px-2.5 py-1.5 text-[11px] font-bold text-wax-700 relative z-10">
+          🔥 難關模式：本次調查不觸發懷錶自動鎖定，破案賞金加成！
+        </div>
+
         <div id="preview-fog-notice" class="hidden mt-2.5 rounded-lg bg-amber-900/15 border border-amber-800/35 px-2.5 py-1.5 text-[11px] font-semibold text-wax-700 relative z-10">
           🌫️ 完成上一關即可依序點亮迷霧，或點擊下方按鈕立即跳級挑戰！
         </div>
@@ -2210,6 +2214,28 @@
         .sort((a, b) => CEFR_ORDER.indexOf(String(a.level || "").toUpperCase()) - CEFR_ORDER.indexOf(String(b.level || "").toUpperCase()));
     }
 
+    function getEffectiveNodeType(caseObj, oneBasedIdx = 1) {
+      if (caseObj && ["normal", "hard", "review", "boss_review"].includes(caseObj.nodeType)) {
+        return caseObj.nodeType;
+      }
+      const n = Number(oneBasedIdx) || 1;
+      if (n % 15 === 0) return "boss_review";
+      if (n % 5 === 0) return "review";
+      if (n % 3 === 0) return "hard";
+      return "normal";
+    }
+
+    function getCaseNodeMeta(caseObj) {
+      if (!caseObj) return { nodeType: "normal", oneBasedIdx: 1, rewardMultiplier: 1, worldCases: [], idx0: -1 };
+      const worldId = getWorldIdByLevel(caseObj.level);
+      const worldCases = getCasesForWorld(worldId);
+      const idx0 = worldCases.findIndex(x => x.id === caseObj.id);
+      const oneBasedIdx = idx0 >= 0 ? idx0 + 1 : 1;
+      const nodeType = getEffectiveNodeType(caseObj, oneBasedIdx);
+      const rewardMultiplier = nodeType === "boss_review" ? 2 : (nodeType === "hard" ? 1.5 : 1);
+      return { nodeType, oneBasedIdx, rewardMultiplier, worldCases, idx0 };
+    }
+
     function getWorldProgress(worldId) {
       const cases = getCasesForWorld(worldId);
       const totalCases = cases.length;
@@ -2808,15 +2834,27 @@
       previewCaseId = c.id;
       SoundEngine.playPageTurn();
 
-      const reward = AppState.upgrades.teapot ? Math.round(c.reward * 1.25) : c.reward;
+      const { nodeType, rewardMultiplier } = getCaseNodeMeta(c);
+      const isHardMode = nodeType === "hard" || nodeType === "boss_review";
+      const baseWithMult = Math.round(c.reward * rewardMultiplier);
+      const reward = AppState.upgrades.teapot ? Math.round(baseWithMult * 1.25) : baseWithMult;
       const isPerfect = (AppState.perfectCaseIds || []).includes(c.id);
       const isSolved = (AppState.solvedCaseIds || []).includes(c.id);
 
-      document.getElementById("preview-cefr").textContent = c.level;
+      document.getElementById("preview-cefr").textContent = nodeType === "boss_review"
+        ? `${c.level} • 👑 BOSS 2×£`
+        : (nodeType === "hard" ? `${c.level} • 🔥 難關 1.5×£` : c.level);
       document.getElementById("preview-district").textContent = c.district || "倫敦霧區";
       document.getElementById("preview-title").textContent = c.title;
       document.getElementById("preview-summary").textContent = c.summary;
       document.getElementById("preview-reward").textContent = `£${reward}`;
+      const hardNotice = document.getElementById("preview-hard-notice");
+      if (hardNotice) {
+        hardNotice.classList.toggle("hidden", !isHardMode);
+        hardNotice.textContent = nodeType === "boss_review"
+          ? "👑 終極溫書難關：本次調查不觸發懷錶自動鎖定，破案賞金 2× 加成！"
+          : "🔥 難關模式：本次調查不觸發懷錶自動鎖定，破案賞金 1.5× 加成！";
+      }
 
       const badge = document.getElementById("preview-status-badge");
       if (isPerfect) {
@@ -2971,6 +3009,24 @@
         if (targetCase && Array.isArray(targetCase.vocab)) {
           chosen = targetCase.vocab.slice(0, 3);
         }
+      } else if (mode === "review_gate" && targetCaseId) {
+        const targetCase = allCases.find(c => c.id === targetCaseId);
+        const meta = getCaseNodeMeta(targetCase);
+        const startIdx = Math.max(0, meta.idx0 - 4);
+        const prevCases = meta.idx0 > 0 ? meta.worldCases.slice(startIdx, meta.idx0) : [];
+        const gatePool = [];
+        const seenGate = new Set();
+        prevCases.forEach(pc => (pc.vocab || []).forEach(v => {
+          const lower = String(v.word || "").toLowerCase();
+          if (lower && !seenGate.has(lower)) { seenGate.add(lower); gatePool.push(v); }
+        }));
+        if (gatePool.length < 3 && targetCase && Array.isArray(targetCase.vocab)) {
+          targetCase.vocab.forEach(v => {
+            const lower = String(v.word || "").toLowerCase();
+            if (lower && !seenGate.has(lower)) { seenGate.add(lower); gatePool.push(v); }
+          });
+        }
+        chosen = shuffle(gatePool).slice(0, 3);
       } else {
         const candidateCases = mode === "spiral" ? allCases : getCasesForWorld(worldId);
         const seen = new Set();
@@ -3043,6 +3099,7 @@
         questions,
         idx: 0,
         finished: false,
+        hadAnyMistake: false,
         awardedPounds: 0,
         dailyCapReached: false
       };
@@ -3056,21 +3113,35 @@
       const s = teaReviewSession;
       if (!s) return;
       s.finished = true;
-      const today = new Date().toISOString().slice(0, 10);
-      if (AppState.teaRewardsDate !== today) {
-        AppState.teaRewardsDate = today;
-        AppState.teaRewardsCount = 0;
-      }
-      if (AppState.teaRewardsCount < 2) {
-        AppState.teaRewardsCount += 1;
-        AppState.pounds += 20;
-        s.awardedPounds = 20;
+
+      if (s.mode === "review_gate" && s.caseId) {
+        const gateCase = getAllCases().find(x => x.id === s.caseId);
+        const baseReward = gateCase ? (gateCase.reward || 40) : 40;
+        const gateTotal = AppState.upgrades.teapot ? Math.round(baseReward * 1.25) : baseReward;
+        AppState.pounds += gateTotal;
+        s.awardedPounds = gateTotal;
         s.dailyCapReached = false;
+        if (!AppState.solvedCaseIds.includes(s.caseId)) AppState.solvedCaseIds.push(s.caseId);
+        if (!s.hadAnyMistake && !AppState.perfectCaseIds.includes(s.caseId)) AppState.perfectCaseIds.push(s.caseId);
+        AppState.lastJustSolvedCaseId = s.caseId;
         SoundEngine.playCoin();
       } else {
-        s.awardedPounds = 0;
-        s.dailyCapReached = true;
-        SoundEngine.playClueChime();
+        const today = new Date().toISOString().slice(0, 10);
+        if (AppState.teaRewardsDate !== today) {
+          AppState.teaRewardsDate = today;
+          AppState.teaRewardsCount = 0;
+        }
+        if (AppState.teaRewardsCount < 2) {
+          AppState.teaRewardsCount += 1;
+          AppState.pounds += 20;
+          s.awardedPounds = 20;
+          s.dailyCapReached = false;
+          SoundEngine.playCoin();
+        } else {
+          s.awardedPounds = 0;
+          s.dailyCapReached = true;
+          SoundEngine.playClueChime();
+        }
       }
       updateStreak();
       saveState();
@@ -3157,6 +3228,7 @@
           if (val === q.word.toLowerCase()) {
             advanceCorrect();
           } else {
+            s.hadAnyMistake = true;
             recordWordReview(q.word, "struggle");
             saveState();
             SoundEngine.playWrong();
@@ -3210,6 +3282,7 @@
         if (btn.dataset.teaOk === "1") {
           advanceCorrect();
         } else {
+          s.hadAnyMistake = true;
           recordWordReview(q.word, "struggle");
           saveState();
           SoundEngine.playWrong();
@@ -3302,6 +3375,7 @@
 
       const listEl = document.getElementById("case-list");
       const nodesHtml = cases.map((c, idx) => {
+        const nodeType = getEffectiveNodeType(c, idx + 1);
         const isPerfect = perfectSet.has(c.id);
         const isSolved = solvedSet.has(c.id);
         const spiralInfo = isSolved ? getCaseSpiralStatus(c) : { needsPolish: false };
@@ -3316,35 +3390,50 @@
         let iconChar = "🕯️";
         let cornerBadge = "";
         let topTag = "";
+        let typeBadge = "";
+
+        if (nodeType === "boss_review") {
+          typeBadge = `<span class="mb-1 px-2 py-0.5 rounded-full bg-gradient-to-r from-purple-900 via-fuchsia-900 to-amber-700 border border-brass-300 text-parchment-50 text-[9px] font-black shadow">👑 終極溫書難關 2×£</span>`;
+        } else if (nodeType === "review") {
+          typeBadge = `<span class="mb-1 px-2 py-0.5 rounded-full bg-emerald-900/95 border border-emerald-400/80 text-emerald-100 text-[9px] font-bold shadow">🌀 溫書關</span>`;
+        } else if (nodeType === "hard") {
+          typeBadge = `<span class="mb-1 px-2 py-0.5 rounded-full bg-wax-700/95 border border-wax-500 text-parchment-50 text-[9px] font-bold shadow">🔥 難關 1.5×£</span>`;
+        }
+
+        const typeRing = nodeType === "boss_review"
+          ? "border-purple-400 ring-2 ring-brass-400/75"
+          : (nodeType === "review" ? "border-emerald-400" : (nodeType === "hard" ? "border-wax-500" : ""));
 
         if (isPerfect) {
           lampCls = needsPolish
-            ? "bg-gradient-to-br from-teal-200/80 via-brass-400 to-amber-700 border-2 border-teal-200 text-noir-950 animate-pulse-polish"
-            : "bg-gradient-to-br from-brass-300 via-brass-500 to-amber-700 border-2 border-parchment-50 text-noir-950 shadow-[0_0_24px_rgba(226,188,103,0.68)]";
-          iconChar = "🕯️";
+            ? `bg-gradient-to-br from-teal-200/80 via-brass-400 to-amber-700 border-2 ${typeRing || "border-teal-200"} text-noir-950 animate-pulse-polish`
+            : `bg-gradient-to-br from-brass-300 via-brass-500 to-amber-700 border-2 ${typeRing || "border-parchment-50"} text-noir-950 shadow-[0_0_24px_rgba(226,188,103,0.68)]`;
+          iconChar = nodeType === "review" ? "🌀" : (nodeType === "boss_review" ? "👑" : "🕯️");
           cornerBadge = `<span class="absolute -top-1.5 -right-1.5 w-6 h-6 rounded-full bg-noir-950 border border-brass-300 text-xs flex items-center justify-center shadow ${justSolved ? "animate-crown-bounce" : ""}">👑</span>`;
           if (needsPolish) topTag = `<span class="mb-1 px-2 py-0.5 rounded-full bg-teal-900/95 border border-teal-300/70 text-teal-100 text-[9px] font-bold shadow">🌀 待擦亮</span>`;
         } else if (isSolved) {
           lampCls = needsPolish
-            ? "bg-gradient-to-br from-teal-700/85 via-brass-600 to-noir-800 border-2 border-teal-300 text-parchment-50 animate-pulse-polish"
-            : "bg-gradient-to-br from-amber-500/90 via-brass-600 to-noir-800 border-2 border-brass-300 text-parchment-50 shadow-[0_0_16px_rgba(200,155,60,0.48)]";
-          iconChar = "🕯️";
+            ? `bg-gradient-to-br from-teal-700/85 via-brass-600 to-noir-800 border-2 ${typeRing || "border-teal-300"} text-parchment-50 animate-pulse-polish`
+            : `bg-gradient-to-br from-amber-500/90 via-brass-600 to-noir-800 border-2 ${typeRing || "border-brass-300"} text-parchment-50 shadow-[0_0_16px_rgba(200,155,60,0.48)]`;
+          iconChar = nodeType === "review" ? "🌀" : (nodeType === "boss_review" ? "👑" : "🕯️");
           cornerBadge = `<span class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-emerald-600 border border-parchment-50 text-[10px] font-black text-white flex items-center justify-center shadow ${justSolved ? "animate-crown-bounce" : ""}">✓</span>`;
           if (needsPolish) topTag = `<span class="mb-1 px-2 py-0.5 rounded-full bg-teal-900/95 border border-teal-300/70 text-teal-100 text-[9px] font-bold shadow">🌀 待擦亮</span>`;
         } else if (isNext) {
-          lampCls = "bg-gradient-to-br from-noir-800 via-wax-700/75 to-noir-900 border-2 border-brass-300 text-brass-300 animate-pulse-gold";
-          iconChar = "🔥";
-          topTag = `<span class="mb-1.5 px-2.5 py-0.5 rounded-full bg-brass-400 text-noir-950 text-[9px] font-black tracking-widest uppercase shadow">NEXT CASE</span>`;
+          lampCls = `bg-gradient-to-br ${nodeType === "boss_review" ? "from-purple-950 via-wax-700/80 to-noir-900" : (nodeType === "review" ? "from-emerald-950 via-teal-900 to-noir-900" : "from-noir-800 via-wax-700/75 to-noir-900")} border-2 ${typeRing || "border-brass-300"} text-brass-300 animate-pulse-gold`;
+          iconChar = nodeType === "boss_review" ? "👑" : (nodeType === "review" ? "🌀" : "🔥");
+          topTag = `<span class="mb-1 px-2.5 py-0.5 rounded-full bg-brass-400 text-noir-950 text-[9px] font-black tracking-widest uppercase shadow">NEXT CASE</span>`;
         } else {
-          lampCls = "bg-noir-900/85 border-2 border-noir-600/80 text-parchment-200/45 opacity-75";
-          iconChar = "🔒";
+          lampCls = `bg-noir-900/85 border-2 ${typeRing || "border-noir-600/80"} text-parchment-200/55 opacity-80`;
+          iconChar = nodeType === "boss_review" ? "👑" : (nodeType === "review" ? "🌀" : (nodeType === "hard" ? "🔥" : "🔒"));
         }
 
         return `
           <div class="flex flex-col items-center relative" style="transform: translateX(${dx}px);">
+            ${typeBadge}
             ${topTag}
             <button
               data-map-case-id="${c.id}"
+              data-map-node-type="${nodeType}"
               data-map-lamp-idx="${idx}"
               data-lamp-solved="${isSolved ? "1" : "0"}"
               data-is-next="${isNext ? "1" : "0"}"
@@ -3416,6 +3505,10 @@
         </div>`;
 
       listEl.querySelectorAll(".btn-map-node").forEach(b => b.addEventListener("click", () => {
+        if (b.dataset.mapNodeType === "review") {
+          openTeaRoomReview({ mode: "review_gate", caseId: b.dataset.mapCaseId });
+          return;
+        }
         openNodePreviewModal(b.dataset.mapCaseId, b.dataset.fogLocked === "1");
       }));
       const teaBtn = document.getElementById("btn-map-tea-room");
@@ -3532,21 +3625,25 @@
     function startCaseEngine(caseId, isColdRetrial = false) {
       const data = getAllCases().find(c => c.id === caseId);
       if (!data) return;
+      const { nodeType, rewardMultiplier } = getCaseNodeMeta(data);
+      const isHardMode = nodeType === "hard" || nodeType === "boss_review";
       const maxP = AppState.upgrades.teapot ? 4 : 3;
       const earliest = data.timeline.find(e => e.order === 1);
       const initialSlots = [null, null, null];
       let initialPool = shuffle(data.timeline);
-      if (AppState.upgrades.watch && earliest) {
+      const watchActive = Boolean(AppState.upgrades.watch) && !isHardMode;
+      if (watchActive && earliest) {
         initialSlots[0] = earliest;
         initialPool = initialPool.filter(e => e.id !== earliest.id);
       }
 
       activeCase = {
         data, isColdRetrial,
+        nodeType, rewardMultiplier,
         patience: maxP, maxPatience: maxP,
         briefIdx: 0, briefDone: false,
         slots: initialSlots, pool: initialPool,
-        watchLockedFirst: Boolean(AppState.upgrades.watch),
+        watchLockedFirst: watchActive,
         suspectMoods: ["calm", "calm", "calm"],
         pressedSuspects: [false, false, false],
         magnifierUsed: false, magnifierTargetIdx: -1,
@@ -3554,6 +3651,9 @@
         notebookUsed: false, notebookPenalty: 0
       };
       enterAct1();
+      if (isHardMode) {
+        showToast("🔥 難關模式：本次調查不觸發懷錶自動鎖定，破案賞金加成！", "gold");
+      }
     }
 
     function syncAllPatienceHUD() {
@@ -4040,7 +4140,7 @@
 
     function triggerCaseClosedCelebration() {
       const s = activeCase;
-      let base = s.data.reward;
+      let base = Math.round(s.data.reward * (s.rewardMultiplier || 1));
       if (s.isColdRetrial) base *= 2;
       const teaBonus = AppState.upgrades.teapot ? Math.round(base * 0.25) : 0;
       const penalty = s.notebookPenalty || 0;
@@ -4103,6 +4203,8 @@
       document.getElementById("dossier-logic-recap").textContent = s.data.solution.explanationZh;
 
       const notes = [];
+      if (s.nodeType === "boss_review") notes.push("👑 終極溫書難關 2×");
+      else if (s.nodeType === "hard") notes.push("🔥 難關加成 1.5×");
       if (s.isColdRetrial) notes.push("懸案雙倍賞金 2×");
       if (teaBonus > 0) notes.push(`伯爵茶壺賞金 +£${teaBonus}`);
       if (penalty > 0) notes.push(`偵探筆記 -£${penalty}`);
