@@ -9,8 +9,8 @@
     {
       "id": "w1-d1-baker-street",
       "worldId": "world-1",
-      "title": "D1：貝克街日常與市集篇 (15關)",
-      "topicTag": "Level 1 • A1–A2 Daily Life, Market & City"
+      "title": "D1：貝克街市集暗流篇（15 關連續劇）",
+      "topicTag": "主線調查：追查黑桃商會如何滲透貝克街周邊"
     },
     {
       "id": "w1-d2-thames-travel",
@@ -39,9 +39,9 @@
       "nodeType": "normal",
       "title": "《第1關：科文特花園茶館錯帳案》",
       "district": "貝克街市集 • 皇家茶館",
-      "summary": "下午茶時段茶館錢箱少了二十英鎊，侍應與收銀員各執一詞。",
+      "summary": "下午茶最忙的鐘點，科文特花園茶館的錢箱憑空少了二十英鎊，茶杯底還壓著一張陌生的黑桃名片。",
       "reward": 45,
-      "spadeClue": "D1 碎片 #1：「茶杯底壓著一張黑桃名片，寫著『先從市集小帳開始』。」",
+      "spadeClue": "茶杯底壓著一張黑桃名片，背面蓋著「貝克街郵局 09:00 急件」的暗紅郵戳——這筆錢只是試水溫。",
       "vocab": [
         {
           "word": "customer",
@@ -94,19 +94,19 @@
           "id": "w1d1s1-e1",
           "order": 1,
           "timeTag": "03:00 PM",
-          "text": "First, a wealthy customer paid with a fifty-pound note and waited at the counter for his change."
+          "text": "Before the three o'clock rush peaked, a regular customer settled his tea bill with a crisp fifty-pound note and waited at the counter for his change."
         },
         {
           "id": "w1d1s1-e2",
           "order": 2,
           "timeTag": "03:15 PM",
-          "text": "Next, the waiter began to argue with the cashier because twenty pounds had vanished from the drawer."
+          "text": "Minutes after the till drawer snapped shut, the head waiter began to argue with the cashier over a missing twenty-pound note."
         },
         {
           "id": "w1d1s1-e3",
           "order": 3,
           "timeTag": "03:30 PM",
-          "text": "Finally, the manager checked the corridor and found a folded banknote beside the kitchen door."
+          "text": "Once the dining room finally quieted down, the manager spotted a neatly folded banknote tucked behind the kitchen swing door."
         }
       ],
       "suspects": [
@@ -114,30 +114,35 @@
           "name": "亨利 Henry",
           "role": "茶館侍應",
           "avatar": "gentleman",
-          "statement1": "I carried hot teapots between the kitchen and front tables all afternoon.",
-          "hiddenStatement2": "I never had to argue with the cashier at all! The cash drawer was completely full at 3:15!"
+          "statement1": "I was running boiling teapots back and forth all afternoon—my hands barely left the tray.",
+          "hiddenStatement2": "Me, argue with Lucy? Rubbish! I didn't say a single harsh word to the cashier, and the drawer wasn't even short at 3:15!"
         },
         {
           "name": "露西 Lucy",
           "role": "收銀員",
           "avatar": "lady",
-          "statement1": "I stayed behind the wooden counter counting bills during the afternoon rush.",
-          "hiddenStatement2": "A wealthy customer handed me a fifty-pound note at three o'clock and waited calmly for his change."
+          "statement1": "Every bill I rang up matched the ledger until Henry hovered right behind my elbow.",
+          "hiddenStatement2": "When I counted the change for that customer, Henry started shouting at me so loud half the tables turned around."
         },
         {
           "name": "喬治 George",
           "role": "茶館經理",
           "avatar": "scholar",
-          "statement1": "I stepped out of my office the moment I heard loud voices near the desk.",
-          "hiddenStatement2": "At half past three, I discovered a folded banknote lying right beside the kitchen door."
+          "statement1": "I stepped out to calm the guests and only checked the corridor once the shouting stopped.",
+          "hiddenStatement2": "The twenty-pound note behind the kitchen door still smelled of Henry's lavender hair oil."
         }
       ],
       "solution": {
         "guiltyIndex": 0,
         "contradictingEventId": "w1d1s1-e2",
-        "confessionEn": "Alright! I pocketed the change and tried to argue so nobody would blame me!",
-        "confessionZh": "好吧！是我拿了找零（change）還故意爭吵（argue）轉移焦點！",
-        "explanationZh": "亨利否認曾與收銀員爭吵（argue）並聲稱 3:15 錢箱是滿的，直接與時間線②「3:15 侍應因少了二十英鎊而與收銀員爭吵」矛盾！"
+        "confessionEn": "Fine, you caught me! I slipped the extra change into my waistcoat and picked a fight to cover the shortage.",
+        "confessionZh": "算你狠！我趁亂把多出來的零錢塞進背心袋，故意吵大聲點想把帳目混過去。",
+        "explanationZh": "亨利一口咬定自己從未與收銀員爭吵、3:15 錢箱也沒少錢，但現場紀錄清楚記下他就在錢箱關上後為短少的二十鎊與收銀員大吵，露出心虛破綻。"
+      },
+      "openingHook": {
+        "speaker": "哈德森太太 Mrs. Hudson",
+        "icon": "🫖",
+        "text": "「剛才茶館老闆衝上樓敲門，說錢箱少了二十鎊，茶杯底還壓著跟序章一樣的黑桃標記——你快下樓看看！」"
       }
     },
     {
@@ -147,9 +152,9 @@
       "nodeType": "normal",
       "title": "《第2關：貝克街郵局失蹤包裹案》",
       "district": "貝克街 • 皇家郵政分局",
-      "summary": "一件貼著罕見紅郵票的加急包裹在櫃檯不翼而飛，究竟是誰動了手腳？",
+      "summary": "茶館黑桃名片指向貝克街郵局。今早一件貼著罕見紅郵票的加急包裹剛上櫃檯便蒸發，只剩郵票掉在垃圾桶。",
       "reward": 45,
-      "spadeClue": "D1 碎片 #2：「包裹收件人寫著『♠️ S』，裡面裝著一把黃銅鑰匙。」",
+      "spadeClue": "傑克交出黑大衣男留下的收條：包裹裡裝著一把黃銅鑰匙，提貨暗號寫著「古董市集 7 號攤」。",
       "vocab": [
         {
           "word": "parcel",
@@ -202,19 +207,19 @@
           "id": "w1d1s2-e1",
           "order": 1,
           "timeTag": "09:00 AM",
-          "text": "First, a regular customer brought a heavy parcel bearing a rare red royal stamp to the post desk."
+          "text": "Right when the brass shutter rolled up, a hooded client slid a heavy brown parcel carrying a rare red royal stamp across the post counter."
         },
         {
           "id": "w1d1s2-e2",
           "order": 2,
           "timeTag": "09:30 AM",
-          "text": "Minutes later, the courier promised to deliver the parcel to Mayfair before noon."
+          "text": "Half an hour into the morning shift, the courier signed the dispatch sheet and promised to deliver the parcel straight to Mayfair before noon."
         },
         {
           "id": "w1d1s2-e3",
           "order": 3,
           "timeTag": "10:00 AM",
-          "text": "Finally, the postmaster discovered the rare stamp peeled off and lying inside the back sorting bin."
+          "text": "Just as the ten o'clock chimes rang across Baker Street, the postmaster pulled the peeled red stamp out of the back sorting bin."
         }
       ],
       "suspects": [
@@ -222,30 +227,35 @@
           "name": "艾格尼絲 Agnes",
           "role": "郵局櫃檯員",
           "avatar": "lady",
-          "statement1": "I weigh letters and sell postage at the front window every morning.",
-          "hiddenStatement2": "Yes, a customer handed me a heavy parcel with a rare red stamp right at nine o'clock."
+          "statement1": "I weighed the parcel, logged the rare stamp, and handed the slip directly to the dispatch desk.",
+          "hiddenStatement2": "Jack grabbed that parcel before the ink on the receipt had even dried—he seemed oddly eager to take it himself."
         },
         {
           "name": "彼得 Peter",
           "role": "郵政局長",
           "avatar": "scholar",
-          "statement1": "I inspect the sorting room every hour to keep royal mail on schedule.",
-          "hiddenStatement2": "At ten o'clock, I found that red stamp peeled off inside the back sorting bin."
+          "statement1": "I never left my office until the sorting clerk ran in holding a torn royal stamp.",
+          "hiddenStatement2": "Nobody else had clearance to touch the Mayfair bag after 9:30 except the courier who signed for it."
         },
         {
           "name": "傑克 Jack",
           "role": "快遞信差",
           "avatar": "villain",
-          "statement1": "I ride my bicycle across central London carrying morning letters.",
-          "hiddenStatement2": "Nobody asked me to deliver any parcel to Mayfair at 9:30! I wasn't even inside the post office before ten!"
+          "statement1": "I was stuck fixing a flat bicycle tyre in the alley all morning; I barely stepped inside.",
+          "hiddenStatement2": "Deliver that parcel? Never touched it! I didn't sign any dispatch sheet and I never promised to take a single box to Mayfair."
         }
       ],
       "solution": {
         "guiltyIndex": 2,
         "contradictingEventId": "w1d1s2-e2",
-        "confessionEn": "Blast! I agreed to deliver the parcel, then stole it for Mr. Spade's collection!",
-        "confessionZh": "該死！我答應遞送（deliver）包裹（parcel）後，偷偷把它交給黑桃先生了！",
-        "explanationZh": "傑克撒謊稱「9:30 沒人叫他遞送（deliver）任何包裹（parcel）、十點前沒進過郵局」，直接與時間線②「9:30 快遞信差答應中午前將包裹送到梅菲爾」矛盾！"
+        "confessionEn": "Alright, stop waving that dispatch sheet! A man in a black coat paid me five pounds to peel the stamp and pass him the parcel out back.",
+        "confessionZh": "別再晃那張簽收單了！有個穿黑大衣的傢伙塞我五鎊，要我撕掉郵票把包裹從後門遞給他。",
+        "explanationZh": "傑克堅稱自己從未簽收也未承諾遞送包裹，直接與 09:30 櫃檯簽收紀錄矛盾，證明正是他在後台撕毀郵票私下轉交。"
+      },
+      "openingHook": {
+        "speaker": "哈德森太太 Mrs. Hudson",
+        "icon": "🫖",
+        "text": "「我照你交代去查了茶館名片背面的郵戳——貝克街郵局今早果真出事了，一件寫著『♠️ S』的急件在櫃檯憑空消失！」"
       }
     },
     {
@@ -255,9 +265,9 @@
       "nodeType": "hard",
       "title": "《第3關 🔥難關：古董市集假戒指案》",
       "district": "波多貝羅路 • 週末古董市集",
-      "summary": "一枚天價古董銀戒竟在交易瞬間被掉包成廉價黃銅假貨，嫌犯話中有話！",
+      "summary": "順著郵局信差交出的提貨暗號，我們摸進古董市集 7 號攤——一枚天價銀戒竟在交易瞬間被換成廉價黃銅假貨。",
       "reward": 70,
-      "spadeClue": "D1 碎片 #3：「連廉價贗品都刻著黑桃標記，這群人正測試我們的眼力。」",
+      "spadeClue": "假戒指內圈刻著微小黑桃印記，奧斯卡供出真銀戒已封進下午「烘焙大賽」的一只空麵粉罐裡轉運。",
       "vocab": [
         {
           "word": "price",
@@ -310,19 +320,19 @@
           "id": "w1d1s3-e1",
           "order": 1,
           "timeTag": "11:00 AM",
-          "text": "Prior to the sale, the dealer doubled the price of the silver ring so an ordinary clerk could not afford it."
+          "text": "Before the morning crowd gathered, the antique dealer doubled the price of the silver ring so no ordinary clerk could afford it."
         },
         {
           "id": "w1d1s3-e2",
           "order": 2,
           "timeTag": "11:20 AM",
-          "text": "Later, a buyer began to argue over the change while someone swapped the ring for a cheap brass copy."
+          "text": "Twenty minutes into the bidding, a loud argument broke out over small change while someone palmed the silver ring for a cheap brass copy."
         },
         {
           "id": "w1d1s3-e3",
           "order": 3,
           "timeTag": "11:45 AM",
-          "text": "Ultimately, a jeweller examined the velvet box and declared the metal inside was cheap brass."
+          "text": "Shortly before noon, a jeweller tilted the velvet box under her loupe and confirmed the band inside was nothing but cheap brass."
         }
       ],
       "suspects": [
@@ -330,30 +340,35 @@
           "name": "奧斯卡 Oscar",
           "role": "古董攤販",
           "avatar": "baron",
-          "statement1": "Only true collectors appreciate the fine silver sold at my market stall.",
-          "hiddenStatement2": "I never changed the price of that ring! It stayed super cheap all morning so any clerk could easily afford it!"
+          "statement1": "I run an honest stall! If a clumsy buyer drops my ring in the mud, don't pin it on me.",
+          "hiddenStatement2": "Raise the price? Nonsense! I kept the ring affordable all morning so even a young clerk could afford it!"
         },
         {
           "name": "艾莉絲 Alice",
           "role": "珠寶鑑定師",
           "avatar": "lady",
-          "statement1": "I walk down Portobello Road every Saturday inspecting vintage silver.",
-          "hiddenStatement2": "At 11:45, I checked the velvet box and confirmed the ring inside was a cheap brass fake."
+          "statement1": "I was called over at 11:45 with my magnifying glass; the metal inside that box was undeniably cheap brass.",
+          "hiddenStatement2": "The dealer's handwritten price tag was still warm from fresh ink—he had clearly scratched out the old figure."
         },
         {
           "name": "湯姆 Tom",
           "role": "市集買家",
           "avatar": "gentleman",
-          "statement1": "I stopped at the stall hoping to buy a modest anniversary gift.",
-          "hiddenStatement2": "At 11:20, I did argue briefly about my change, though I never touched the velvet ring box."
+          "statement1": "I had my heart set on that ring, yet the sudden markup pushed it far past my wallet.",
+          "hiddenStatement2": "While Oscar was barking about the doubled price, his left hand dipped smoothly behind the velvet curtain."
         }
       ],
       "solution": {
         "guiltyIndex": 0,
         "contradictingEventId": "w1d1s3-e1",
-        "confessionEn": "Curse you! I doubled the price to scare buyers away while I slipped Mr. Spade the real silver ring!",
-        "confessionZh": "可惡！是我故意把價格（price）翻倍嚇退買家，再把真銀戒交給黑桃先生的！",
-        "explanationZh": "奧斯卡在追問下謊稱「從沒改過價格（price）、戒指整早都很便宜（cheap）誰都買得起（afford）」，直接與時間線①「11:00 攤販將銀戒價格翻倍讓普通職員負擔不起」矛盾！（本關同時回馬槍複習了 argue 與 change！）"
+        "confessionEn": "Keep your voice down! I hiked the price to scare off real buyers so I could swap in the cheap brass ring and keep the silver one for my patron.",
+        "confessionZh": "小聲點行不行！我故意把價錢翻倍嚇跑真買家，好把黃銅假貨塞進盒裡，真銀戒留給背後的大金主。",
+        "explanationZh": "奧斯卡辯稱自己從未加價、連小職員都負擔得起，與 11:00 他刻意將銀戒價格翻倍的事實完全矛盾。"
+      },
+      "openingHook": {
+        "speaker": "雷斯特雷德探長 Lestrade",
+        "icon": "🕵️‍♂️",
+        "text": "「信差招出的『古董市集 7 號攤』剛鬧出掉包案！那枚銀戒底座疑似藏著黑桃商會的暗格，我們趁攤主還沒收攤立刻去堵人。」"
       }
     },
     {
@@ -363,9 +378,9 @@
       "nodeType": "normal",
       "title": "《第4關：烘焙大賽失竊食譜案》",
       "district": "攝政街 • 皇家烘焙大賽",
-      "summary": "決賽前夕，奪冠熱門的秘傳蛋糕食譜不見蹤影，現場糖罐更離奇見底。",
+      "summary": "為追截藏在烘焙大賽裡的銀戒，我們趕到會場——卻碰上金牌甜點師的秘方不翼而飛，連桌上糖罐都被翻得空空如也。",
       "reward": 45,
-      "spadeClue": "D1 碎片 #4：「食譜背面用檸檬汁寫著暗號，正指向下一個車站線人。」",
+      "spadeClue": "我們追回銀戒，戒環內壁夾著一張紙條：「4:00 市集總盤點，所有貨物交由跑腿仔比利轉交國王十字線。」",
       "vocab": [
         {
           "word": "recipe",
@@ -418,19 +433,19 @@
           "id": "w1d1s4-e1",
           "order": 1,
           "timeTag": "02:00 PM",
-          "text": "First, Chef Pierre placed his handwritten recipe beside a full sugar jar on the marble bench."
+          "text": "Ahead of the judges' arrival, Chef Pierre tucked his handwritten recipe inside the silver flour tin and stepped out to wash his hands."
         },
         {
           "id": "w1d1s4-e2",
           "order": 2,
           "timeTag": "02:30 PM",
-          "text": "Next, a rival baker slipped into the kitchen while the room was empty and switched the sugar for salt."
+          "text": "Midway through the warm-up round, the tasting judges noticed a bitter taste in the rival's cream puff batter."
         },
         {
           "id": "w1d1s4-e3",
           "order": 3,
           "timeTag": "03:00 PM",
-          "text": "Finally, the royal judge paused to taste the cake and spat it out because the sugar jar was empty."
+          "text": "Right as the three o'clock bell sounded, the hall assistant lifted the lid of Pierre's silver tin and found it completely empty."
         }
       ],
       "suspects": [
@@ -438,30 +453,35 @@
           "name": "皮耶大廚 Pierre",
           "role": "法式甜點師",
           "avatar": "gentleman",
-          "statement1": "My family has baked royal sponge cakes in London for thirty years.",
-          "hiddenStatement2": "I left my handwritten recipe right beside a full sugar jar at two o'clock."
+          "statement1": "I only stepped away for five minutes to rinse my apron; my silver tin was sealed tight.",
+          "hiddenStatement2": "The secret recipe wasn't just for pastry—someone slipped a tiny silver ring under my parchment before the contest."
         },
         {
           "name": "貝拉 Bella",
           "role": "參賽烘焙師",
           "avatar": "villain",
-          "statement1": "I spent the entire afternoon decorating my own berry tart at the back table.",
-          "hiddenStatement2": "The cake wasn't salty at all! At three o'clock, the royal judge loved the taste and didn't spit anything out!"
+          "statement1": "Everyone blames the newcomer whenever a famous chef loses his temper over a dull recipe.",
+          "hiddenStatement2": "An empty tin? Impossible! I walked past Pierre's bench at three o'clock and saw the recipe card still sitting inside!"
         },
         {
           "name": "漢娜 Hannah",
           "role": "大賽助理",
           "avatar": "lady",
-          "statement1": "I deliver clean aprons and check the kitchen timers before judging begins.",
-          "hiddenStatement2": "When I walked past at 2:30, the main baking room was completely empty except for one figure near the sugar jar."
+          "statement1": "I check every workstation on the hour, and Pierre's tin was completely bare when the bell rang.",
+          "hiddenStatement2": "Bella's sleeves were dusted with Pierre's imported almond flour even though her own station didn't use any."
         }
       ],
       "solution": {
         "guiltyIndex": 1,
         "contradictingEventId": "w1d1s4-e3",
-        "confessionEn": "Fine! I ruined the taste and stole the recipe because Mr. Spade paid me to win!",
-        "confessionZh": "好吧！是我毀了蛋糕味道（taste）又偷了食譜（recipe），因為黑桃先生花錢要我奪冠！",
-        "explanationZh": "貝拉謊稱「三點時評審非常喜歡蛋糕的味道（taste）、根本沒吐出來」，直接與時間線③「三點皇家評審品嚐蛋糕後因糖罐空了被換成鹽而吐了出來」矛盾！"
+        "confessionEn": "Alright, I emptied the tin! I only wanted his recipe, then that weird silver ring rolled out onto my tray.",
+        "confessionZh": "是我翻空了他的銀罐！我本來只想偷他的秘方，哪知道倒出來還滾出一枚怪銀戒。",
+        "explanationZh": "貝拉聲稱 3:00 經過時還親眼看見食譜留在罐內，直接與 3:00 助理開罐確認銀罐早已空空如也的證據相撞。"
+      },
+      "openingHook": {
+        "speaker": "哈德森太太 Mrs. Hudson",
+        "icon": "🫖",
+        "text": "「古董攤販說真銀戒混進了烘焙大賽的麵粉罐！可大賽剛開鑼就有人報案說秘方失竊，八成是同一批人在趁亂取貨。」"
       }
     },
     {
@@ -471,7 +491,7 @@
       "nodeType": "review",
       "title": "《第5關 🌀溫書關：市集總盤點回馬槍》",
       "district": "貝克街市集 • 週末巡邏總結",
-      "summary": "【前4關12字迴旋重溫】市集攤位接連出事，一名神秘跑腿人竟同時涉入茶館、郵局與烘焙坊！",
+      "summary": "手握四案證物，我們在下午四點收網貝克街市集——跑腿仔比利正準備把最後一只黑桃包裹送走，先過溫書檢核再鎖定他！",
       "reward": 60,
       "reviewWords": [
         "customer",
@@ -487,7 +507,7 @@
         "taste",
         "empty"
       ],
-      "spadeClue": "D1 溫書暗號 #5：「你已鞏固前 12 個市集核心詞，線索正式延伸至倫敦車站！」",
+      "spadeClue": "比利招出接頭女客手持「國王十字車站 7:00 夜班快車」車票，我們立刻趕往車站攔截。",
       "vocab": [
         {
           "word": "parcel",
@@ -539,19 +559,19 @@
           "id": "w1d1s5-e1",
           "order": 1,
           "timeTag": "04:00 PM",
-          "text": "First, a runner tried to deliver a cheap parcel carrying a royal stamp to the tea shop customer."
+          "text": "At the start of the four o'clock market tally, Inspector Brown sealed every stall crate and logged the remaining parcels."
         },
         {
           "id": "w1d1s5-e2",
           "order": 2,
           "timeTag": "04:20 PM",
-          "text": "Next, the baker began to argue over the high price because his recipe box was completely empty."
+          "text": "Twenty minutes into the inspection, a witness spotted a boy trying to sell a royal stamp he could never afford on a runner's wage."
         },
         {
           "id": "w1d1s5-e3",
           "order": 3,
           "timeTag": "04:40 PM",
-          "text": "Finally, constables checked the runner's pocket and found exact change he could never afford on his own."
+          "text": "Before the gates locked for dusk, officers opened the delivery cart by the north arch and found the sealed parcel box completely empty."
         }
       ],
       "suspects": [
@@ -559,30 +579,35 @@
           "name": "比利 Billy",
           "role": "市集跑腿仔",
           "avatar": "villain",
-          "statement1": "I just earn a few coins carrying baskets across Baker Street.",
-          "hiddenStatement2": "Constables never found any change in my pocket at 4:40! I have zero coins—I can't even afford a cup of tea!"
+          "statement1": "I just push crates from the tea stall to the bakery; nobody tells a runner what's inside.",
+          "hiddenStatement2": "Empty? No way! I handed over the sealed parcel intact at 4:40—every single item was still inside the box!"
         },
         {
           "name": "克拉拉 Clara",
           "role": "茶館老顧客",
           "avatar": "lady",
-          "statement1": "I love coming to the market for afternoon tea and fresh scones.",
-          "hiddenStatement2": "At four o'clock, a boy really did try to deliver a cheap stamped parcel to my table."
+          "statement1": "I come to this market every afternoon for scones, and that boy was sweating bullets near the north arch.",
+          "hiddenStatement2": "He tucked a flat leather pouch under his coat moments before the inspector reached his cart."
         },
         {
           "name": "老布朗 Brown",
           "role": "市集巡查員",
           "avatar": "inspector",
-          "statement1": "I keep an eye on every stall from the post office to the bakery.",
-          "hiddenStatement2": "Around 4:20, the baker started to argue loudly after seeing his recipe box was empty."
+          "statement1": "I checked the north cart myself at 4:40; the wax seal was broken and the box had nothing inside.",
+          "hiddenStatement2": "Only Billy held the key to the cart padlock during that twenty-minute window."
         }
       ],
       "solution": {
         "guiltyIndex": 0,
         "contradictingEventId": "w1d1s5-e3",
-        "confessionEn": "Okay, okay! Mr. Spade gave me that change to deliver the empty recipe box!",
-        "confessionZh": "好啦好啦！是黑桃先生給我那筆錢（change），叫我去送那個空（empty）食譜盒的！",
-        "explanationZh": "【迴旋溫書成功！】比利否認 4:40 巡警在他口袋搜出他負擔不起（afford）的零錢（change），直接與時間線③矛盾，順手把第 1–4 關的 12 個單字全部串聯重溫！"
+        "confessionEn": "Don't lock me up! I emptied the cart box and passed the leather pouch to a woman heading for King's Cross station.",
+        "confessionZh": "別抓我進局子！是我掏空了貨箱，把裡面的皮袋轉交給一個趕去國王十字車站的女人。",
+        "explanationZh": "比利一口咬定 4:40 交貨時貨箱仍完好裝滿，與巡查員 4:40 開箱發現裡面空無一物的紀錄正面衝突。"
+      },
+      "openingHook": {
+        "speaker": "雷斯特雷德探長 Lestrade",
+        "icon": "🕵️‍♂️",
+        "text": "「名片、郵票、銀戒全指向下午四點的市集總盤點！先快速複盤前四案關鍵詞，別讓跑腿仔比利在眼皮底下溜了。」"
       }
     },
     {
@@ -592,9 +617,9 @@
       "nodeType": "hard",
       "title": "《第6關 🔥難關：國王十字車站失蹤車票案》",
       "district": "國王十字車站 • 第九月台",
-      "summary": "開往愛丁堡的特快車發車前夕，頭等車票被竊，月台上竟出現兩位同號乘客！",
+      "summary": "追蹤皮袋來到國王十字車站，七點快車突發誤點，關鍵頭等車票在月台失竊——拿走皮袋的女記者就在現場。",
       "reward": 75,
-      "spadeClue": "D1 碎片 #6：「北上信差趁著濃霧誤點溜上列車，目標是愛丁堡金庫。」",
+      "spadeClue": "蘇菲交出旅館行李牌「維多利亞旅館 • 304 房寄存」，天一亮黑桃商會就會派人來提箱。",
       "vocab": [
         {
           "word": "passenger",
@@ -646,19 +671,19 @@
           "id": "w1d1s6-e1",
           "order": 1,
           "timeTag": "07:00 PM",
-          "text": "First, thick fog caused a thirty-minute delay for the Edinburgh express train."
+          "text": "As the seven o'clock departure approached, a breathless passenger hurried onto Platform 4 carrying a leather pouch and a first-class ticket."
         },
         {
           "id": "w1d1s6-e2",
           "order": 2,
           "timeTag": "07:15 PM",
-          "text": "Minutes later, a nervous passenger slipped past the gate onto Platform 9 carrying a stamped parcel."
+          "text": "Quarter of an hour later, an announcer warned that thick fog would delay the northern express by thirty minutes."
         },
         {
           "id": "w1d1s6-e3",
           "order": 3,
           "timeTag": "07:35 PM",
-          "text": "Finally, the conductor discovered two travellers claiming the exact same first-class seat."
+          "text": "Twenty minutes into the wait, the conductor checked the waiting bench and realized the businessman's ticket stub had been swapped."
         }
       ],
       "suspects": [
@@ -666,30 +691,35 @@
           "name": "艾倫 Alan",
           "role": "火車列車長",
           "avatar": "inspector",
-          "statement1": "I checked every carriage door carefully before blowing my whistle.",
-          "hiddenStatement2": "At 7:35, two travellers genuinely argued over the exact same first-class seat."
+          "statement1": "I punch every ticket on Platform 4 myself; nobody boards my train with a doctored stub.",
+          "hiddenStatement2": "That reporter kept edging closer to the businessman's coat while everyone stared up at the delay board."
         },
         {
           "name": "蘇菲 Sophie",
           "role": "報社記者",
           "avatar": "lady",
-          "statement1": "I bought hot tea at the kiosk while waiting to board the express.",
-          "hiddenStatement2": "There was no delay at all! The Edinburgh train departed strictly on time at 7:00 PM, so nobody had time to sneak onto the platform!"
+          "statement1": "I'm merely covering the fog disruption for the Evening Chronicle—hardly a crime to carry a notebook.",
+          "hiddenStatement2": "Platform 4 at seven? You've got the wrong passenger! I never set foot near Platform 4 until the delay was already announced!"
         },
         {
           "name": "丹尼爾 Daniel",
           "role": "商務旅客",
           "avatar": "gentleman",
-          "statement1": "I paid full price for my first-class ticket yesterday morning.",
-          "hiddenStatement2": "While waiting on Platform 9, I saw a nervous passenger rush past the barrier with a parcel."
+          "statement1": "My ticket was right inside my breast pocket before the fog announcement drew a crowd around the board.",
+          "hiddenStatement2": "When the reporter bumped my shoulder at 7:00, she dropped a brass button with a spade etched on it."
         }
       ],
       "solution": {
         "guiltyIndex": 1,
         "contradictingEventId": "w1d1s6-e1",
-        "confessionEn": "Fine! I used the thirty-minute delay to steal the ticket for Mr. Spade's courier!",
-        "confessionZh": "好吧！我就是趁三十分鐘延誤（delay）偷走車票交給黑桃信差的！",
-        "explanationZh": "蘇菲撒謊稱「根本沒有延誤（delay）、火車七點準時發車」，直接與時間線①「濃霧導致愛丁堡特快車延誤三十分鐘」正面矛盾！"
+        "confessionEn": "Very well, Detective—I lifted his ticket on Platform 4 to slip past the barrier, and I left the pouch at the Victoria Hotel desk.",
+        "confessionZh": "行吧，偵探——我在第四月台順走了他的車票好混過驗票口，至於那個皮袋，我已經寄放在維多利亞旅館櫃檯了。",
+        "explanationZh": "蘇菲堅稱自己在誤點廣播前從未靠近第四月台，直接與 7:00 目擊她攜帶皮袋急匆匆踏上第四月台的紀錄矛盾。"
+      },
+      "openingHook": {
+        "speaker": "雷斯特雷德探長 Lestrade",
+        "icon": "🕵️‍♂️",
+        "text": "「跑腿仔供出的女客已經進了國王十字車站！七點快車剛巧誤點，月台上一張頭等車票被摸走，正好把她堵在閘口內。」"
       }
     },
     {
@@ -699,9 +729,9 @@
       "nodeType": "normal",
       "title": "《第7關：維多利亞旅館錯拿行李案》",
       "district": "維多利亞站旁 • 皇家旅店",
-      "summary": "大廳裡一只上鎖的皮質行李箱無人認領，房客卻堅稱自己從沒借過儲藏室鑰匙。",
+      "summary": "清晨趕到維多利亞旅館攔截皮袋，大廳卻鬧出退房行李錯拿案——那個裝著暗帳的棕皮箱正被人試圖提走。",
       "reward": 50,
-      "spadeClue": "D1 碎片 #7：「行李箱夾層藏著一張大英博物館的閉館巡邏時間表。」",
+      "spadeClue": "箱內夾層藏著一張「大英博物館東翼展廳草圖」，背面註明傍晚 5:45 閉館前動手。",
       "vocab": [
         {
           "word": "luggage",
@@ -751,19 +781,19 @@
           "id": "w1d1s7-e1",
           "order": 1,
           "timeTag": "08:00 AM",
-          "text": "First, a departing guest failed to return the brass key to the luggage storage room."
+          "text": "At the start of the breakfast checkout rush, a porter wheeled two identical brown suitcases into the lobby, though only one piece of luggage belonged to Room 304."
         },
         {
           "id": "w1d1s7-e2",
           "order": 2,
           "timeTag": "08:30 AM",
-          "text": "Next, porters found a heavy leather trunk that did not belong to any guest staying upstairs."
+          "text": "Half an hour later, a departing gentleman insisted the heavier case belonged to him and tried to carry it straight to the cab stand."
         },
         {
           "id": "w1d1s7-e3",
           "order": 3,
           "timeTag": "09:00 AM",
-          "text": "Finally, the hotel clerk checked the register and noticed a false address on the luggage tag."
+          "text": "By nine o'clock, the clerk phoned Room 304 and asked the porter to return the swapped case before the cab pulled away."
         }
       ],
       "suspects": [
@@ -771,30 +801,35 @@
           "name": "查理 Charlie",
           "role": "旅館行李員",
           "avatar": "gentleman",
-          "statement1": "I sort every guest's luggage neatly in the ground-floor storage room.",
-          "hiddenStatement2": "At 8:30, I found a locked leather trunk that didn't belong to any current guest."
+          "statement1": "Both trunks had brass corners, sir, so I tagged them carefully before setting them by the desk.",
+          "hiddenStatement2": "Mr. Edward never even glanced at the brass tag—he just grabbed the heavier suitcase from Room 304."
         },
         {
           "name": "愛德華 Edward",
           "role": "退房商旅",
           "avatar": "baron",
-          "statement1": "I only stayed one night before catching my morning train south.",
-          "hiddenStatement2": "Why blame me? I made sure to return the luggage room key right at eight o'clock—I never kept any brass key!"
+          "statement1": "Honestly, an innocent mix-up! Any tired traveller might mistake one brown trunk for another.",
+          "hiddenStatement2": "I wasn't even in the lobby at eight! And that heavy luggage belongs to my own suite—not Room 304!"
         },
         {
           "name": "瑪麗 Mary",
           "role": "櫃檯接待員",
           "avatar": "lady",
-          "statement1": "I record every guest's signature and home address in our ledger.",
-          "hiddenStatement2": "At nine o'clock, I checked the luggage tag and spotted a completely fake London address."
+          "statement1": "Our register clearly lists the leather trunk with the spade ribbon under Room 304's luggage tag.",
+          "hiddenStatement2": "Mr. Edward checked in under a fake Sheffield address and kept asking whether a journalist had dropped off a pouch."
         }
       ],
       "solution": {
         "guiltyIndex": 1,
         "contradictingEventId": "w1d1s7-e1",
-        "confessionEn": "Alright! I kept the key and didn't return it so Mr. Spade's agent could collect that luggage!",
-        "confessionZh": "好吧！我故意不歸還（return）鑰匙，好讓黑桃的探子來拿那件行李（luggage）！",
-        "explanationZh": "愛德華撒謊稱「八點準時歸還（return）了行李室鑰匙」，直接與時間線①「八點退房房客未歸還行李儲藏室的黃銅鑰匙」矛盾！"
+        "confessionEn": "Blast that luggage tag! I was sent to retrieve the Room 304 case and deliver its contents to our contact at the British Museum.",
+        "confessionZh": "該死的行李牌！我是奉命來拿 304 房的箱子，本來要趕著送去大英博物館交給接頭人。",
+        "explanationZh": "愛德華堅稱重皮箱屬於自己套房而非 304 房，直接與 08:00 櫃檯行李掛牌明確登記該箱屬於 304 房的事實相違。"
+      },
+      "openingHook": {
+        "speaker": "哈德森太太 Mrs. Hudson",
+        "icon": "🫖",
+        "text": "「我一大早就幫你盯著維多利亞旅館大廳，剛有位自稱退房的紳士想領走 304 房的棕皮箱，還好櫃檯還沒放行！」"
       }
     },
     {
@@ -804,9 +839,9 @@
       "nodeType": "normal",
       "title": "《第8關：大英博物館閉館失寶案》",
       "district": "布魯姆斯伯里 • 大英博物館",
-      "summary": "閉館鐘聲剛落，埃及展廳的金甲蟲護身符便離奇消失，衣帽間外卻留下泥腳印。",
+      "summary": "我們按草圖趕赴大英博物館東翼，閉館鐘聲剛落，展櫃內的古埃及印章便消失無蹤，還有人躲在石柱後沒離開。",
       "reward": 50,
-      "spadeClue": "D1 碎片 #8：「金甲蟲只是幌子，真兇正在籌備西區劇院的下一場行動。」",
+      "spadeClue": "馬克斯袋裡掉出兩張「西區劇院包廂贈票」，印章買家今晚 9:30 散場時會在正門交接。",
       "vocab": [
         {
           "word": "guard",
@@ -861,19 +896,19 @@
           "id": "w1d1s8-e1",
           "order": 1,
           "timeTag": "05:45 PM",
-          "text": "Prior to closing, a visitor arrived late after a train delay and rushed into the Egyptian hall."
+          "text": "Fifteen minutes before closing, the night guard locked the east gallery doors after sweeping the main aisle."
         },
         {
           "id": "w1d1s8-e2",
           "order": 2,
           "timeTag": "06:00 PM",
-          "text": "Next, the night guard locked every main gallery exit from the outside."
+          "text": "Right on the stroke of six, the restoration assistant noticed a smudge of charcoal on the glass case holding the royal seal."
         },
         {
           "id": "w1d1s8-e3",
           "order": 3,
           "timeTag": "06:20 PM",
-          "text": "Ultimately, cleaners managed to notice muddy footprints leading to a cloakroom where someone tried to hide."
+          "text": "Twenty minutes past closing, the guard swept his lantern behind the marble pillar and caught a sketch artist trying to hide a velvet pouch."
         }
       ],
       "suspects": [
@@ -881,30 +916,35 @@
           "name": "巴納比 Barnaby",
           "role": "夜班警衛",
           "avatar": "inspector",
-          "statement1": "I follow the exact same closing routine every evening at six o'clock.",
-          "hiddenStatement2": "I locked all the Egyptian gallery doors at six sharp and heard nothing unusual."
+          "statement1": "I check every alcove by the book; nobody slips past my lantern once the six o'clock bell rings.",
+          "hiddenStatement2": "That painter swore he left at five, yet I practically tripped over his boots behind the marble pillar at 6:20."
         },
         {
           "name": "凱特琳 Caitlin",
           "role": "文物修復助理",
           "avatar": "lady",
-          "statement1": "I finished dusting the stone statues before the closing bell rang.",
-          "hiddenStatement2": "At 5:45, I saw a hurried visitor run in complaining about a train delay."
+          "statement1": "I only stayed to log the humidity readings and immediately noticed fresh charcoal dust on the display glass.",
+          "hiddenStatement2": "Max was sketching that exact seal case all afternoon with a piece of soft willow charcoal."
         },
         {
           "name": "馬克斯 Max",
           "role": "古物素描畫家",
           "avatar": "villain",
-          "statement1": "I was sketching ancient statues until the guard blew his whistle.",
-          "hiddenStatement2": "Nobody tried to hide in the cloakroom! The cleaners didn't notice a single muddy footprint anywhere at 6:20!"
+          "statement1": "I packed my easel at five-thirty sharp and walked straight down Great Russell Street.",
+          "hiddenStatement2": "Hide behind a pillar at 6:20? Absurd! The guard never caught me near that marble column—I was already home!"
         }
       ],
       "solution": {
         "guiltyIndex": 2,
         "contradictingEventId": "w1d1s8-e3",
-        "confessionEn": "Drat! I tried to hide in the cloakroom with the golden scarab for Mr. Spade!",
-        "confessionZh": "可惡！我確實想帶着金甲蟲躲（hide）在衣帽間交給黑桃先生！",
-        "explanationZh": "馬克斯撒謊稱「沒人躲（hide）在衣帽間、清潔工 6:20 完全沒注意到（notice）泥腳印」，直接與時間線③矛盾！"
+        "confessionEn": "Put down the handcuffs! I stayed behind to lift the seal for a buyer waiting tonight at the West End Theatre.",
+        "confessionZh": "手銬收一收！我躲到閉館才動手偷走印章，因為買家今晚在西區劇院等著交貨。",
+        "explanationZh": "馬克斯聲稱 5:30 便已離開、警衛從未在 6:20 抓到他躲在石柱後，直接與 6:20 夜班警衛提燈撞見他藏匿絨布袋的現場證據矛盾。"
+      },
+      "openingHook": {
+        "speaker": "雷斯特雷德探長 Lestrade",
+        "icon": "🕵️‍♂️",
+        "text": "「304 房箱子裡的大英博物館草圖果然不是擺設！東翼展廳剛拉響警報，閉館鐘才敲完不到二十分鐘，犯人還沒走遠。」"
       }
     },
     {
@@ -914,9 +954,9 @@
       "nodeType": "hard",
       "title": "《第9關 🔥難關：西區劇院散場扒手案》",
       "district": "倫敦西區 • 皇家劇院門口",
-      "summary": "首映禮散場人潮湧動，貴婦的鑽石胸針遭竊，巡警卻差一步沒攔住蒙面人。",
+      "summary": "追進西區劇院守株待兔，散場人潮剛湧出大廳，包廂貴賓的公事包與暗號名冊瞬間被扒走，領位員舉止鬼祟。",
       "reward": 75,
-      "spadeClue": "D1 碎片 #9：「扒手逃進了後巷的鐘錶修理鋪，那裡是黑桃的秘密中轉站。」",
+      "spadeClue": "巡警雖截住領位員，但門外那輛無牌黑馬車已趁霧駛離——我們必須沿著車站與劇院路線連夜追截！",
       "vocab": [
         {
           "word": "crowd",
@@ -969,19 +1009,19 @@
           "id": "w1d1s9-e1",
           "order": 1,
           "timeTag": "09:30 PM",
-          "text": "First, a noisy crowd poured out of the theatre doors right as the lady's diamond brooch vanished."
+          "text": "As the final curtain fell, a dense crowd poured out of the opera hall and jammed the main marble foyer."
         },
         {
           "id": "w1d1s9-e2",
           "order": 2,
           "timeTag": "09:35 PM",
-          "text": "Minutes later, a masked figure pushed past the guard to escape down the narrow side alley."
+          "text": "Five minutes into the crush, an usher slipped past the velvet rope and tried to escape down the side alley with a monogrammed wallet."
         },
         {
           "id": "w1d1s9-e3",
           "order": 3,
           "timeTag": "09:50 PM",
-          "text": "Finally, constables arrived too late to arrest the thief, finding only a dropped theatre ticket."
+          "text": "Before ten o'clock, a patrolling constable blocked the alley exit and moved to arrest the man clutching the stolen wallet."
         }
       ],
       "suspects": [
@@ -989,30 +1029,35 @@
           "name": "費利克斯 Felix",
           "role": "劇院領位員",
           "avatar": "villain",
-          "statement1": "I hold open the velvet doors for royal guests every evening.",
-          "hiddenStatement2": "No masked figure managed to escape down the side alley at 9:35! The side gate was bolted shut and completely blocked!"
+          "statement1": "I've guided theatre patrons for six years—why would I risk my coat over some opera-goer's purse?",
+          "hiddenStatement2": "Escape down the side alley at 9:35? Ridiculous! I never crossed the velvet rope and stayed by the front door the whole time!"
         },
         {
           "name": "伊莎貝爾 Isabelle",
           "role": "歌劇觀眾",
           "avatar": "lady",
-          "statement1": "The performance was lovely until someone bumped my shoulder outside.",
-          "hiddenStatement2": "Right at 9:30, the crowd pushed forward and I felt my diamond brooch disappear."
+          "statement1": "The lobby was packed shoulder to shoulder, and I felt a sharp tug at my husband's coat pocket.",
+          "hiddenStatement2": "The tall usher in the brass-buttoned jacket darted straight under the velvet rope a second after my shout."
         },
         {
           "name": "羅伯特警員 Robert",
           "role": "西區巡警",
           "avatar": "inspector",
-          "statement1": "I ran toward the theatre entrance the instant I heard the whistle.",
-          "hiddenStatement2": "By 9:50, it was too late to arrest the suspect—only a torn ticket remained on the stones."
+          "statement1": "I heard the lady's cry from the street and sealed the side alley before anyone could reach the cabs.",
+          "hiddenStatement2": "Felix was sprinting right toward a waiting black carriage with the stolen wallet stuffed in his glove."
         }
       ],
       "solution": {
         "guiltyIndex": 0,
         "contradictingEventId": "w1d1s9-e2",
-        "confessionEn": "Fine! I unlocked the side alley so Mr. Spade's pickpocket could escape before the police could arrest him!",
-        "confessionZh": "好吧！是我偷偷打開側巷鐵門讓黑桃的扒手逃脫（escape），躲過警方逮捕（arrest）！",
-        "explanationZh": "費利克斯撒謊稱「9:35 沒蒙面人從側巷逃跑（escape）、側門全程鎖死」，直接與時間線②「9:35 蒙面人推開警衛沿狹窄側巷逃逸」正面矛盾！"
+        "confessionEn": "Let go of my collar! I only grabbed the wallet because the night cabbie outside promised double pay if I escaped before ten.",
+        "confessionZh": "鬆開我衣領！我只是收了外面夜班馬車夫雙倍酬勞，趕在十點前把皮夾送出去而已。",
+        "explanationZh": "費利克斯一口咬定自己從未跨過紅絨繩、也沒在 9:35 溜進側巷逃跑，與 9:35 目擊他穿過紅絨繩持贓物奔向側巷的證據正面撞車。"
+      },
+      "openingHook": {
+        "speaker": "哈德森太太 Mrs. Hudson",
+        "icon": "🫖",
+        "text": "「我把馬克斯掉的劇院贈票比對過了，座位正對著包廂走廊！今晚 9:30 散場人潮一擠，買家一定會趁亂交接。」"
       }
     },
     {
@@ -1022,7 +1067,7 @@
       "nodeType": "review",
       "title": "《第10關 🌀溫書關：車站與劇院連環追蹤》",
       "district": "蘇格蘭場 • 中段案件復盤室",
-      "summary": "【第6–9關12字迴旋重溫】警方比對車站、旅館與劇院紀錄，終於鎖定專幫黑桃運貨的馬車夫！",
+      "summary": "夜霧籠罩西區，無牌黑馬車正載著黑桃商會的帳本逃竄！先通過本輪溫書檢核，再攔截這名夜班馬車夫。",
       "reward": 65,
       "reviewWords": [
         "passenger",
@@ -1038,7 +1083,7 @@
         "escape",
         "arrest"
       ],
-      "spadeClue": "D1 溫書暗號 #10：「你已牢記 24 個核心詞！最後 5 關將直搗貝克街暗號核心！」",
+      "spadeClue": "皮箱上鎖的黃銅扣竟刻著「亞瑟老鐘錶鋪」字樣——這把特製暗鎖正是下一站目標。",
       "vocab": [
         {
           "word": "luggage",
@@ -1089,19 +1134,19 @@
           "id": "w1d1s10-e1",
           "order": 1,
           "timeTag": "10:00 PM",
-          "text": "First, a passenger hurried off Platform 9 during a delay carrying luggage that did not belong to him."
+          "text": "Right on the ten o'clock chimes, Scotland Yard received a wire that an unmarked carriage was carrying stolen luggage from the theatre alley."
         },
         {
           "id": "w1d1s10-e2",
           "order": 2,
           "timeTag": "10:20 PM",
-          "text": "Next, a museum guard managed to notice the driver trying to hide stolen goods behind the theatre crowd."
+          "text": "Twenty minutes later, a station clerk noticed the night cabbie trying to escape through the fog along Marylebone Road without his lamps lit."
         },
         {
           "id": "w1d1s10-e3",
           "order": 3,
           "timeTag": "10:40 PM",
-          "text": "Finally, constables blocked the bridge so the carriage driver could not escape arrest."
+          "text": "Before eleven, Inspector Morgan blocked the cobbled lane and forced the black carriage to halt beside the gaslamp."
         }
       ],
       "suspects": [
@@ -1109,30 +1154,35 @@
           "name": "威爾 Will",
           "role": "夜班馬車夫",
           "avatar": "baron",
-          "statement1": "I only pick up honest travellers outside Victoria and King's Cross.",
-          "hiddenStatement2": "Nobody tried to hide any luggage behind the theatre crowd at 10:20! No guard could notice anything because my carriage was empty!"
+          "statement1": "I'm just an honest hackney driver earning a living in the fog; check my licence if you like.",
+          "hiddenStatement2": "Escape down Marylebone Road with my lamps off at 10:20? Pure lies! Nobody noticed my cab near the station—I was parked by the pub!"
         },
         {
           "name": "摩根探員 Morgan",
           "role": "蘇格蘭場探員",
           "avatar": "inspector",
-          "statement1": "We sealed both ends of Waterloo Bridge before eleven o'clock.",
-          "hiddenStatement2": "At 10:40, our roadblock ensured the driver could not escape arrest."
+          "statement1": "We set up two roadblocks the moment the theatre constable telegraphed the carriage description.",
+          "hiddenStatement2": "When we stopped Will's cab, his lanterns were stone cold—clearly unlit for at least half an hour."
         },
         {
           "name": "埃莉諾 Eleanor",
           "role": "月台站務員",
           "avatar": "lady",
-          "statement1": "I assist passengers whenever winter fog delays the evening trains.",
-          "hiddenStatement2": "At ten sharp, I saw a passenger rush off Platform 9 with luggage that didn't belong to him."
+          "statement1": "I was sweeping the station steps at 10:20 when a black carriage rattled past with both lamps dark.",
+          "hiddenStatement2": "I recognized Will's crooked hat right away and waved down the Yard patrol."
         }
       ],
       "solution": {
         "guiltyIndex": 0,
         "contradictingEventId": "w1d1s10-e2",
-        "confessionEn": "Alright! The guard did notice me trying to hide Mr. Spade's luggage behind the crowd!",
-        "confessionZh": "好吧！警衛確實注意到（notice）我把黑桃的行李（luggage）藏在人群後面！",
-        "explanationZh": "【第二輪迴旋溫書完成！】威爾否認 10:20 被警衛注意到（notice）在人群後藏匿（hide）贓物，直接與時間線②矛盾，完整複習第 6–9 關 12 個單字！"
+        "confessionEn": "Alright, halt the horses! I was paid to haul the trunk to the old clockmaker's shop before midnight.",
+        "confessionZh": "行行行，我勒馬就是！有人花錢要我在午夜前把這只皮箱運去老鐘錶鋪。",
+        "explanationZh": "威爾堅稱 10:20 自己停在酒館旁、沒人見過他熄燈逃逸，直接與 10:20 站務員目擊他熄燈沿馬里波恩路疾馳的紀錄矛盾。"
+      },
+      "openingHook": {
+        "speaker": "雷斯特雷德探長 Lestrade",
+        "icon": "🕵️‍♂️",
+        "text": "「從國王十字車站、旅館、博物館一路追到劇院，所有線索都匯到這輛夜班黑馬車上！先快速溫習這五關關鍵字，立刻設卡攔車！」"
       }
     },
     {
@@ -1142,9 +1192,9 @@
       "nodeType": "normal",
       "title": "《第11關：老鐘錶鋪神秘拆鎖案》",
       "district": "貝克街後巷 • 黃銅鐘錶工坊",
-      "summary": "鐘錶師傅修好古董座鐘後，隔天卻發現鐘門被利器撬壞，裡面的暗格空無一物。",
+      "summary": "連夜押著皮箱來到老鐘錶鋪，卻發現店內工作台被人撬過、昂貴古董鐘機芯受損，特製開鎖工具不翼而飛。",
       "reward": 50,
-      "spadeClue": "D1 碎片 #11：「暗格裡原本藏著一份藥劑配方，已經落入藥房內鬼手中。」",
+      "spadeClue": "撬鎖針的委託人指向「攝政街藥房」——黑桃商會要在那裡拿一批強效安眠藥水。",
       "vocab": [
         {
           "word": "repair",
@@ -1197,19 +1247,19 @@
           "id": "w1d1s11-e1",
           "order": 1,
           "timeTag": "06:00 PM",
-          "text": "First, the watchmaker finished his repair on the antique clock without leaving any damage."
+          "text": "Before closing the shutters at dusk, Master Arthur finished his careful repair of the mantelpiece clock and locked his brass tools in the oak chest."
         },
         {
           "id": "w1d1s11-e2",
           "order": 2,
           "timeTag": "08:00 PM",
-          "text": "Later, an apprentice returned to the shop carrying a sharp iron tool hidden inside his coat."
+          "text": "Two hours later, the apprentice crept back inside and caused visible damage to the brass lock while prying open the tool chest."
         },
         {
           "id": "w1d1s11-e3",
           "order": 3,
           "timeTag": "09:00 PM",
-          "text": "Finally, the owner discovered heavy damage on the clock door and a missing secret compartment."
+          "text": "When the client arrived at nine for her late pickup, the shop bell rang over a broken lock and a missing steel pick."
         }
       ],
       "suspects": [
@@ -1217,30 +1267,35 @@
           "name": "亞瑟師傅 Arthur",
           "role": "老鐘錶師",
           "avatar": "scholar",
-          "statement1": "I treat every Victorian timepiece with gentle hands and pure oil.",
-          "hiddenStatement2": "When I finished the repair at six o'clock, the wooden clock door had zero damage."
+          "statement1": "Forty years on Baker Street, and I've never left a single chisel out of place before locking up.",
+          "hiddenStatement2": "Only Leon knew where I hide the spare drawer key, and the scratches on the oak chest are fresh."
         },
         {
           "name": "里昂 Leon",
           "role": "鐘錶學徒",
           "avatar": "gentleman",
-          "statement1": "I sweep the brass shavings and lock up the tools before going home.",
-          "hiddenStatement2": "I didn't cause any damage—and I never returned to the shop at eight o'clock carrying any iron tool!"
+          "statement1": "Master Arthur's eyes aren't what they used to be; perhaps he simply mislaid his own tool.",
+          "hiddenStatement2": "Damage the lock at eight? Never! I left at six with the master and didn't touch a single tool in that oak chest!"
         },
         {
           "name": "葛蕾絲 Grace",
           "role": "古董鐘委託人",
           "avatar": "lady",
-          "statement1": "I brought my grandfather's clock here merely for a routine cleaning.",
-          "hiddenStatement2": "When we checked at nine o'clock, the heavy damage on the door proved someone forced it open."
+          "statement1": "I only came late because my carriage was delayed, and I saw a boy darting out the back alley.",
+          "hiddenStatement2": "He was wiping machine oil off his cuff and clutching a slim steel tool wrapped in cloth."
         }
       ],
       "solution": {
         "guiltyIndex": 1,
         "contradictingEventId": "w1d1s11-e2",
-        "confessionEn": "Fine! I brought that iron tool back at eight to pry open the clock for Mr. Spade!",
-        "confessionZh": "好吧！我八點確實帶著鐵製工具（tool）回來撬壞（damage）了座鐘！",
-        "explanationZh": "里昂否認八點帶着鐵製工具（tool）返回工坊，直接與時間線②「八點學徒把鋒利鐵工具藏在外套裡回到店內」正面矛盾！"
+        "confessionEn": "Please don't tell Master Arthur! A pharmacist on Regent Street paid me to steal a lockpick so he could open the night cabinet.",
+        "confessionZh": "求你別告訴師傅！是攝政街藥房的醫生出錢讓我偷一根萬能撬鎖針，說要開今晚的藥櫃。",
+        "explanationZh": "里昂聲稱六點就離開、從未碰過工具箱也未損壞鎖頭，與 08:00 學徒潛回工坊撬箱留下新鮮損毀痕跡的證據矛盾。"
+      },
+      "openingHook": {
+        "speaker": "哈德森太太 Mrs. Hudson",
+        "icon": "🫖",
+        "text": "「馬車夫招出的老鐘錶鋪就在轉角！可亞瑟師傅剛派人來求救，說昨晚有人潛進工坊動了他的精密工具，連客戶的古董鐘都弄壞了。」"
       }
     },
     {
@@ -1250,9 +1305,9 @@
       "nodeType": "hard",
       "title": "《第12關 🔥難關：攝政街藥房迷藥失竊案》",
       "district": "攝政街 • 皇家藥劑房",
-      "summary": "一瓶強效安眠藥水從藥櫃消失，值班書記竟在喝茶後出現離奇昏睡症狀。",
+      "summary": "趕到攝政街藥房時，夜班書記已昏昏欲睡——高濃度鎮靜藥水整瓶失竊，駐店藥劑師卻把鍋全甩給書記生病。",
       "reward": 75,
-      "spadeClue": "D1 碎片 #12：「藥水瓶上的編號對應街角花店的暗號紙條！」",
+      "spadeClue": "藥劑師供出黑桃商會靠「街角花店」的深紅絲帶傳遞暗號，下一次交接就在今晚八點。",
       "vocab": [
         {
           "word": "medicine",
@@ -1304,19 +1359,19 @@
           "id": "w1d1s12-e1",
           "order": 1,
           "timeTag": "07:00 PM",
-          "text": "First, a bottle of strong sleeping medicine vanished from the locked chemist cabinet without any lock damage."
+          "text": "At the start of the evening shift, the supplier signed off three sealed bottles of strong sleeping medicine into the locked back cabinet."
         },
         {
           "id": "w1d1s12-e2",
           "order": 2,
           "timeTag": "07:30 PM",
-          "text": "Next, the night clerk showed every symptom of sudden drowsiness right after drinking his evening tea."
+          "text": "Half an hour later, the resident pharmacist mixed a bitter drop into the clerk's tea, triggering an immediate symptom of heavy drowsiness."
         },
         {
           "id": "w1d1s12-e3",
           "order": 3,
           "timeTag": "08:30 PM",
-          "text": "Ultimately, doctors helped the clerk recover, yet police could not recover the stolen bottle."
+          "text": "An hour after collapsing at his desk, the young clerk began to recover and remembered seeing Dr. Simon unlock the cabinet with a slim steel pick."
         }
       ],
       "suspects": [
@@ -1324,30 +1379,35 @@
           "name": "西蒙醫生 Simon",
           "role": "駐店藥劑師",
           "avatar": "baron",
-          "statement1": "Every glass vial in my pharmacy is numbered and locked at dusk.",
-          "hiddenStatement2": "My clerk didn't get drugged! He showed no symptom of drowsiness at 7:30—he was wide awake chatting with customers!"
+          "statement1": "Poor Oliver has been overworking all week; a sudden dizzy spell is hardly a police matter.",
+          "hiddenStatement2": "Put something in his tea at 7:30? Outrageous! He showed no symptom of drowsiness until well past nine, and I never went near his cup!"
         },
         {
           "name": "奧利佛 Oliver",
           "role": "夜班藥房書記",
           "avatar": "gentleman",
-          "statement1": "My head still feels heavy, Detective, though I am starting to feel better.",
-          "hiddenStatement2": "Thank goodness the doctor helped me recover by 8:30, even though the medicine bottle is still gone."
+          "statement1": "My head still spins, Detective, yet I swear Dr. Simon handed me that mug right before everything blurred.",
+          "hiddenStatement2": "Before my eyes shut, I saw him pocket the sleeping medicine and wrap a note in a crimson ribbon."
         },
         {
           "name": "海倫 Helen",
           "role": "藥品供應商",
           "avatar": "lady",
-          "statement1": "I deliver sealed tonic bottles to Regent Street every Thursday afternoon.",
-          "hiddenStatement2": "At seven o'clock, I noticed the sleeping medicine was missing even though the cabinet lock had no damage."
+          "statement1": "I delivered three sealed bottles at seven sharp; the lock was untouched when I signed the ledger.",
+          "hiddenStatement2": "Dr. Simon kept asking me how fast that particular medicine wears off before someone can recover."
         }
       ],
       "solution": {
         "guiltyIndex": 0,
         "contradictingEventId": "w1d1s12-e2",
-        "confessionEn": "Enough! I slipped the sleeping medicine into his tea so Mr. Spade could take the vial!",
-        "confessionZh": "夠了！是我把安眠藥水（medicine）放進他茶裡，好讓黑桃先生拿走藥瓶！",
-        "explanationZh": "西蒙醫生謊稱「書記 7:30 完全沒有昏睡症狀（symptom）、全程清醒聊天」，直接與時間線②「7:30 夜班書記喝茶後出現明顯昏睡症狀」矛盾！"
+        "confessionEn": "Enough! I slipped him a mild dose to lift the medicine—my buyer leaves her orders tied to silk ribbons at the corner flower shop.",
+        "confessionZh": "夠了！我只下了輕劑量好順走藥瓶——我的買家每次都把指令綁在街角花店的絲帶上。",
+        "explanationZh": "西蒙醫生堅稱書記九點後才出現嗜睡症狀、自己 7:30 未碰過茶杯，直接與 7:30 下藥後書記立刻出現強烈昏睡症狀的紀錄矛盾。"
+      },
+      "openingHook": {
+        "speaker": "雷斯特雷德探長 Lestrade",
+        "icon": "🕵️‍♂️",
+        "text": "「學徒偷撬鎖針就是為了這家攝政街藥房！他們要迷藥肯定是用來對付守夜人——快進去，趁藥效還沒退查清楚！」"
       }
     },
     {
@@ -1357,9 +1417,9 @@
       "nodeType": "normal",
       "title": "《第13關：街角花店絲帶密信案》",
       "district": "貝克街轉角 • 霧都花坊",
-      "summary": "一束黃玫瑰的絲帶裡藏著神秘暗號，花店後門在暴風雨夜竟毫無防護地敞開。",
+      "summary": "埋伏在街角花店外，一束綁著深紅絲帶的白玫瑰剛送到後門，裡頭夾著的密信竟在學徒手中被火漆重新封口。",
       "reward": 50,
-      "spadeClue": "D1 碎片 #13：「絲帶密信寫著：『午夜十二點，閣樓提燈為號。』」",
+      "spadeClue": "絲帶密信直指「今晚 11:30 貝克街閣樓提燈暗號」——那閣樓就在我們 221B 對面！",
       "vocab": [
         {
           "word": "secret",
@@ -1413,19 +1473,19 @@
           "id": "w1d1s13-e1",
           "order": 1,
           "timeTag": "05:00 PM",
-          "text": "First, a florist tucked a secret note inside the silk ribbon of a yellow rose bouquet."
+          "text": "Just as the street lamps flickered on, Mrs. Rose tied a fresh white bouquet to protect a client's private letter from the drizzle."
         },
         {
           "id": "w1d1s13-e2",
           "order": 2,
           "timeTag": "06:30 PM",
-          "text": "Next, heavy wooden shutters were bolted to protect the front glass before the storm hit."
+          "text": "Ninety minutes later, a patrolling officer paused outside the window to explain why Scotland Yard was watching the street."
         },
         {
           "id": "w1d1s13-e3",
           "order": 3,
           "timeTag": "08:00 PM",
-          "text": "Finally, the assistant could not explain why the back garden gate stood unlocked in the rain."
+          "text": "Right on the stroke of eight, the shop apprentice slipped the secret ribbon note into his boot and tried to burn the original envelope."
         }
       ],
       "suspects": [
@@ -1433,30 +1493,35 @@
           "name": "蘿絲 Rose",
           "role": "花店老闆娘",
           "avatar": "lady",
-          "statement1": "I arrange fresh roses for every parlour along Baker Street.",
-          "hiddenStatement2": "I bolted the heavy wooden shutters myself at 6:30 to protect the front window from the storm."
+          "statement1": "I've arranged flowers on this corner for twenty years; I never read what gentlemen tuck inside their cards.",
+          "hiddenStatement2": "Nigel hovered around that white bouquet all evening and kept sneaking matches into the back storeroom."
         },
         {
           "name": "奈傑爾 Nigel",
           "role": "花店學徒",
           "avatar": "villain",
-          "statement1": "I only trim rose stems and sweep wet leaves off the stone floor.",
-          "hiddenStatement2": "I never left anything unlocked—and I didn't fail to explain a thing! The back gate was tightly locked at eight o'clock!"
+          "statement1": "Why are you staring at my boots? I'm just sweeping petals before closing time!",
+          "hiddenStatement2": "Steal a secret note at eight? Rubbish! I never touched any ribbon letter and I've never even lit a match in this shop!"
         },
         {
           "name": "愛麗絲偵探 Alice",
           "role": "巡邏女警",
           "avatar": "inspector",
-          "statement1": "I spotted a bright yellow ribbon lying in a puddle behind the flower stall.",
-          "hiddenStatement2": "Inside that ribbon from five o'clock was a folded secret note signed with a tiny spade."
+          "statement1": "I briefed Mrs. Rose at 6:30 and kept my eye on the rear alley from across the cobblestones.",
+          "hiddenStatement2": "At eight sharp, I saw smoke curling from the storeroom grate right as Nigel shoved a crimson ribbon into his boot."
         }
       ],
       "solution": {
         "guiltyIndex": 1,
         "contradictingEventId": "w1d1s13-e3",
-        "confessionEn": "Alright! I left the back gate open so Mr. Spade's messenger could grab the secret note!",
-        "confessionZh": "好吧！是我故意不鎖後門，讓黑桃信差來拿走那張秘密（secret）字條！",
-        "explanationZh": "奈傑爾堅稱「八點時後門鎖得死死的、完全沒什麼無法解釋（explain）的事」，直接與時間線③「八點學徒無法解釋為何後院鐵門在雨中敞開未鎖」矛盾！"
+        "confessionEn": "Alright, take the blasted ribbon! The note says to flash a lantern from the Baker Street attic at 11:30 tonight.",
+        "confessionZh": "拿去吧，這條該死的絲帶！密信寫著今晚十一點半要在貝克街閣樓打提燈暗號。",
+        "explanationZh": "奈傑爾一口否認八點碰過絲帶密信或點過火柴，直接與 8:00 他將密信塞進靴筒並企圖燒毀原信封的現場證據矛盾。"
+      },
+      "openingHook": {
+        "speaker": "哈德森太太 Mrs. Hudson",
+        "icon": "🫖",
+        "text": "「街角花店我天天去買花，蘿絲老闆娘絕不是壞人——但她們新來的學徒今晚一直盯著後門的紅絲帶，肯定有鬼！」"
       }
     },
     {
@@ -1466,9 +1531,9 @@
       "nodeType": "normal",
       "title": "《第14關：貝克街閣樓午夜提燈案》",
       "district": "貝克街 219 號 • 頂樓閣樓",
-      "summary": "子夜濃霧中，對面空屋閣樓突然閃起詭異燈光，街坊聽到巷口傳來急促呼救聲。",
+      "summary": "午夜將近，對面貝克街閣樓突然亮起三長兩短的提燈暗號！陌生男子翻窗潛逃，街坊一片驚呼。",
       "reward": 55,
-      "spadeClue": "D1 碎片 #14：「十四塊貝克街線索全部湊齊——黑桃市集頭目今晚就在霧區總部現身！」",
+      "spadeClue": "十四宗線索全部收束——午夜十二點，貝克街市集大廳，直面黑桃市集分舵主「格里芬總管」！",
       "vocab": [
         {
           "word": "neighbor",
@@ -1521,19 +1586,19 @@
           "id": "w1d1s14-e1",
           "order": 1,
           "timeTag": "11:30 PM",
-          "text": "First, an alert neighbor spotted a tall stranger knocking twice on the empty house's side door."
+          "text": "Half an hour before midnight, a watchful neighbor spotted a hooded stranger signalling three times with a brass lantern from the attic window."
         },
         {
           "id": "w1d1s14-e2",
           "order": 2,
           "timeTag": "11:45 PM",
-          "text": "Minutes later, a brass lantern flashed three times from the top attic window as a secret signal."
+          "text": "Fifteen minutes later, Mrs. Hudson threw open her casement and began to shout down the foggy street for the night watchman."
         },
         {
           "id": "w1d1s14-e3",
           "order": 3,
           "timeTag": "11:55 PM",
-          "text": "Finally, residents heard a watchman shout for the police right before the stranger ran into the fog."
+          "text": "Five minutes before midnight, the watchman cornered the antique buyer near the drainpipe with a warm brass lantern under his cloak."
         }
       ],
       "suspects": [
@@ -1541,30 +1606,35 @@
           "name": "哈德森太太 Hudson",
           "role": "街坊房東",
           "avatar": "lady",
-          "statement1": "I always glance out my parlour curtain before blowing out the lamp.",
-          "hiddenStatement2": "At 11:45, I definitely saw a lantern flash three times from the top attic window."
+          "statement1": "I know every soul on Baker Street, and that tall man in the attic was a complete stranger to this block.",
+          "hiddenStatement2": "I shouted as loud as my lungs allowed the moment I saw the third lantern flash."
         },
         {
           "name": "維克多 Victor",
           "role": "古董收購商",
           "avatar": "baron",
-          "statement1": "I was merely taking a late evening stroll after dinner.",
-          "hiddenStatement2": "Your neighbor is imagining things! Nobody knocked on that side door at 11:30—no tall stranger was anywhere near that empty house!"
+          "statement1": "Good heavens, Detective—I merely stepped out for a breath of evening air after dinner.",
+          "hiddenStatement2": "A stranger flashing a lantern in that attic at 11:30? Absurd! No neighbor could have seen me up there—I never entered that building!"
         },
         {
           "name": "湯瑪斯 Thomas",
           "role": "夜班更夫",
           "avatar": "inspector",
-          "statement1": "I patrol Baker Street every hour with my wooden baton and whistle.",
-          "hiddenStatement2": "At 11:55, I did shout for the police when a cloaked figure vaulted over the alley wall."
+          "statement1": "Mrs. Hudson's shout echoed all the way to the corner, so I sprinted straight toward the drainpipe.",
+          "hiddenStatement2": "When I grabbed Victor's cloak at 11:55, the brass lantern underneath was still hot enough to sting my palm."
         }
       ],
       "solution": {
         "guiltyIndex": 1,
         "contradictingEventId": "w1d1s14-e1",
-        "confessionEn": "Curse that nosy neighbor! Yes, I was the stranger signalling Mr. Spade's Baker Street boss!",
-        "confessionZh": "該死的多事鄰居（neighbor）！沒錯，我就是那個給黑桃頭目發信號的陌生人（stranger）！",
-        "explanationZh": "維克多否認 11:30 有高個陌生人（stranger）敲過空屋側門、說鄰居（neighbor）產生幻覺，直接與時間線①「11:30 警覺的鄰居目擊高個陌生人敲了兩下空屋側門」正面矛盾！"
+        "confessionEn": "Fine—I flashed the signal! The midnight meeting is at the Baker Street Market Hall, and Guildmaster Griffin runs the whole Spade ring!",
+        "confessionZh": "算你贏——暗號是我打的！午夜總集會就在貝克街市集大廳，整個黑桃分舵的幕後老大就是格里芬總管！",
+        "explanationZh": "維克多堅稱 11:30 從未進過閣樓也絕無鄰居看見他打燈號，直接與 11:30 街坊親眼目擊陌生身影在閣樓連閃三下提燈的證據衝突。"
+      },
+      "openingHook": {
+        "speaker": "哈德森太太 Mrs. Hudson",
+        "icon": "🫖",
+        "text": "「天啊，密信說的閣樓就在我們 221B 對面！剛才十一點半真的閃了三長兩短的提燈，我一開窗就看見有個陌生人影！」"
       }
     },
     {
@@ -1574,7 +1644,7 @@
       "nodeType": "boss_review",
       "title": "《第15關 👑終極溫書難關：貝克街市集黑桃總決戰》",
       "district": "貝克街地下倉庫 • D1 區域總決戰（2× £）",
-      "summary": "【D1 全區 36 字終極大考】市集、郵局、車站與藥房的所有線索匯聚一堂，揭穿黑桃霧區總管真面目！",
+      "summary": "午夜十二點鐘聲響起！從茶館錯帳到閣樓暗號，十四案證物全部指向市集商會會長格里芬——今晚就在大廳將他一網打盡！",
       "reward": 120,
       "reviewWords": [
         "customer",
@@ -1614,7 +1684,7 @@
         "stranger",
         "shout"
       ],
-      "spadeClue": "👑 D1 稱霸獎盃：「恭喜通關貝克街 15 關大循環！你已紮實掌握 36 個 A1–A2 核心詞族！」",
+      "spadeClue": "🎉 D1 貝克街市集分舵瓦解！總帳最後一頁蓋著「泰晤士河碼頭 • D2 航線」印章——你的偵探旅程正式邁入泰晤士迷霧區！",
       "vocab": [
         {
           "word": "recover",
@@ -1668,19 +1738,19 @@
           "id": "w1d1s15-e1",
           "order": 1,
           "timeTag": "12:00 AM",
-          "text": "First, a mysterious stranger used an iron tool to open the warehouse where stolen parcels, luggage, and medicine were hidden."
+          "text": "As midnight struck over Baker Street, Inspector Lestrade surrounded the market hall to protect the final ledger from being burned."
         },
         {
           "id": "w1d1s15-e2",
           "order": 2,
           "timeTag": "12:15 AM",
-          "text": "Next, an alert neighbor began to shout while Scotland Yard surrounded the alley so nobody could escape arrest."
+          "text": "Quarter past midnight, Emily testified that a hooded stranger had ordered every stall runner to pass stolen goods through the guild office."
         },
         {
           "id": "w1d1s15-e3",
           "order": 3,
           "timeTag": "12:30 AM",
-          "text": "Ultimately, detectives managed to recover every stolen item and protect the market's secret ledger from damage."
+          "text": "Half an hour after midnight, detectives rushed the inner vault to recover the master Spade ledger straight from Guildmaster Griffin's locked desk."
         }
       ],
       "suspects": [
@@ -1688,30 +1758,35 @@
           "name": "雷斯特雷德探長 Lestrade",
           "role": "蘇格蘭場探長",
           "avatar": "inspector",
-          "statement1": "We have waited all month to shut down Mr. Spade's Baker Street warehouse.",
-          "hiddenStatement2": "At 12:15, a brave neighbor's shout alerted our officers so the gang couldn't escape arrest."
+          "statement1": "Every exit is sealed, Detective—the Baker Street Spade Syndicate ends right here tonight.",
+          "hiddenStatement2": "Griffin's own wax seal matches the spade mark on the very first tea shop card you found."
         },
         {
           "name": "格里芬總管 Griffin",
           "role": "市集商會會長",
           "avatar": "villain",
-          "statement1": "I have served Baker Street shopkeepers faithfully for twenty years!",
-          "hiddenStatement2": "You have zero proof! Scotland Yard failed to recover a single stolen item at 12:30—the warehouse was completely empty and no ledger existed!"
+          "statement1": "This is an outrage! I am the respected chairman of the Market Guild, not some back-alley thief!",
+          "hiddenStatement2": "Recover a Spade ledger from my desk at 12:30? Pure fabrication! My locked drawer holds nothing but honest guild dues!"
         },
         {
           "name": "艾蜜莉 Emily",
           "role": "郵局與市集代表",
           "avatar": "lady",
-          "statement1": "All of us shopkeepers want our parcels, recipes, and goods back safely.",
-          "hiddenStatement2": "At midnight, we saw a tall stranger unlock the warehouse with an iron tool."
+          "statement1": "I represent half the honest merchants on this street, and we've been terrified of Griffin's thugs for months.",
+          "hiddenStatement2": "Every missing parcel, swapped ring, and drugged clerk led straight back to Griffin's inner vault."
         }
       ],
       "solution": {
         "guiltyIndex": 1,
         "contradictingEventId": "w1d1s15-e3",
-        "confessionEn": "Impossible! How did you recover everything and protect the ledger?! Mr. Spade will hear of this!",
-        "confessionZh": "不可能！你們怎麼能找回（recover）所有失物還保護（protect）住帳冊？！黑桃先生不會放過你的！",
-        "explanationZh": "【👑 終極溫書難關破獲！】格里芬總管撒謊稱「12:30 蘇格蘭場一樣失物也沒找回（recover）、倉庫全空」，直接與時間線③「12:30 偵探找回所有失物並保護秘密帳冊免於損壞」正面矛盾！你已徹底稱霸 Level 1 第一街區全部 15 關！"
+        "confessionEn": "You meddling 221B detective! Even if you recover my ledger tonight, Mr. Spade's ships on the Thames have already set sail!",
+        "confessionZh": "多管閒事的 221B 偵探！就算今晚被你追回總帳，黑桃先生在泰晤士河上的貨船早就起錨了！",
+        "explanationZh": "格里芬總管抵賴抽屜裡只有正當會費、絕無黑桃總帳，直接被 12:30 警方衝入內室從其上鎖辦公桌起獲總帳的鐵證擊潰！"
+      },
+      "openingHook": {
+        "speaker": "雷斯特雷德探長 Lestrade",
+        "icon": "🕵️‍♂️",
+        "text": "「整個貝克街的十四條線索全收束在今晚了！格里芬總管就在市集大廳裡銷毀總帳，拿出你的真本事——這是 D1 終極一戰！」"
       }
     },
     {
