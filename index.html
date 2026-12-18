@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>221B Lexicon 倫敦詞彙偵探社 v6.0 電影沉浸版</title>
+  <title>221B Lexicon 倫敦詞彙偵探社 v7.0 電影視覺版</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&display=swap" rel="stylesheet" />
@@ -86,6 +86,39 @@
         linear-gradient(155deg, #f7eedc 0%, #efe0c1 55%, #e5cfa6 100%);
       color: #241912;
       box-shadow: inset 0 0 24px rgba(92, 62, 32, 0.22), 0 8px 20px rgba(0, 0, 0, 0.48);
+    }
+    /* [TICKET-1003] v7.0 羊皮紙結案指證報告 (.receipt-paper) */
+    .receipt-paper {
+      background:
+        radial-gradient(circle at 90% 10%, rgba(130, 96, 48, 0.16) 0%, transparent 32%),
+        radial-gradient(circle at 10% 92%, rgba(110, 76, 36, 0.14) 0%, transparent 28%),
+        repeating-linear-gradient(0deg, rgba(120, 88, 44, 0.025) 0px, rgba(120, 88, 44, 0.025) 1px, transparent 1px, transparent 22px),
+        linear-gradient(160deg, #faf2df 0%, #f3e5c5 52%, #e8d2a6 100%);
+      color: #2c2317;
+      border: 2px solid #b99654;
+      box-shadow:
+        inset 0 0 26px rgba(130, 96, 48, 0.28),
+        inset 0 0 0 4px rgba(185, 150, 84, 0.18),
+        0 10px 26px rgba(0, 0, 0, 0.55);
+    }
+    .receipt-paper .word-token:hover,
+    .receipt-paper .word-token:active {
+      background-color: rgba(180, 83, 9, 0.16);
+    }
+    .receipt-paper .word-token.active-token {
+      background-color: rgba(180, 83, 9, 0.24);
+      color: #5c2706;
+      box-shadow: 0 0 0 1px rgba(146, 64, 14, 0.55);
+    }
+    .receipt-paper .tap-phrase {
+      border-bottom: 1.5px dashed rgba(146, 64, 14, 0.68);
+    }
+    .dossier-vintage-stamp {
+      border: 2px double rgba(158, 27, 36, 0.72);
+      color: rgba(130, 20, 28, 0.85);
+      background: rgba(158, 27, 36, 0.06);
+      transform: rotate(-7deg);
+      box-shadow: inset 0 0 0 1px rgba(158, 27, 36, 0.22);
     }
     .ink-blot {
       position: absolute;
@@ -267,14 +300,32 @@
       transition: transform 0.16s ease, background 0.2s ease, border-color 0.2s ease;
     }
     .hotspot-dot:active { transform: translate(-50%, -50%) scale(0.92); }
-    .hotspot-dot.inspected {
-      width: 26px;
-      height: 26px;
+    .hotspot-dot.unfound {
+      width: 34px;
+      height: 34px;
+      background: radial-gradient(circle, #f3d285 0%, #b88428 100%);
+      border-color: #fff7e0;
+      color: #191208;
+      animation: hotspotPulse 1.9s infinite;
+    }
+    .hotspot-dot.inspected,
+    .hotspot-dot.found {
+      width: 28px;
+      height: 28px;
       background: rgba(16, 122, 85, 0.94);
       border-color: #bbf7d0;
       color: #ffffff;
       animation: none;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+    }
+
+    /* [TICKET-1002] Visual Scene Bottom Sheet Slide-Up */
+    @keyframes slideUpSheet {
+      from { transform: translateY(100%); opacity: 0.6; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .sheet-enter {
+      animation: slideUpSheet 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
   </style>
 </head>
@@ -339,7 +390,7 @@
           <div class="absolute top-2 right-2 w-2 h-2 rounded-full bg-brass-500/70"></div>
           <div class="absolute bottom-2 left-2 w-2 h-2 rounded-full bg-brass-500/70"></div>
           <div class="absolute bottom-2 right-2 w-2 h-2 rounded-full bg-brass-500/70"></div>
-          <p class="text-[11px] tracking-[0.2em] uppercase text-brass-400 font-semibold">Baker Street • v6.0 電影沉浸版</p>
+          <p class="text-[11px] tracking-[0.2em] uppercase text-brass-400 font-semibold">Baker Street • v7.0 電影視覺版</p>
           <h1 class="font-serif text-2xl font-bold text-parchment-50 mt-1 tracking-wide">221B Lexicon</h1>
           <p class="font-serif text-base text-brass-300 mt-0.5">倫敦詞彙偵探社</p>
           <div class="w-16 h-[1px] bg-brass-500/50 mx-auto my-3"></div>
@@ -552,6 +603,181 @@
           <div id="office-shop-list" class="flex-1 overflow-y-auto noir-scroll px-3.5 pb-4 space-y-2.5"></div>
         </section>
 
+        <!-- ==================== [TICKET-1001] VISUAL MODE PHASE 0: PROLOGUE COLD OPEN ==================== -->
+        <section id="screen-v-intro" class="hidden flex-1 flex flex-col min-h-0">
+          <div class="shrink-0 px-3.5 pt-2 pb-2 bg-noir-850/95 border-b border-brass-500/25">
+            <div class="flex items-center justify-between gap-2">
+              <button id="btn-exit-v-intro" type="button" class="text-xs text-parchment-200/75 hover:text-brass-300 py-0.5 px-1 rounded-lg">← 返回大廳</button>
+              <div class="flex items-center gap-1.5 min-w-0">
+                <span class="font-cinzel text-[10px] font-bold tracking-widest text-brass-400 uppercase">PROLOGUE</span>
+                <span class="text-brass-500/40">·</span>
+                <span id="v-intro-case-title" class="text-xs font-bold text-brass-300 truncate">案情序幕</span>
+              </div>
+              <button id="btn-v-intro-skip" type="button" class="text-xs font-semibold text-brass-300 hover:text-brass-200 py-0.5 px-1.5 rounded-lg shrink-0">跳過序幕 ▸</button>
+            </div>
+            <!-- Minimal 3-segment progress bar: PROLOGUE -> SCENE -> DEDUCTION -->
+            <div class="mt-2 grid grid-cols-3 gap-1.5">
+              <div>
+                <div class="h-1 rounded-full bg-[#e2bc67] shadow-[0_0_8px_rgba(226,188,103,0.5)]"></div>
+                <div class="mt-1 text-[9px] font-cinzel tracking-wider text-center text-brass-300 font-bold">PROLOGUE</div>
+              </div>
+              <div>
+                <div class="h-1 rounded-full bg-brass-500/20"></div>
+                <div class="mt-1 text-[9px] font-cinzel tracking-wider text-center text-parchment-200/45">SCENE</div>
+              </div>
+              <div>
+                <div class="h-1 rounded-full bg-brass-500/20"></div>
+                <div class="mt-1 text-[9px] font-cinzel tracking-wider text-center text-parchment-200/45">DEDUCTION</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex-1 min-h-0 overflow-y-auto noir-scroll px-3.5 py-3 space-y-3">
+            <!-- External WebP Prologue Image (strictly non-Base64, auto-hidden on error) -->
+            <div id="v-intro-img-wrap" class="hidden relative rounded-xl overflow-hidden border border-brass-500/35 bg-noir-900 shadow-lg">
+              <img id="v-intro-img" class="w-full h-[180px] rounded-xl object-cover" loading="lazy" alt="Prologue Scene" />
+              <div class="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-noir-950/90 to-transparent"></div>
+            </div>
+
+            <!-- Opening Dialogue Card (tap-to-lookup English + SpeechEngine, NO one-click translation button) -->
+            <div id="v-intro-card" class="rounded-xl bg-noir-850/95 border border-brass-500/35 p-4 shadow-lg space-y-2.5">
+              <div class="flex items-center justify-between gap-2 border-b border-brass-500/20 pb-2">
+                <div id="v-intro-speaker" class="text-xs font-bold text-brass-300 tracking-wide">🕵️ 221B 序幕簡報</div>
+                <button id="btn-v-intro-speak" type="button" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-noir-800 border border-brass-500/35 text-[11px] font-bold text-brass-200 hover:bg-noir-700 active:scale-95 transition">
+                  <span>🔊</span>
+                  <span>朗讀英文</span>
+                </button>
+              </div>
+              <p id="v-intro-text-en" class="font-serif text-[16px] leading-relaxed text-parchment-100"></p>
+              <p id="v-intro-text-zh" class="hidden text-[13px] leading-relaxed text-parchment-200/80 border-t border-brass-500/15 pt-2.5"></p>
+              <div class="text-[11px] text-parchment-200/55 pt-1">
+                💡 點擊英文單字或片語可即時啟動放大鏡查詞與發音。
+              </div>
+            </div>
+          </div>
+
+          <div class="shrink-0 bg-noir-950/95 border-t border-brass-500/25 px-3.5 pt-2.5 safe-area-bottom">
+            <button id="btn-v-intro-continue" type="button" class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-brass-600 via-brass-500 to-brass-400 text-noir-950 font-bold text-sm shadow-lg active:scale-[0.98] transition">
+              🔍 進入現場搜證 →
+            </button>
+          </div>
+        </section>
+
+        <!-- ==================== [TICKET-1002] VISUAL MODE PHASE 1: SCENE HOTSPOT INVESTIGATION ==================== -->
+        <section id="screen-v-scene" class="hidden flex-1 flex flex-col min-h-0">
+          <!-- Top Bar: Case Title, Patience, 3-Segment Progress Bar (#2 Lit), Notebook Button -->
+          <div class="shrink-0 px-3.5 pt-2 pb-2 bg-noir-850/95 border-b border-brass-500/25">
+            <div class="flex items-center justify-between gap-2">
+              <button id="btn-exit-v-scene" type="button" class="text-xs text-parchment-200/75 hover:text-brass-300 py-0.5 px-1 rounded-lg shrink-0">← 撤離</button>
+              <div class="flex items-center gap-1.5 min-w-0">
+                <span class="font-cinzel text-[10px] font-bold tracking-widest text-brass-400 uppercase shrink-0">SCENE</span>
+                <span class="text-brass-500/40 shrink-0">·</span>
+                <span id="v-scene-case-title" class="text-xs font-bold text-brass-300 truncate">現場搜證</span>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <div id="v-scene-patience" class="text-xs font-semibold">☕☕☕</div>
+                <button id="btn-v-scene-notebook" type="button" class="px-2 py-1 rounded-lg bg-noir-800 border border-brass-500/40 text-brass-300 font-bold text-[10px] active:scale-95 transition">📓 筆記</button>
+              </div>
+            </div>
+            <!-- 3-Segment Progress Bar (Segment 2 Lit) -->
+            <div class="mt-2 grid grid-cols-3 gap-1.5">
+              <div>
+                <div class="h-1 rounded-full bg-[#e2bc67]/75"></div>
+                <div class="mt-1 text-[9px] font-cinzel tracking-wider text-center text-parchment-200/55">PROLOGUE</div>
+              </div>
+              <div>
+                <div class="h-1 rounded-full bg-[#e2bc67] shadow-[0_0_8px_rgba(226,188,103,0.55)]"></div>
+                <div class="mt-1 text-[9px] font-cinzel tracking-wider text-center text-brass-300 font-bold">SCENE</div>
+              </div>
+              <div>
+                <div class="h-1 rounded-full bg-brass-500/20"></div>
+                <div class="mt-1 text-[9px] font-cinzel tracking-wider text-center text-parchment-200/45">DEDUCTION</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Center Stage: Visual Scene + Collected Evidence List -->
+          <div class="flex-1 min-h-0 overflow-y-auto noir-scroll px-3.5 pt-2.5 pb-2 space-y-2.5">
+            <div class="flex items-center justify-between text-[11px] px-0.5">
+              <span class="text-parchment-200/80 font-medium">🔍 點擊現場呼吸光點搜集線索</span>
+              <span id="v-scene-progress-badge" class="font-mono font-bold text-brass-300 px-2 py-0.5 rounded-full bg-noir-850 border border-brass-500/35">0 / 0</span>
+            </div>
+
+            <!-- Visual Scene Container (240px) -->
+            <div id="v-scene-img-box" class="relative w-full h-[240px] rounded-2xl overflow-hidden border border-brass-500/40 bg-noir-950 shadow-inner">
+              <img id="v-scene-img" loading="lazy" alt="倫敦案發現場實景圖" class="w-full h-full object-cover select-none" />
+              <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-noir-950/55 via-transparent to-transparent"></div>
+              <div id="v-scene-hotspots-layer" class="absolute inset-0"></div>
+            </div>
+
+            <!-- Image Load Fallback: Text Clue Mode (Guarantees Zero Soft-Lock) -->
+            <div id="v-scene-text-fallback" class="hidden rounded-2xl bg-noir-850/95 border border-brass-500/40 p-3 space-y-2 shadow-inner">
+              <div class="flex items-center justify-between gap-2 border-b border-brass-500/20 pb-1.5">
+                <span class="text-xs font-bold text-brass-300">📜 已自動切換為文字線索模式</span>
+                <span class="text-[10px] text-parchment-200/60">點擊各線索按鈕搜證</span>
+              </div>
+              <div id="v-scene-fallback-list" class="grid grid-cols-1 gap-1.5"></div>
+            </div>
+
+            <!-- Collected Evidence List (Compact Reviewable Cards) -->
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between text-[11px] px-0.5">
+                <span class="font-bold text-brass-300">💼 已搜集證物清單</span>
+                <span class="text-[10px] text-parchment-200/55">點擊卡片可重看線索</span>
+              </div>
+              <div id="v-scene-collected-list" class="space-y-1.5"></div>
+            </div>
+          </div>
+
+          <!-- Fixed Bottom Primary Action Bar -->
+          <div class="shrink-0 bg-noir-950/95 border-t border-brass-500/25 px-3.5 pt-2.5 safe-area-bottom">
+            <button id="btn-v-scene-next" type="button" disabled class="w-full py-3.5 px-4 rounded-xl bg-noir-800 border border-brass-500/30 text-parchment-200/55 font-bold text-sm transition disabled:opacity-70 active:scale-[0.98]">
+              請點擊現場發光點搜集線索
+            </button>
+          </div>
+        </section>
+
+        <!-- ==================== [TICKET-1002] VISUAL CLUE BOTTOM SHEET (#v-clue-sheet, z-40 < magnifier z-50) ==================== -->
+        <div id="v-clue-sheet" class="hidden absolute inset-0 z-40 bg-black/70 flex flex-col justify-end">
+          <div id="v-clue-sheet-backdrop" class="flex-1 min-h-0"></div>
+          <div id="v-clue-sheet-panel" class="w-full rounded-t-2xl bg-noir-900 border-t-2 border-brass-400/70 shadow-[0_-12px_36px_rgba(0,0,0,0.85)] sheet-enter max-h-[72dvh] flex flex-col">
+            <div class="shrink-0 px-4 pt-2.5 pb-2 border-b border-brass-500/25">
+              <div class="w-10 h-1 rounded-full bg-brass-500/40 mx-auto mb-2"></div>
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="w-6 h-6 rounded-full bg-emerald-900/80 border border-emerald-400/50 text-emerald-300 text-xs font-bold flex items-center justify-center shrink-0">✓</span>
+                  <h3 id="v-clue-label" class="text-sm font-bold text-brass-300 truncate">現場線索</h3>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button id="btn-v-clue-speak" type="button" class="px-2.5 py-1 rounded-lg bg-noir-800 border border-brass-500/40 text-xs font-bold text-brass-200 hover:bg-noir-700 active:scale-95 transition" title="朗讀英文線索">🔊 朗讀</button>
+                  <button id="btn-v-clue-x" type="button" class="w-7 h-7 rounded-lg bg-noir-800 border border-brass-500/25 text-xs text-parchment-200/75 hover:text-brass-300 flex items-center justify-center active:scale-95" aria-label="關閉抽屜">✕</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex-1 min-h-0 overflow-y-auto noir-scroll px-4 py-3 space-y-2.5">
+              <p id="v-clue-en" class="font-serif text-[16px] leading-relaxed text-parchment-100"></p>
+              <p id="v-clue-zh" class="hidden text-[13px] leading-relaxed text-parchment-200/75 border-t border-brass-500/15 pt-2"></p>
+
+              <!-- Highlighted Core Vocab Quick-Access Bar -->
+              <div id="v-clue-vocab-wrap" class="hidden rounded-xl bg-brass-500/10 border border-brass-400/45 p-2.5 space-y-1.5">
+                <div class="text-[10px] font-bold text-brass-300 tracking-wide">⭐ 發現本案核心生字（點擊開啟偵探筆記）</div>
+                <div id="v-clue-vocab-chips" class="flex flex-wrap gap-1.5"></div>
+              </div>
+
+              <div class="text-[11px] text-parchment-200/55">
+                💡 點擊線索中任何英文單字或虛線片語即可免費查詞與聽發音。
+              </div>
+            </div>
+
+            <div class="shrink-0 px-4 pt-2 safe-area-bottom bg-noir-950/95 border-t border-brass-500/20">
+              <button id="btn-v-clue-close" type="button" class="w-full py-3 rounded-xl bg-gradient-to-r from-brass-600 via-brass-500 to-brass-400 text-noir-950 font-bold text-sm shadow-lg active:scale-[0.98] transition">
+                💼 收進證物清單，繼續搜查
+              </button>
+            </div>
+          </div>
+        </div>
+
         <!-- ==================== ACT 1: STUDY BRIEFING ==================== -->
         <section id="screen-act1" class="hidden flex-1 flex flex-col min-h-0">
           <div class="shrink-0 px-3.5 pt-2 pb-2 bg-noir-850/95 border-b border-brass-500/25">
@@ -744,45 +970,57 @@
         <!-- ==================== CASE CLOSED DOSSIER ==================== -->
         <section id="screen-dossier" class="hidden flex-1 flex flex-col min-h-0">
           <div class="flex-1 min-h-0 overflow-y-auto noir-scroll px-3.5 pt-3.5 pb-4 space-y-3">
-            <div class="parchment-card rounded-xl p-4 relative overflow-hidden">
-              <div class="ink-blot w-16 h-16 -top-4 -right-3"></div>
+            <div class="receipt-paper rounded-2xl p-4 relative overflow-hidden">
+              <div class="ink-blot w-16 h-16 -top-4 -right-3 opacity-70"></div>
+              <!-- Vintage 221B Letterhead -->
+              <div class="flex items-center justify-between gap-2 pb-2 mb-2.5 border-b border-[#8c6632]/35">
+                <span class="font-cinzel text-[9.5px] font-bold tracking-[0.18em] text-[#7a5a28] uppercase">221B Baker Street • Official Case Report</span>
+                <span class="dossier-vintage-stamp font-cinzel text-[9px] font-extrabold tracking-[0.16em] px-2 py-0.5 rounded uppercase shrink-0">VERIFIED</span>
+              </div>
+
               <div class="flex items-start justify-between gap-2">
-                <div>
+                <div class="min-w-0">
                   <div class="flex items-center flex-wrap gap-1">
-                    <span id="dossier-tag" class="font-cinzel inline-block px-2 py-0.5 rounded bg-wax-600 text-parchment-50 text-[10px] font-bold tracking-widest uppercase">CASE CLOSED</span>
+                    <span id="dossier-tag" class="font-cinzel inline-block px-2 py-0.5 rounded bg-wax-600 text-parchment-50 text-[10px] font-bold tracking-widest uppercase shadow-sm">CASE CLOSED</span>
                     <span id="dossier-crown-badge" class="hidden inline-block px-2 py-0.5 rounded bg-brass-500 text-noir-950 text-[10px] font-black tracking-wide shadow">👑 完美皇冠通關</span>
                   </div>
-                  <h2 id="dossier-title" class="font-serif text-lg font-bold text-noir-950 mt-1">結案卷宗</h2>
+                  <h2 id="dossier-title" class="font-serif text-lg font-bold text-noir-950 mt-1.5 leading-snug">結案卷宗</h2>
                 </div>
-                <div class="text-right">
-                  <div class="text-[10px] uppercase tracking-wider text-noir-700 font-semibold">本案賞金</div>
-                  <div id="dossier-reward" class="font-serif text-2xl font-bold text-wax-600">+£60</div>
+                <div class="text-right shrink-0 pl-2 border-l border-dashed border-[#8c6632]/35">
+                  <div class="font-cinzel text-[9px] uppercase tracking-widest text-[#7a5a28] font-bold">Bounty • 賞金</div>
+                  <div id="dossier-reward" class="font-serif text-2xl font-bold text-wax-600 leading-tight">+£60</div>
                 </div>
               </div>
 
-              <div class="mt-3 rounded-xl bg-wax-700/12 border border-wax-600/30 p-3 flex items-start gap-2.5">
+              <div class="mt-3 rounded-xl bg-wax-700/10 border border-wax-600/35 p-3 flex items-start gap-2.5">
                 <div id="dossier-culprit-avatar" class="shrink-0"></div>
-                <div class="min-w-0 text-xs text-noir-950">
-                  <div id="dossier-culprit-label" class="font-bold text-wax-700">真兇崩潰認罪：</div>
-                  <p id="dossier-confession-en" class="italic font-serif text-noir-900 mt-0.5 leading-snug"></p>
+                <div class="min-w-0 flex-1 text-xs text-noir-950">
+                  <div class="flex items-center justify-between gap-1.5">
+                    <div id="dossier-culprit-label" class="font-bold text-wax-700">真兇崩潰認罪：</div>
+                    <button id="btn-dossier-confession-spk" type="button" class="shrink-0 px-2 py-0.5 rounded bg-[#7a5a28]/15 hover:bg-[#7a5a28]/25 border border-[#7a5a28]/35 text-[#5c3e14] text-[10px] font-bold active:scale-95 transition">🔊 朗讀</button>
+                  </div>
+                  <p id="dossier-confession-en" class="italic font-serif text-[13px] text-noir-950 mt-1 leading-relaxed"></p>
                   <p id="dossier-confession-zh" class="text-noir-800 mt-1 leading-snug"></p>
                 </div>
               </div>
 
-              <div class="mt-2.5 rounded-xl bg-noir-950 text-parchment-100 border border-brass-500/50 p-3 text-xs">
+              <div class="mt-2.5 rounded-xl bg-noir-950 text-parchment-100 border border-brass-500/50 p-3 text-xs shadow-inner">
                 <div class="flex items-center justify-between mb-1">
-                  <span class="font-bold text-brass-300">♠️ 獲得黑桃密令碎片！</span>
+                  <span class="font-cinzel font-bold text-brass-300 tracking-wide">♠️ 獲得黑桃密令碎片！</span>
                   <span id="dossier-spade-count" class="font-mono text-[10px] text-brass-400">1 / 6</span>
                 </div>
                 <p id="dossier-spade-clue" class="text-parchment-200/90 leading-relaxed italic"></p>
               </div>
 
-              <div class="mt-2.5 rounded-lg bg-noir-900/8 border border-noir-700/15 p-2.5 text-xs text-noir-900 leading-relaxed">
-                <div class="font-bold text-noir-950 mb-0.5">🔎 破案邏輯復盤：</div>
-                <p id="dossier-logic-recap"></p>
+              <div class="mt-2.5 rounded-xl bg-[#8c6632]/10 border border-dashed border-[#8c6632]/45 p-3 text-xs text-noir-950 leading-relaxed">
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <span class="font-serif font-bold text-noir-950">🔎 破案邏輯復盤</span>
+                  <span class="text-[10px] text-[#7a5a28] font-medium">點擊英文單字查詞</span>
+                </div>
+                <p id="dossier-logic-recap" class="leading-relaxed"></p>
               </div>
 
-              <div id="dossier-bonus-note" class="hidden mt-2 text-[11px] text-emerald-900 font-semibold bg-emerald-900/10 rounded px-2 py-1 text-center"></div>
+              <div id="dossier-bonus-note" class="hidden mt-2.5 text-[11px] text-emerald-900 font-semibold bg-emerald-900/12 border border-emerald-900/20 rounded-lg px-2.5 py-1.5 text-center"></div>
             </div>
 
             <!-- Sprint 1: 10s Exit Ticket (Active Recall #3) -->
@@ -3220,9 +3458,12 @@
     }
 
     function hideMainScreens() {
-      ["screen-cases", "screen-cold", "screen-office", "screen-act1", "screen-act2", "screen-act3", "screen-act4", "screen-dossier"].forEach(id => {
-        document.getElementById(id).classList.add("hidden");
+      ["screen-cases", "screen-cold", "screen-office", "screen-v-intro", "screen-v-scene", "screen-act1", "screen-act2", "screen-act3", "screen-act4", "screen-dossier"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.add("hidden");
       });
+      const clueSheet = document.getElementById("v-clue-sheet");
+      if (clueSheet) clueSheet.classList.add("hidden");
     }
 
     function showMainView() { showTopView("view-main"); renderHUD(); switchTab(currentTab); }
@@ -4283,9 +4524,10 @@
       const { nodeType, rewardMultiplier } = getCaseNodeMeta(data);
       const isHardMode = nodeType === "hard" || nodeType === "boss_review";
       const maxP = AppState.upgrades.teapot ? 4 : 3;
-      const earliest = data.timeline.find(e => e.order === 1);
+      const safeTimeline = Array.isArray(data.timeline) ? data.timeline : [];
+      const earliest = safeTimeline.find(e => e.order === 1);
       const initialSlots = [null, null, null];
-      let initialPool = shuffle(data.timeline);
+      let initialPool = shuffle(safeTimeline);
       const watchActive = Boolean(AppState.upgrades.watch) && !isHardMode;
       if (watchActive && earliest) {
         initialSlots[0] = earliest;
@@ -4307,9 +4549,21 @@
         magnifierUsed: false, magnifierTargetIdx: -1,
         selectedSuspectIdx: -1, selectedEventId: null,
         notebookUsed: false, notebookPenalty: 0,
-        inspectedHotspots: {}, activeHotspotId: null, sceneImageFailed: false
+        inspectedHotspots: {}, activeHotspotId: null, sceneImageFailed: false,
+        isVisualMode: false, vIntroImageFailed: false
       };
-      enterAct1();
+
+      const isVisualCase = isVisualModeCase(data);
+      activeCase.isVisualMode = isVisualCase;
+      if (isVisualCase) {
+        if (hasValidVisualPrologue(data)) {
+          enterVisualIntro();
+        } else {
+          enterVisualScene();
+        }
+      } else {
+        enterAct1();
+      }
       if (isHardMode) {
         showToast("🔥 難關模式：本次調查不觸發懷錶自動鎖定，破案賞金加成！", "gold");
       }
@@ -4321,7 +4575,7 @@
       for (let i = 0; i < activeCase.maxPatience; i++) {
         html += i < activeCase.patience ? "☕" : `<span class="opacity-25 grayscale">☕</span>`;
       }
-      ["act2-patience", "act3-patience", "act4-patience"].forEach(id => {
+      ["v-scene-patience", "act2-patience", "act3-patience", "act4-patience"].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.innerHTML = html;
       });
@@ -4346,6 +4600,354 @@
       }
       showToast(reasonMsg, "danger");
       return false;
+    }
+
+    /* ---------- [TICKET-1001] v7.0 DUAL-MODE VISUAL ENGINE ROUTER & PHASE 0 COLD OPEN ---------- */
+    function isValidExternalAssetUrl(url) {
+      if (typeof url !== "string") return false;
+      const trimmed = url.trim();
+      if (!trimmed) return false;
+      if (/^data:/i.test(trimmed)) return false; // Strictly forbid Base64 data URIs
+      return true;
+    }
+
+    function isVisualModeCase(data) {
+      if (!data || data.visualMode !== true) return false;
+      if (!isValidExternalAssetUrl(data.sceneImageUrl)) return false;
+      if (!Array.isArray(data.hotspots) || data.hotspots.length === 0) return false;
+      return true;
+    }
+
+    function hasValidVisualPrologue(data) {
+      if (!data || !data.prologue || typeof data.prologue !== "object") return false;
+      const p = data.prologue;
+      return Boolean(
+        (typeof p.textEn === "string" && p.textEn.trim()) ||
+        (typeof p.textZh === "string" && p.textZh.trim()) ||
+        isValidExternalAssetUrl(p.imageUrl)
+      );
+    }
+
+    function enterVisualIntro() {
+      const s = activeCase;
+      if (!s || !hasValidVisualPrologue(s.data)) {
+        enterVisualScene();
+        return;
+      }
+      SpeechEngine.stop();
+      clearTypewriters();
+      hideMagnifierPopover();
+      hideMainScreens();
+      document.getElementById("bottom-nav").classList.add("hidden");
+      document.getElementById("screen-v-intro").classList.remove("hidden");
+
+      const p = s.data.prologue;
+      const titleEl = document.getElementById("v-intro-case-title");
+      const speakerEl = document.getElementById("v-intro-speaker");
+      const textEnEl = document.getElementById("v-intro-text-en");
+      const textZhEl = document.getElementById("v-intro-text-zh");
+      const speakBtn = document.getElementById("btn-v-intro-speak");
+      const imgWrap = document.getElementById("v-intro-img-wrap");
+      const imgEl = document.getElementById("v-intro-img");
+
+      if (titleEl) titleEl.textContent = s.data.title || "案情序幕";
+      if (speakerEl) speakerEl.textContent = p.speaker ? `🕵️ ${p.speaker}` : "🕵️ 221B 案情序幕";
+
+      const rawEn = typeof p.textEn === "string" ? p.textEn.trim() : "";
+      const rawZh = typeof p.textZh === "string" ? p.textZh.trim() : "";
+
+      if (textEnEl) {
+        textEnEl.innerHTML = rawEn ? tokenizeSentence(rawEn, s.data.vocab, false) : "";
+        textEnEl.classList.toggle("hidden", !rawEn);
+      }
+      if (textZhEl) {
+        textZhEl.textContent = rawZh;
+        textZhEl.classList.toggle("hidden", !rawZh);
+      }
+      if (speakBtn) {
+        speakBtn.classList.toggle("hidden", !rawEn);
+        speakBtn.onclick = () => {
+          if (rawEn) SpeechEngine.speak(rawEn);
+        };
+      }
+
+      if (imgWrap && imgEl) {
+        const rawImgUrl = isValidExternalAssetUrl(p.imageUrl) ? p.imageUrl.trim() : "";
+        if (!rawImgUrl || s.vIntroImageFailed) {
+          imgWrap.classList.add("hidden");
+          imgEl.onload = null;
+          imgEl.onerror = null;
+          imgEl.removeAttribute("src");
+        } else {
+          imgWrap.classList.remove("hidden");
+          imgEl.onerror = () => {
+            if (!activeCase || activeCase !== s) return;
+            s.vIntroImageFailed = true;
+            imgWrap.classList.add("hidden");
+            imgEl.removeAttribute("src");
+          };
+          imgEl.onload = () => {
+            if (!activeCase || activeCase !== s || s.vIntroImageFailed) return;
+            imgWrap.classList.remove("hidden");
+          };
+          imgEl.setAttribute("src", rawImgUrl);
+        }
+      }
+    }
+
+    /* ---------- [TICKET-1002] VISUAL MODE PHASE 1: SCENE HOTSPOT ENGINE & BOTTOM SHEET ---------- */
+    function getNormalizedHotspotId(hs, idx) {
+      return String(hs && hs.id != null ? hs.id : `hs-${idx}`);
+    }
+
+    function enterVisualScene() {
+      const s = activeCase;
+      if (!s) return;
+      SpeechEngine.stop();
+      clearTypewriters();
+      hideMagnifierPopover();
+      hideMainScreens();
+      document.getElementById("bottom-nav").classList.add("hidden");
+      document.getElementById("screen-v-scene").classList.remove("hidden");
+      syncAllPatienceHUD();
+
+      const titleEl = document.getElementById("v-scene-case-title");
+      if (titleEl) titleEl.textContent = s.data.title || "現場搜證";
+
+      const imgBox = document.getElementById("v-scene-img-box");
+      const imgEl = document.getElementById("v-scene-img");
+      const fallbackEl = document.getElementById("v-scene-text-fallback");
+      const rawUrl = isValidExternalAssetUrl(s.data.sceneImageUrl) ? s.data.sceneImageUrl.trim() : "";
+
+      if (!rawUrl || s.sceneImageFailed) {
+        if (imgBox) imgBox.classList.add("hidden");
+        if (fallbackEl) fallbackEl.classList.remove("hidden");
+        if (imgEl) {
+          imgEl.onload = null;
+          imgEl.onerror = null;
+          imgEl.removeAttribute("src");
+        }
+      } else {
+        if (imgBox) imgBox.classList.remove("hidden");
+        if (fallbackEl) fallbackEl.classList.add("hidden");
+        if (imgEl) {
+          imgEl.onerror = () => {
+            if (!activeCase || activeCase !== s) return;
+            s.sceneImageFailed = true;
+            if (imgBox) imgBox.classList.add("hidden");
+            if (fallbackEl) fallbackEl.classList.remove("hidden");
+            renderVisualSceneHotspots();
+          };
+          imgEl.onload = () => {
+            if (!activeCase || activeCase !== s || s.sceneImageFailed) return;
+            if (imgBox) imgBox.classList.remove("hidden");
+            if (fallbackEl) fallbackEl.classList.add("hidden");
+            renderVisualSceneHotspots();
+          };
+          if (imgEl.getAttribute("src") !== rawUrl) {
+            imgEl.setAttribute("src", rawUrl);
+          }
+        }
+      }
+
+      renderVisualSceneHotspots();
+    }
+
+    function renderVisualSceneHotspots() {
+      const s = activeCase;
+      if (!s) return;
+      const hotspots = Array.isArray(s.data.hotspots) ? s.data.hotspots : [];
+      const layer = document.getElementById("v-scene-hotspots-layer");
+      const progBadge = document.getElementById("v-scene-progress-badge");
+      const fallbackList = document.getElementById("v-scene-fallback-list");
+      const collectedList = document.getElementById("v-scene-collected-list");
+      const nextBtn = document.getElementById("btn-v-scene-next");
+
+      const inspectedCount = hotspots.filter((hs, idx) => Boolean(s.inspectedHotspots[getNormalizedHotspotId(hs, idx)])).length;
+      if (progBadge) progBadge.textContent = `${inspectedCount} / ${hotspots.length}`;
+
+      // 1. Render breathing hotspot dots on visual scene image
+      if (layer) {
+        layer.innerHTML = hotspots.map((hs, idx) => {
+          const hsId = getNormalizedHotspotId(hs, idx);
+          const found = Boolean(s.inspectedHotspots[hsId]);
+          const clampedX = Math.max(6, Math.min(94, Number(hs.x) || 50));
+          const clampedY = Math.max(10, Math.min(90, Number(hs.y) || 50));
+          const safeLabel = String(hs.label || `線索 ${idx + 1}`).replace(/"/g, "&quot;");
+          return `<button type="button" data-v-hs-id="${hsId}" class="hotspot-dot ${found ? "found" : "unfound"}" style="left:${clampedX}%; top:${clampedY}%;" title="${safeLabel}" aria-label="搜查 ${safeLabel}">${found ? "✓" : "?"}</button>`;
+        }).join("");
+
+        layer.querySelectorAll("[data-v-hs-id]").forEach(btn => {
+          btn.addEventListener("click", () => handleVisualHotspotClick(btn.dataset.vHsId));
+        });
+      }
+
+      // 2. Render text-mode fallback buttons (shown automatically if scene image fails)
+      if (fallbackList) {
+        fallbackList.innerHTML = hotspots.map((hs, idx) => {
+          const hsId = getNormalizedHotspotId(hs, idx);
+          const found = Boolean(s.inspectedHotspots[hsId]);
+          const safeLabel = String(hs.label || `線索 ${idx + 1}`);
+          return `
+            <button type="button" data-v-fb-id="${hsId}" class="w-full px-3 py-2.5 rounded-xl border text-left flex items-center justify-between gap-2 transition active:scale-[0.99] ${
+              found
+                ? "bg-emerald-950/40 border-emerald-500/45 text-emerald-200"
+                : "bg-noir-900 border-brass-500/40 text-parchment-100 hover:border-brass-400"
+            }">
+              <span class="text-xs font-bold truncate">${found ? "✓" : "🔍"} ${safeLabel}</span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 ${found ? "bg-emerald-900/70 text-emerald-300" : "bg-brass-500/20 text-brass-300"}">${found ? "已搜查" : "點擊調查"}</span>
+            </button>
+          `;
+        }).join("");
+
+        fallbackList.querySelectorAll("[data-v-fb-id]").forEach(btn => {
+          btn.addEventListener("click", () => handleVisualHotspotClick(btn.dataset.vFbId));
+        });
+      }
+
+      // 3. Render compact collected evidence cards below scene
+      if (collectedList) {
+        const collected = hotspots
+          .map((hs, idx) => ({ hs, hsId: getNormalizedHotspotId(hs, idx), idx }))
+          .filter(item => Boolean(s.inspectedHotspots[item.hsId]));
+
+        if (!collected.length) {
+          collectedList.innerHTML = `
+            <div class="rounded-xl bg-noir-850/70 border border-dashed border-brass-500/25 px-3 py-3 text-center text-[11px] text-parchment-200/55">
+              尚未搜集任何證物，請點擊上方發光點開始現場勘查。
+            </div>
+          `;
+        } else {
+          collectedList.innerHTML = collected.map(({ hs, hsId, idx }) => {
+            const label = hs.label || `線索 ${idx + 1}`;
+            const preview = hs.clueEn || hs.clueZh || "點擊檢視線索詳情";
+            return `
+              <button type="button" data-v-col-id="${hsId}" class="w-full rounded-xl bg-noir-850/95 border border-brass-500/35 hover:border-brass-400/70 px-3 py-2 text-left flex items-center justify-between gap-2.5 transition active:scale-[0.99]">
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center gap-1.5">
+                    <span class="text-emerald-400 text-xs font-bold">✓</span>
+                    <span class="text-xs font-bold text-brass-200 truncate">${label}</span>
+                  </div>
+                  <div class="text-[11px] text-parchment-200/70 truncate mt-0.5 font-serif">${preview}</div>
+                </div>
+                <span class="text-[10px] font-bold text-brass-300/90 px-2 py-1 rounded-lg bg-noir-900 border border-brass-500/30 shrink-0">重看</span>
+              </button>
+            `;
+          }).join("");
+
+          collectedList.querySelectorAll("[data-v-col-id]").forEach(btn => {
+            btn.addEventListener("click", () => handleVisualHotspotClick(btn.dataset.vColId, true));
+          });
+        }
+      }
+
+      // 4. Update bottom primary unlock button
+      if (nextBtn) {
+        const allDone = hotspots.length > 0 && inspectedCount === hotspots.length;
+        nextBtn.disabled = !allDone;
+        if (allDone) {
+          nextBtn.className = "w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-brass-500 via-brass-300 to-brass-400 text-noir-950 font-black text-sm shadow-xl active:scale-[0.98] transition animate-pulse-gold";
+          nextBtn.textContent = "🔍 證物齊全，進入盤問與指證 →";
+        } else {
+          nextBtn.className = "w-full py-3.5 px-4 rounded-xl bg-noir-800 border border-brass-500/30 text-parchment-200/55 font-bold text-sm transition disabled:opacity-75";
+          nextBtn.textContent = `請先搜集全部現場線索（${inspectedCount} / ${hotspots.length}）`;
+        }
+      }
+    }
+
+    function handleVisualHotspotClick(hsId, isReview = false) {
+      const s = activeCase;
+      if (!s) return;
+      const hotspots = Array.isArray(s.data.hotspots) ? s.data.hotspots : [];
+      const hs = hotspots.find((h, idx) => getNormalizedHotspotId(h, idx) === hsId);
+      if (!hs) return;
+
+      const isNew = !s.inspectedHotspots[hsId];
+      s.inspectedHotspots[hsId] = true;
+      s.activeHotspotId = hsId;
+      hideMagnifierPopover();
+
+      if (isReview && !isNew) {
+        SoundEngine.playPageTurn();
+      } else {
+        SoundEngine.playClueChime();
+      }
+
+      renderVisualSceneHotspots();
+      openVisualClueSheet(hs);
+    }
+
+    function openVisualClueSheet(hs) {
+      const s = activeCase;
+      const sheet = document.getElementById("v-clue-sheet");
+      const panel = document.getElementById("v-clue-sheet-panel");
+      if (!s || !sheet || !hs) return;
+
+      const labelEl = document.getElementById("v-clue-label");
+      const enEl = document.getElementById("v-clue-en");
+      const zhEl = document.getElementById("v-clue-zh");
+      const speakBtn = document.getElementById("btn-v-clue-speak");
+      const vocabWrap = document.getElementById("v-clue-vocab-wrap");
+      const vocabChips = document.getElementById("v-clue-vocab-chips");
+
+      const rawEn = typeof hs.clueEn === "string" ? hs.clueEn.trim() : "";
+      const rawZh = typeof hs.clueZh === "string" ? hs.clueZh.trim() : "";
+
+      if (labelEl) labelEl.textContent = hs.label || "現場線索";
+      if (enEl) {
+        enEl.innerHTML = rawEn ? tokenizeSentence(rawEn, s.data.vocab, false) : "";
+        enEl.classList.toggle("hidden", !rawEn);
+      }
+      if (zhEl) {
+        zhEl.textContent = rawZh;
+        zhEl.classList.toggle("hidden", !rawZh);
+      }
+      if (speakBtn) {
+        speakBtn.classList.toggle("hidden", !rawEn);
+        speakBtn.onclick = () => {
+          if (rawEn) SpeechEngine.speak(rawEn);
+        };
+      }
+
+      // Detect any case core vocabulary words appearing in clueEn & render clickable notebook chips
+      if (vocabWrap && vocabChips) {
+        const vocabList = Array.isArray(s.data.vocab) ? s.data.vocab : [];
+        const tokensInClue = (rawEn.match(/[A-Za-z]+/g) || []).map(w => w.toLowerCase());
+        const matchedVocab = vocabList.filter(v => {
+          const base = String(v && v.word || "").toLowerCase();
+          if (!base) return false;
+          return tokensInClue.some(tok => isTargetWordMatch(tok, [base]));
+        });
+
+        if (matchedVocab.length) {
+          vocabWrap.classList.remove("hidden");
+          vocabChips.innerHTML = matchedVocab.map(v => `
+            <button type="button" class="btn-v-clue-vocab px-2.5 py-1 rounded-lg bg-brass-500/20 border border-brass-400/60 text-xs font-bold text-brass-200 hover:bg-brass-500/30 active:scale-95 transition">
+              📓 ${v.word} <span class="text-[10px] font-normal text-parchment-200/80">(${v.zh || ""})</span>
+            </button>
+          `).join("");
+          vocabChips.querySelectorAll(".btn-v-clue-vocab").forEach(btn => {
+            btn.addEventListener("click", () => openNotebookModal());
+          });
+        } else {
+          vocabWrap.classList.add("hidden");
+          vocabChips.innerHTML = "";
+        }
+      }
+
+      // Replay slide-up animation cleanly
+      if (panel) {
+        panel.classList.remove("sheet-enter");
+        void panel.offsetWidth;
+        panel.classList.add("sheet-enter");
+      }
+      sheet.classList.remove("hidden");
+    }
+
+    function closeVisualClueSheet() {
+      hideMagnifierPopover();
+      const sheet = document.getElementById("v-clue-sheet");
+      if (sheet) sheet.classList.add("hidden");
     }
 
     /* ---------- ACT 1: STUDY BRIEFING ---------- */
@@ -4741,7 +5343,8 @@
     }
 
     function renderAct3TimelineDrawer() {
-      const sorted = [...activeCase.data.timeline].sort((a, b) => a.order - b.order);
+      const safeTl = Array.isArray(activeCase.data.timeline) ? activeCase.data.timeline : [];
+      const sorted = [...safeTl].sort((a, b) => a.order - b.order);
       const nums = ["①", "②", "③"];
       document.getElementById("act3-timeline-drawer").innerHTML = `
         <div class="font-bold text-wax-700 text-[11px] uppercase tracking-wider border-b border-noir-700/20 pb-1">📜 已解碼鐵證時間線</div>
@@ -5191,11 +5794,17 @@
       document.getElementById("dossier-reward").textContent = `+£${totalReward}`;
       document.getElementById("dossier-culprit-avatar").innerHTML = renderAvatarSVG(culprit.avatar, "breakdown", "w-14 h-14");
       document.getElementById("dossier-culprit-label").textContent = `😱 ${culprit.name} 崩潰認罪：`;
-      document.getElementById("dossier-confession-en").textContent = `“${s.data.solution.confessionEn}”`;
-      document.getElementById("dossier-confession-zh").textContent = s.data.solution.confessionZh;
-      document.getElementById("dossier-spade-clue").textContent = s.data.spadeClue;
+      const confessionEnRaw = s.data.solution.confessionEn || "";
+      document.getElementById("dossier-confession-en").innerHTML = confessionEnRaw ? `“${tokenizeSentence(confessionEnRaw, s.data.vocab, true)}”` : "";
+      const confSpkBtn = document.getElementById("btn-dossier-confession-spk");
+      if (confSpkBtn) {
+        confSpkBtn.classList.toggle("hidden", !confessionEnRaw);
+        confSpkBtn.onclick = () => SpeechEngine.speak(confessionEnRaw);
+      }
+      document.getElementById("dossier-confession-zh").textContent = s.data.solution.confessionZh || "";
+      document.getElementById("dossier-spade-clue").textContent = s.data.spadeClue || "";
       document.getElementById("dossier-spade-count").textContent = `${dossierSpadeStats.collectedAll} / ${dossierSpadeStats.totalAll}（起源 ${dossierSpadeStats.collectedOrigin}/${dossierSpadeStats.totalOrigin}）`;
-      document.getElementById("dossier-logic-recap").textContent = s.data.solution.explanationZh;
+      document.getElementById("dossier-logic-recap").innerHTML = tokenizeSentence(s.data.solution.explanationZh || "", s.data.vocab, true);
 
       const notes = [];
       if (s.nodeType === "boss_review") notes.push("👑 終極溫書難關 2×");
@@ -5756,6 +6365,51 @@
           renderAct1Card();
         }
       });
+
+      // [TICKET-1001] Visual Mode Phase 0 Prologue
+      document.getElementById("btn-exit-v-intro").addEventListener("click", () => {
+        SpeechEngine.stop();
+        activeCase = null;
+        switchTab("cases");
+      });
+      document.getElementById("btn-v-intro-skip").addEventListener("click", () => {
+        SoundEngine.playPageTurn();
+        enterVisualScene();
+      });
+      document.getElementById("btn-v-intro-continue").addEventListener("click", () => {
+        SoundEngine.playPageTurn();
+        enterVisualScene();
+      });
+
+      // [TICKET-1002] Visual Mode Phase 1 Scene & Clue Bottom Sheet
+      document.getElementById("btn-exit-v-scene").addEventListener("click", () => {
+        SpeechEngine.stop();
+        closeVisualClueSheet();
+        activeCase = null;
+        switchTab("cases");
+      });
+      document.getElementById("btn-v-scene-notebook").addEventListener("click", openNotebookModal);
+      document.getElementById("btn-v-scene-next").addEventListener("click", () => {
+        const s = activeCase;
+        if (!s) return;
+        const hotspots = Array.isArray(s.data.hotspots) ? s.data.hotspots : [];
+        const inspectedCount = hotspots.filter((hs, idx) => Boolean(s.inspectedHotspots[getNormalizedHotspotId(hs, idx)])).length;
+        if (hotspots.length > 0 && inspectedCount < hotspots.length) {
+          SoundEngine.playWrong();
+          showToast(`🔍 還差 ${hotspots.length - inspectedCount} 處現場線索尚未搜查！`, "gold");
+          return;
+        }
+        SoundEngine.playClueChime();
+        closeVisualClueSheet();
+        if (Array.isArray(s.data.suspects) && s.data.suspects.length > 0) {
+          enterAct3();
+        } else {
+          enterAct4RedBoard();
+        }
+      });
+      document.getElementById("v-clue-sheet-backdrop").addEventListener("click", closeVisualClueSheet);
+      document.getElementById("btn-v-clue-x").addEventListener("click", closeVisualClueSheet);
+      document.getElementById("btn-v-clue-close").addEventListener("click", closeVisualClueSheet);
 
       // Act 2
       document.getElementById("btn-exit-act2").addEventListener("click", () => { activeCase = null; switchTab("cases"); });
