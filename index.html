@@ -3,7 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>221B Lexicon 倫敦詞彙偵探社 v5.5 迴旋溫書版</title>
+  <title>221B Lexicon 倫敦詞彙偵探社 v6.0 電影沉浸版</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <!-- Firebase Compat SDKs (App, Auth, Firestore) for Single-File Production Hosting -->
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
@@ -41,8 +44,10 @@
             }
           },
           fontFamily: {
-            serif: ['Georgia', '"Noto Serif TC"', '"PMingLiU"', 'serif'],
-            sans: ['"Inter"', 'system-ui', '-apple-system', '"PingFang TC"', '"Noto Sans TC"', 'sans-serif'],
+            display: ['"Cinzel"', 'Georgia', '"Noto Serif TC"', 'serif'],
+            cinzel: ['"Cinzel"', 'Georgia', 'serif'],
+            serif: ['"Playfair Display"', 'Georgia', '"Noto Serif TC"', '"PMingLiU"', 'serif'],
+            sans: ['"Noto Sans TC"', '"Inter"', 'system-ui', '-apple-system', '"PingFang TC"', 'sans-serif'],
             mono: ['"Courier New"', 'Courier', 'monospace']
           }
         }
@@ -54,7 +59,11 @@
     html, body {
       margin: 0; padding: 0; height: 100%;
       background-color: #080605; color: #f4e8d1; overflow: hidden;
-      font-family: "Inter", system-ui, -apple-system, "PingFang TC", "Noto Sans TC", sans-serif;
+      font-family: "Noto Sans TC", "Inter", system-ui, -apple-system, "PingFang TC", sans-serif;
+    }
+    .font-cinzel { font-family: "Cinzel", Georgia, serif; }
+    .safe-area-bottom {
+      padding-bottom: max(20px, env(safe-area-inset-bottom, 20px)) !important;
     }
     @keyframes gaslampBreath {
       0%, 100% { opacity: 0.72; }
@@ -96,6 +105,24 @@
     }
     .word-token:hover, .word-token:active {
       background-color: rgba(226, 188, 103, 0.24);
+    }
+    .word-token.active-token {
+      background-color: rgba(243, 210, 133, 0.34);
+      color: #fff6dc;
+      box-shadow: 0 0 0 1px rgba(243, 210, 133, 0.55);
+    }
+    .parchment-card .word-token.active-token {
+      background-color: rgba(180, 83, 9, 0.22);
+      color: #5c2706;
+      box-shadow: 0 0 0 1px rgba(146, 64, 14, 0.5);
+    }
+    .tap-phrase {
+      border-bottom: 1.5px dashed rgba(243, 210, 133, 0.58);
+      padding-bottom: 1px;
+      border-radius: 3px;
+    }
+    .parchment-card .tap-phrase {
+      border-bottom: 1.5px dashed rgba(146, 64, 14, 0.65);
     }
     .word-target-light {
       color: #f5dc9b;
@@ -213,6 +240,42 @@
       box-shadow: 0 2px 5px rgba(0,0,0,0.7);
       border: 1px solid rgba(255,240,194,0.6);
     }
+
+    /* [TICKET-903] Optional Act 2 Scene Image + Breathing Hotspots */
+    @keyframes hotspotPulse {
+      0% { transform: translate(-50%, -50%) scale(0.92); box-shadow: 0 0 0 0 rgba(226, 188, 103, 0.85); }
+      70% { transform: translate(-50%, -50%) scale(1.08); box-shadow: 0 0 0 12px rgba(226, 188, 103, 0); }
+      100% { transform: translate(-50%, -50%) scale(0.92); box-shadow: 0 0 0 0 rgba(226, 188, 103, 0); }
+    }
+    .hotspot-dot {
+      position: absolute;
+      width: 30px;
+      height: 30px;
+      border-radius: 9999px;
+      transform: translate(-50%, -50%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #fff7e0;
+      background: radial-gradient(circle, #f3d285 0%, #b88428 100%);
+      color: #191208;
+      font-weight: 900;
+      font-size: 12px;
+      cursor: pointer;
+      z-index: 10;
+      animation: hotspotPulse 2s infinite;
+      transition: transform 0.16s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+    .hotspot-dot:active { transform: translate(-50%, -50%) scale(0.92); }
+    .hotspot-dot.inspected {
+      width: 26px;
+      height: 26px;
+      background: rgba(16, 122, 85, 0.94);
+      border-color: #bbf7d0;
+      color: #ffffff;
+      animation: none;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+    }
   </style>
 </head>
 <body class="flex items-center justify-center">
@@ -259,7 +322,7 @@
     <div id="toast-container" class="pointer-events-none absolute top-14 left-1/2 -translate-x-1/2 z-50 w-[90%] flex flex-col items-center gap-2"></div>
 
     <!-- ==================== 1. LOGIN SCREEN ==================== -->
-    <section id="view-login" class="hidden relative z-10 flex-1 flex flex-col justify-between p-6 overflow-y-auto noir-scroll">
+    <section id="view-login" class="hidden relative z-10 flex-1 min-h-0 flex flex-col justify-between p-6 safe-area-bottom overflow-y-auto noir-scroll">
       <div class="pt-4 flex flex-col items-center text-center">
         <div class="w-20 h-20 rounded-full bg-noir-800/90 brass-border flex items-center justify-center mb-4 shadow-[0_0_28px_rgba(200,155,60,0.3)]">
           <svg viewBox="0 0 64 64" class="w-12 h-12" fill="none">
@@ -276,7 +339,7 @@
           <div class="absolute top-2 right-2 w-2 h-2 rounded-full bg-brass-500/70"></div>
           <div class="absolute bottom-2 left-2 w-2 h-2 rounded-full bg-brass-500/70"></div>
           <div class="absolute bottom-2 right-2 w-2 h-2 rounded-full bg-brass-500/70"></div>
-          <p class="text-[11px] tracking-[0.2em] uppercase text-brass-400 font-semibold">Baker Street • v5.5 迴旋溫書版</p>
+          <p class="text-[11px] tracking-[0.2em] uppercase text-brass-400 font-semibold">Baker Street • v6.0 電影沉浸版</p>
           <h1 class="font-serif text-2xl font-bold text-parchment-50 mt-1 tracking-wide">221B Lexicon</h1>
           <p class="font-serif text-base text-brass-300 mt-0.5">倫敦詞彙偵探社</p>
           <div class="w-16 h-[1px] bg-brass-500/50 mx-auto my-3"></div>
@@ -354,7 +417,7 @@
 
         <div id="onboard-level-grid" class="flex-1 overflow-y-auto noir-scroll px-4 pb-3 space-y-2"></div>
 
-        <div class="shrink-0 p-4 pt-2 bg-noir-950/90 border-t border-brass-500/25">
+        <div class="shrink-0 p-4 pt-2 safe-area-bottom bg-noir-950/90 border-t border-brass-500/25">
           <button id="btn-confirm-onboard-level" type="button" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-brass-600 via-brass-500 to-brass-400 text-noir-950 font-bold text-sm shadow-lg active:scale-[0.98] transition">
             以 B1 等級進入貝克街 221B →
           </button>
@@ -368,7 +431,7 @@
           <span class="text-xs text-parchment-200/50 font-mono">15s</span>
         </div>
         <div id="placement-question-area" class="flex-1 flex flex-col justify-center p-4"></div>
-        <div id="placement-options-area" class="shrink-0 bg-noir-950/95 border-t border-brass-500/25 p-4 space-y-2.5"></div>
+        <div id="placement-options-area" class="shrink-0 bg-noir-950/95 border-t border-brass-500/25 p-4 safe-area-bottom space-y-2.5"></div>
       </div>
     </section>
 
@@ -491,22 +554,34 @@
 
         <!-- ==================== ACT 1: STUDY BRIEFING ==================== -->
         <section id="screen-act1" class="hidden flex-1 flex flex-col min-h-0">
-          <div class="shrink-0 px-3.5 py-2.5 bg-noir-850/90 border-b border-brass-500/25 flex items-center justify-between">
-            <button id="btn-exit-act1" type="button" class="text-xs text-parchment-200/75 hover:text-brass-300 py-1 px-1.5 rounded-lg">← 返回大廳</button>
-            <div class="text-xs font-bold text-brass-300">第一幕 • 案前簡報室</div>
-            <div id="act1-counter" class="text-xs font-mono font-bold text-parchment-100">1 / 3</div>
+          <div class="shrink-0 px-3.5 pt-2 pb-2 bg-noir-850/95 border-b border-brass-500/25">
+            <div class="flex items-center justify-between">
+              <button id="btn-exit-act1" type="button" class="text-xs text-parchment-200/75 hover:text-brass-300 py-0.5 px-1 rounded-lg">← 返回大廳</button>
+              <div class="flex items-center gap-1.5">
+                <span class="font-cinzel text-[10px] font-bold tracking-widest text-brass-400 uppercase">ACT I</span>
+                <span class="text-brass-500/40">·</span>
+                <span class="text-xs font-bold text-brass-300">案前簡報室</span>
+              </div>
+              <div id="act1-counter" class="text-xs font-mono font-bold text-parchment-100">1 / 3</div>
+            </div>
+            <div class="mt-2 grid grid-cols-4 gap-1.5">
+              <div class="h-1 rounded-full bg-[#e2bc67] shadow-[0_0_8px_rgba(226,188,103,0.45)]"></div>
+              <div class="h-1 rounded-full bg-brass-500/20"></div>
+              <div class="h-1 rounded-full bg-brass-500/20"></div>
+              <div class="h-1 rounded-full bg-brass-500/20"></div>
+            </div>
           </div>
 
-          <div class="shrink-0 px-4 pt-3 flex items-center gap-2">
+          <div class="shrink-0 px-4 pt-2.5 flex items-center gap-2">
             <div id="act1-dot-0" class="h-1.5 flex-1 rounded-full bg-brass-400 transition-all"></div>
             <div id="act1-dot-1" class="h-1.5 flex-1 rounded-full bg-noir-700 transition-all"></div>
             <div id="act1-dot-2" class="h-1.5 flex-1 rounded-full bg-noir-700 transition-all"></div>
           </div>
 
-          <div id="act1-hook-banner" class="hidden shrink-0 mx-3.5 mt-2.5 rounded-xl bg-noir-850/95 border border-brass-500/40 px-3 py-2 text-[11px] text-parchment-100 leading-snug shadow"></div>
-          <div id="act1-card-stage" class="flex-1 min-h-0 overflow-y-auto noir-scroll px-3.5 py-3 flex flex-col justify-center"></div>
+          <div id="act1-hook-banner" class="hidden shrink-0 mx-3.5 mt-2 rounded-xl bg-noir-850/95 border border-brass-500/40 px-3 py-2 text-[11px] text-parchment-100 leading-snug shadow"></div>
+          <div id="act1-card-stage" class="flex-1 min-h-0 overflow-y-auto noir-scroll px-3.5 py-2.5 flex flex-col"></div>
 
-          <div class="shrink-0 bg-noir-950/95 border-t border-brass-500/25 px-3.5 pt-3 pb-4 space-y-2">
+          <div class="shrink-0 bg-noir-950/95 border-t border-brass-500/25 px-3.5 pt-2.5 safe-area-bottom space-y-2">
             <button id="btn-act1-primary" type="button" class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-brass-600 via-brass-500 to-brass-400 text-noir-950 font-bold text-sm shadow-lg active:scale-[0.98] transition">
               ✅ 記低咗，睇下一張 (1/3)
             </button>
@@ -519,10 +594,22 @@
 
         <!-- ==================== ACT 2: TIMELINE RECONSTRUCTION ==================== -->
         <section id="screen-act2" class="hidden flex-1 flex flex-col min-h-0">
-          <div class="shrink-0 px-3.5 py-2 bg-noir-850/90 border-b border-brass-500/25 flex items-center justify-between">
-            <button id="btn-exit-act2" type="button" class="text-xs text-parchment-200/75 hover:text-brass-300">← 撤離</button>
-            <div class="text-xs font-bold text-brass-300">第二幕 • 案發時間線重組</div>
-            <div id="act2-patience" class="text-xs font-semibold">☕☕☕</div>
+          <div class="shrink-0 px-3.5 pt-2 pb-2 bg-noir-850/95 border-b border-brass-500/25">
+            <div class="flex items-center justify-between">
+              <button id="btn-exit-act2" type="button" class="text-xs text-parchment-200/75 hover:text-brass-300">← 撤離</button>
+              <div class="flex items-center gap-1.5">
+                <span class="font-cinzel text-[10px] font-bold tracking-widest text-brass-400 uppercase">ACT II</span>
+                <span class="text-brass-500/40">·</span>
+                <span class="text-xs font-bold text-brass-300">案發時間線重組</span>
+              </div>
+              <div id="act2-patience" class="text-xs font-semibold">☕☕☕</div>
+            </div>
+            <div class="mt-2 grid grid-cols-4 gap-1.5">
+              <div class="h-1 rounded-full bg-[#e2bc67]/75"></div>
+              <div class="h-1 rounded-full bg-[#e2bc67] shadow-[0_0_8px_rgba(226,188,103,0.45)]"></div>
+              <div class="h-1 rounded-full bg-brass-500/20"></div>
+              <div class="h-1 rounded-full bg-brass-500/20"></div>
+            </div>
           </div>
 
           <div class="flex-1 min-h-0 overflow-y-auto noir-scroll px-3.5 pt-2.5 pb-2 space-y-2">
@@ -530,11 +617,25 @@
               <span>🔍 讀懂英文時序線索排序（點擊單字可查字）</span>
               <button id="btn-act2-notebook" type="button" class="px-2 py-1 rounded-lg bg-noir-800 border border-brass-500/40 text-brass-300 font-bold text-[10px] active:scale-95">📓 筆記</button>
             </div>
+            <!-- [TICKET-903] Optional Scene Image + Hotspots (External WebP only, auto-hidden if absent/error) -->
+            <div id="act2-scene-wrap" class="hidden space-y-1.5">
+              <div class="flex items-center justify-between text-[10px] px-0.5">
+                <span class="font-bold text-brass-300">🖼️ 案發現場勘查（點擊光點搜證）</span>
+                <span id="act2-hotspot-progress" class="text-parchment-200/70 font-mono"></span>
+              </div>
+              <div class="relative w-full h-[150px] rounded-xl overflow-hidden border border-brass-500/40 bg-noir-950 shadow-inner">
+                <img id="act2-scene-img" loading="lazy" alt="案發現場圖" class="w-full h-full object-cover select-none" />
+                <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-noir-950/50 via-transparent to-transparent"></div>
+                <div id="act2-hotspots-layer" class="absolute inset-0"></div>
+              </div>
+              <div id="act2-hotspot-clue" class="hidden rounded-xl bg-noir-850/95 border border-brass-400/55 p-2.5 text-xs space-y-1 animate-fade-up"></div>
+            </div>
+
             <div id="timeline-slots" class="space-y-2"></div>
             <div id="act2-feedback" class="hidden rounded-xl p-2.5 text-xs leading-relaxed animate-fade-up"></div>
           </div>
 
-          <div class="shrink-0 bg-noir-950/95 border-t border-brass-500/25 px-3.5 pt-2.5 pb-4 space-y-2">
+          <div class="shrink-0 bg-noir-950/95 border-t border-brass-500/25 px-3.5 pt-2.5 safe-area-bottom space-y-2">
             <div class="text-[10px] uppercase tracking-wider text-brass-400 font-bold">現場事件卡（時間點已加密，點卡片填入空槽）</div>
             <div id="timeline-pool" class="space-y-1.5 max-h-[34vh] overflow-y-auto noir-scroll"></div>
             <button id="btn-lock-timeline" type="button" disabled class="w-full py-3 rounded-xl bg-gradient-to-r from-brass-600 via-brass-500 to-brass-400 text-noir-950 font-bold text-sm shadow-lg disabled:opacity-35 active:scale-[0.98] transition">
@@ -545,10 +646,22 @@
 
         <!-- ==================== ACT 3: INTERROGATION & PRESS ==================== -->
         <section id="screen-act3" class="hidden flex-1 flex flex-col min-h-0">
-          <div class="shrink-0 px-3.5 py-2 bg-noir-850/90 border-b border-brass-500/25 flex items-center justify-between">
-            <button id="btn-exit-act3" type="button" class="text-xs text-parchment-200/75 hover:text-brass-300">← 撤離</button>
-            <div class="text-xs font-bold text-brass-300">第三幕 • 盤問與追問</div>
-            <div id="act3-patience" class="text-xs font-semibold">☕☕☕</div>
+          <div class="shrink-0 px-3.5 pt-2 pb-2 bg-noir-850/95 border-b border-brass-500/25">
+            <div class="flex items-center justify-between">
+              <button id="btn-exit-act3" type="button" class="text-xs text-parchment-200/75 hover:text-brass-300">← 撤離</button>
+              <div class="flex items-center gap-1.5">
+                <span class="font-cinzel text-[10px] font-bold tracking-widest text-brass-400 uppercase">ACT III</span>
+                <span class="text-brass-500/40">·</span>
+                <span class="text-xs font-bold text-brass-300">盤問與追問</span>
+              </div>
+              <div id="act3-patience" class="text-xs font-semibold">☕☕☕</div>
+            </div>
+            <div class="mt-2 grid grid-cols-4 gap-1.5">
+              <div class="h-1 rounded-full bg-[#e2bc67]/75"></div>
+              <div class="h-1 rounded-full bg-[#e2bc67]/75"></div>
+              <div class="h-1 rounded-full bg-[#e2bc67] shadow-[0_0_8px_rgba(226,188,103,0.45)]"></div>
+              <div class="h-1 rounded-full bg-brass-500/20"></div>
+            </div>
           </div>
 
           <div class="shrink-0 px-3.5 py-2 bg-noir-950/75 border-b border-brass-500/15 flex items-center gap-1.5">
@@ -566,7 +679,7 @@
 
           <div id="suspects-list" class="flex-1 min-h-0 overflow-y-auto noir-scroll px-3.5 py-2.5 space-y-3"></div>
 
-          <div class="shrink-0 bg-noir-950/95 border-t border-wax-500/40 px-3.5 pt-2.5 pb-4">
+          <div class="shrink-0 bg-noir-950/95 border-t border-wax-500/40 px-3.5 pt-2.5 safe-area-bottom">
             <button id="btn-open-redboard" type="button" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-wax-700 via-wax-600 to-wax-500 text-parchment-50 font-black text-sm shadow-[0_0_22px_rgba(214,47,59,0.45)] active:scale-[0.98] transition flex items-center justify-center gap-2">
               <span>⚖️</span><span id="btn-open-redboard-label">開啟紅線證據板</span>
             </button>
@@ -575,10 +688,22 @@
 
         <!-- ==================== ACT 4: RED STRING EVIDENCE BOARD ==================== -->
         <section id="screen-act4" class="hidden flex-1 flex flex-col min-h-0 bg-[radial-gradient(circle_at_center,#291c14_0%,#140e0a_100%)]">
-          <div class="shrink-0 px-3.5 py-2.5 bg-noir-950/90 border-b border-wax-500/40 flex items-center justify-between">
-            <button id="btn-back-act3" type="button" class="text-xs text-parchment-200/80 hover:text-brass-300">← 返回盤問</button>
-            <div class="text-xs font-bold text-wax-500 tracking-wide">第四幕 • 🧵 紅線證據板</div>
-            <div id="act4-patience" class="text-xs font-semibold">☕☕☕</div>
+          <div class="shrink-0 px-3.5 pt-2 pb-2 bg-noir-950/95 border-b border-wax-500/40">
+            <div class="flex items-center justify-between">
+              <button id="btn-back-act3" type="button" class="text-xs text-parchment-200/80 hover:text-brass-300">← 返回盤問</button>
+              <div class="flex items-center gap-1.5">
+                <span class="font-cinzel text-[10px] font-bold tracking-widest text-brass-400 uppercase">ACT IV</span>
+                <span class="text-brass-500/40">·</span>
+                <span class="text-xs font-bold text-wax-500 tracking-wide">🧵 紅線證據板</span>
+              </div>
+              <div id="act4-patience" class="text-xs font-semibold">☕☕☕</div>
+            </div>
+            <div class="mt-2 grid grid-cols-4 gap-1.5">
+              <div class="h-1 rounded-full bg-[#e2bc67]/75"></div>
+              <div class="h-1 rounded-full bg-[#e2bc67]/75"></div>
+              <div class="h-1 rounded-full bg-[#e2bc67]/75"></div>
+              <div class="h-1 rounded-full bg-[#e2bc67] shadow-[0_0_8px_rgba(226,188,103,0.5)]"></div>
+            </div>
           </div>
 
           <div class="shrink-0 px-3.5 pt-2 pb-1 text-center text-[11px] text-brass-300 font-medium">
@@ -609,7 +734,7 @@
             <div id="rb-error-box" class="hidden mt-2 rounded-xl bg-wax-700/45 border border-wax-500 p-2.5 text-xs text-parchment-100 animate-shake"></div>
           </div>
 
-          <div class="shrink-0 bg-noir-950/95 border-t border-brass-500/25 px-3.5 pt-2.5 pb-4">
+          <div class="shrink-0 bg-noir-950/95 border-t border-brass-500/25 px-3.5 pt-2.5 safe-area-bottom">
             <button id="btn-submit-objection" type="button" disabled class="w-full py-3.5 rounded-xl bg-gradient-to-r from-wax-600 via-wax-500 to-amber-500 text-parchment-50 font-black text-sm shadow-lg disabled:opacity-35 active:scale-[0.98] transition">
               ⚡ 提出異議！（OBJECTION!）
             </button>
@@ -618,13 +743,13 @@
 
         <!-- ==================== CASE CLOSED DOSSIER ==================== -->
         <section id="screen-dossier" class="hidden flex-1 flex flex-col min-h-0">
-          <div class="flex-1 overflow-y-auto noir-scroll px-3.5 pt-3.5 pb-4 space-y-3">
+          <div class="flex-1 min-h-0 overflow-y-auto noir-scroll px-3.5 pt-3.5 pb-4 space-y-3">
             <div class="parchment-card rounded-xl p-4 relative overflow-hidden">
               <div class="ink-blot w-16 h-16 -top-4 -right-3"></div>
               <div class="flex items-start justify-between gap-2">
                 <div>
                   <div class="flex items-center flex-wrap gap-1">
-                    <span id="dossier-tag" class="inline-block px-2 py-0.5 rounded bg-wax-600 text-parchment-50 text-[10px] font-bold tracking-widest uppercase">CASE CLOSED</span>
+                    <span id="dossier-tag" class="font-cinzel inline-block px-2 py-0.5 rounded bg-wax-600 text-parchment-50 text-[10px] font-bold tracking-widest uppercase">CASE CLOSED</span>
                     <span id="dossier-crown-badge" class="hidden inline-block px-2 py-0.5 rounded bg-brass-500 text-noir-950 text-[10px] font-black tracking-wide shadow">👑 完美皇冠通關</span>
                   </div>
                   <h2 id="dossier-title" class="font-serif text-lg font-bold text-noir-950 mt-1">結案卷宗</h2>
@@ -672,7 +797,7 @@
             </div>
           </div>
 
-          <div class="shrink-0 bg-noir-950/95 border-t border-brass-500/30 p-3.5 flex gap-2.5">
+          <div class="shrink-0 bg-noir-950/95 border-t border-brass-500/30 p-3.5 safe-area-bottom flex gap-2.5">
             <button id="btn-dossier-office" type="button" class="flex-1 py-3 rounded-xl bg-noir-800 hover:bg-noir-700 border border-brass-500/45 text-brass-300 font-bold text-xs active:scale-95 transition">🏛️ 前往裝修事務所</button>
             <button id="btn-dossier-next" type="button" class="flex-1 py-3 rounded-xl bg-gradient-to-r from-brass-600 to-brass-400 text-noir-950 font-bold text-xs shadow-lg active:scale-95 transition">🕵️ 返回接案大廳</button>
           </div>
@@ -681,7 +806,7 @@
       </main>
 
       <!-- Bottom Navigation Bar -->
-      <nav id="bottom-nav" class="shrink-0 bg-noir-950/95 border-t border-brass-500/30 px-2 pt-1.5 pb-2.5 grid grid-cols-3 gap-1 z-20">
+      <nav id="bottom-nav" class="shrink-0 bg-noir-950/95 border-t border-brass-500/30 px-2 pt-1.5 safe-area-bottom grid grid-cols-3 gap-1 z-20">
         <button data-tab="cases" type="button" class="nav-tab flex flex-col items-center justify-center py-1.5 rounded-xl transition active:scale-95">
           <span class="text-lg leading-none">🕵️</span>
           <span class="text-[11px] font-semibold mt-1">接案大廳</span>
@@ -801,27 +926,6 @@
           <button id="btn-preview-start-case" type="button" class="flex-1 py-3 px-4 rounded-xl bg-gradient-to-r from-noir-950 via-noir-850 to-noir-900 border border-brass-400/70 text-brass-300 font-black text-sm shadow-lg active:scale-[0.98] transition">
             開展調查 →
           </button>
-        </div>
-      </div>
-    </div>
-
-    <!-- AI Script Factory Case Importer Modal -->
-    <div id="modal-importer" class="hidden absolute inset-0 z-50 bg-black/80 flex items-end sm:items-center justify-center p-3.5">
-      <div class="w-full max-w-[395px] rounded-2xl bg-noir-850 border-2 border-brass-500/55 p-4 shadow-2xl animate-fade-up flex flex-col gap-3">
-        <div class="flex items-center justify-between">
-          <div>
-            <span class="text-[10px] uppercase tracking-widest text-brass-400 font-bold">AI Script Factory • 無限擴充劇本</span>
-            <h3 class="font-serif text-base font-bold text-parchment-50">📥 匯入新案件 JSON</h3>
-          </div>
-          <button id="btn-close-importer" type="button" class="w-7 h-7 rounded-full bg-noir-900 text-parchment-100 font-bold text-sm">✕</button>
-        </div>
-        <p class="text-[11px] text-parchment-200/75 leading-relaxed">
-          貼上由「AI 劇本工廠」生成的 JSON（支援完整 `{ "caseData": {...}, "miniDictAdditions": {...} }` 或單純案件物件），匯入後會自動存檔至你的帳號！
-        </p>
-        <textarea id="input-case-json" rows="7" placeholder='{ "caseData": { "id": "case-b2-...", "level": "B2", ... } }' class="w-full rounded-xl bg-noir-950 border border-brass-500/35 p-2.5 font-mono text-[11px] text-parchment-100 placeholder-parchment-200/30 focus:outline-none focus:border-brass-400"></textarea>
-        <div class="flex gap-2">
-          <button id="btn-clear-custom-cases" type="button" class="px-3 py-2.5 rounded-xl bg-wax-700/35 border border-wax-500/40 text-wax-500 text-xs font-semibold">清除自訂案</button>
-          <button id="btn-submit-case-json" type="button" class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-brass-600 to-brass-400 text-noir-950 font-bold text-xs shadow active:scale-95">匯入並加入接案大廳</button>
         </div>
       </div>
     </div>
@@ -1854,6 +1958,64 @@
       zero: { pos: "num.", zh: "零；毫無" }
     };
 
+    const PHRASE_DICT = {
+      "snapped shut": { pos: "phr.", zh: "啪地一聲合上；猛然關上" },
+      "peeled off": { pos: "phr.", zh: "剝下；撕掉；脫落" },
+      "back and forth": { pos: "phr.", zh: "來來回回；反覆地" },
+      "settled his bill": { pos: "phr.", zh: "結清他的帳單" },
+      "settled the bill": { pos: "phr.", zh: "結清帳單" },
+      "prior to": { pos: "phr.", zh: "在……之前（正式用法）" },
+      "shortly thereafter": { pos: "phr.", zh: "此後不久；緊接著" },
+      "show off": { pos: "phr.", zh: "炫耀；賣弄" },
+      "cover up": { pos: "phr.", zh: "掩蓋；隱瞞（真相或罪行）" },
+      "went out": { pos: "phr.", zh: "熄滅；外出" },
+      "slip out": { pos: "phr.", zh: "悄悄溜出去；無意說漏嘴" },
+      "slipped out": { pos: "phr.", zh: "悄悄溜了出去" },
+      "on schedule": { pos: "phr.", zh: "準時；按預定計畫" },
+      "due to": { pos: "phr.", zh: "由於；因為" },
+      "in secret": { pos: "phr.", zh: "秘密地；暗中" },
+      "by mistake": { pos: "phr.", zh: "錯誤地；無意中" },
+      "break a promise": { pos: "phr.", zh: "違背承諾；食言" },
+      "broke a promise": { pos: "phr.", zh: "違背了承諾" },
+      "under arrest": { pos: "phr.", zh: "被逮捕；遭拘留" },
+      "in charge of": { pos: "phr.", zh: "負責；掌管" },
+      "caught red-handed": { pos: "phr.", zh: "當場被抓獲；人贓俱獲" },
+      "on purpose": { pos: "phr.", zh: "故意地；蓄意地" },
+      "by chance": { pos: "phr.", zh: "偶然；碰巧" },
+      "at first": { pos: "phr.", zh: "起初；一開始" },
+      "in fact": { pos: "phr.", zh: "事實上；其實" },
+      "in front of": { pos: "phr.", zh: "在……前面" },
+      "next to": { pos: "phr.", zh: "在……旁邊；緊鄰" },
+      "as soon as": { pos: "phr.", zh: "一……就……" },
+      "as well as": { pos: "phr.", zh: "以及；除了……之外還" },
+      "according to": { pos: "phr.", zh: "根據；按照" },
+      "as a result": { pos: "phr.", zh: "因此；結果" },
+      "in addition": { pos: "phr.", zh: "此外；另外" },
+      "instead of": { pos: "phr.", zh: "而不是；代替" },
+      "in time": { pos: "phr.", zh: "及時；來得及" },
+      "on time": { pos: "phr.", zh: "準時；按時" },
+      "no longer": { pos: "phr.", zh: "不再" },
+      "at least": { pos: "phr.", zh: "至少；起碼" },
+      "in cash": { pos: "phr.", zh: "用現金（付款）" },
+      "in person": { pos: "phr.", zh: "親自；當面" },
+      "find out": { pos: "phr.", zh: "查明；發現（真相）" },
+      "found out": { pos: "phr.", zh: "查明了；發現了" },
+      "point out": { pos: "phr.", zh: "指出；點出" },
+      "figure out": { pos: "phr.", zh: "弄清楚；想出" },
+      "turn out": { pos: "phr.", zh: "結果是；原來是" },
+      "turned out": { pos: "phr.", zh: "結果竟然是" },
+      "break into": { pos: "phr.", zh: "強行闖入；破門而入" },
+      "broke into": { pos: "phr.", zh: "強行闖入了" },
+      "hand over": { pos: "phr.", zh: "交出；移交" },
+      "make sure": { pos: "phr.", zh: "確保；確認" },
+      "left behind": { pos: "phr.", zh: "遺留下；忘記帶走" },
+      "run away": { pos: "phr.", zh: "逃跑；逃離" },
+      "ran away": { pos: "phr.", zh: "逃跑了" },
+      "take place": { pos: "phr.", zh: "發生；舉行" },
+      "took place": { pos: "phr.", zh: "發生了" },
+      "set up": { pos: "phr.", zh: "設局陷害；建立；安排" }
+    };
+
     /* =========================================================================
        SECTION C: LONDON RAIN CANVAS & WEB AUDIO SYNTH
        ========================================================================= */
@@ -2252,6 +2414,7 @@
     /* =========================================================================
        SECTION E: STATE, PERSISTENCE (LOCAL + FIRESTORE) & EXACT TOKENIZER
        ========================================================================= */
+    // v6.0 電影沉浸版：維持既有 STORAGE_KEY 金鑰字串以確保舊版玩家本機存檔 100% 相容
     const STORAGE_KEY = "lexicon_221b_v4_5_save";
     const CEFR_ORDER = ["A1", "A2", "B1", "B2", "C1", "C2"];
     const SPIRAL_INTERVAL_DAYS = { 1: 1, 2: 3, 3: 7, 4: 14, 5: 30 };
@@ -2360,6 +2523,24 @@
         result.push(c);
       }
       return result;
+    }
+
+    function getSpadeProgressStats(world = null) {
+      const allCases = getAllCases();
+      const spadeSet = new Set(Array.isArray(AppState.spadeClues) ? AppState.spadeClues : []);
+      const totalAll = allCases.length;
+      const collectedAll = allCases.filter(c => spadeSet.has(c.id)).length;
+      const totalOrigin = BUILTIN_CASES.length;
+      const collectedOrigin = BUILTIN_CASES.filter(b => spadeSet.has(b.id)).length;
+
+      let totalWorld = totalAll;
+      let collectedWorld = collectedAll;
+      if (world && world.id) {
+        const worldCases = allCases.filter(c => getWorldIdByLevel(c.level) === world.id);
+        totalWorld = worldCases.length;
+        collectedWorld = worldCases.filter(c => spadeSet.has(c.id)).length;
+      }
+      return { totalAll, collectedAll, totalOrigin, collectedOrigin, totalWorld, collectedWorld };
     }
 
     function getWorldIdByLevel(level) {
@@ -2730,10 +2911,18 @@
       });
     }
 
-    function tokenizeSentence(text, vocabList, isDarkPaper = false) {
-      const targetWords = vocabList.map(v => v.word.toLowerCase());
-      const targetCls = isDarkPaper ? "word-target-dark" : "word-target-light";
-      return text.replace(/[A-Za-z]+/g, (raw) => {
+    let _cachedPhraseRegex = null;
+    function getPhraseMatchRegex() {
+      if (_cachedPhraseRegex) return _cachedPhraseRegex;
+      const phrases = Object.keys(PHRASE_DICT)
+        .sort((a, b) => b.length - a.length)
+        .map(p => p.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/\s+/g, "\\s+"));
+      _cachedPhraseRegex = phrases.length ? new RegExp(`\\b(?:${phrases.join("|")})\\b`, "gi") : null;
+      return _cachedPhraseRegex;
+    }
+
+    function tokenizePlainSegment(segment, targetWords, targetCls) {
+      return segment.replace(/[A-Za-z]+/g, (raw) => {
         const lower = raw.toLowerCase();
         const isTarget = isTargetWordMatch(lower, targetWords);
         if (isTarget) {
@@ -2743,14 +2932,64 @@
       });
     }
 
+    function tokenizeSentence(text, vocabList, isDarkPaper = false) {
+      if (!text) return "";
+      const safeVocab = Array.isArray(vocabList) ? vocabList : [];
+      const targetWords = safeVocab.map(v => v.word.toLowerCase());
+      const targetCls = isDarkPaper ? "word-target-dark" : "word-target-light";
+      const phraseRegex = getPhraseMatchRegex();
+      if (!phraseRegex) {
+        return tokenizePlainSegment(text, targetWords, targetCls);
+      }
+
+      let out = "";
+      let lastIndex = 0;
+      phraseRegex.lastIndex = 0;
+      let m;
+      while ((m = phraseRegex.exec(text)) !== null) {
+        if (m.index > lastIndex) {
+          out += tokenizePlainSegment(text.slice(lastIndex, m.index), targetWords, targetCls);
+        }
+        const matched = m[0];
+        const wordsInPhrase = matched.match(/[A-Za-z]+/g) || [];
+        const containsTarget = wordsInPhrase.some(w => isTargetWordMatch(w.toLowerCase(), targetWords));
+        if (containsTarget) {
+          out += tokenizePlainSegment(matched, targetWords, targetCls);
+        } else {
+          const normalizedKey = matched.replace(/\s+/g, " ").trim();
+          const safeLookup = normalizedKey.replace(/"/g, "&quot;");
+          out += `<span class="word-token tap-phrase" data-lookup-word="${safeLookup}" data-is-phrase="1" data-is-target="0">${matched}</span>`;
+        }
+        lastIndex = m.index + matched.length;
+      }
+      if (lastIndex < text.length) {
+        out += tokenizePlainSegment(text.slice(lastIndex), targetWords, targetCls);
+      }
+      return out;
+    }
+
+    let _activePopoverToken = null;
     function hideMagnifierPopover() {
+      if (_activePopoverToken) {
+        _activePopoverToken.classList.remove("active-token");
+        _activePopoverToken = null;
+      }
       document.getElementById("magnifier-popover").classList.add("hidden");
     }
 
-    function showMagnifierPopover(targetEl, rawWord, isTarget) {
+    function showMagnifierPopover(targetEl, rawWord, isTarget, isPhrase = false) {
       const pop = document.getElementById("magnifier-popover");
       const shell = document.getElementById("app-shell");
-      const lower = rawWord.toLowerCase();
+      const lower = (rawWord || "").replace(/\s+/g, " ").trim().toLowerCase();
+      const phraseFlag = isPhrase || (targetEl && targetEl.dataset && targetEl.dataset.isPhrase === "1");
+
+      if (_activePopoverToken && _activePopoverToken !== targetEl) {
+        _activePopoverToken.classList.remove("active-token");
+      }
+      if (targetEl) {
+        targetEl.classList.add("active-token");
+        _activePopoverToken = targetEl;
+      }
 
       document.getElementById("pop-word").textContent = rawWord;
       document.getElementById("btn-pop-speak").onclick = () => SpeechEngine.speak(rawWord);
@@ -2760,6 +2999,11 @@
         document.getElementById("pop-pos").textContent = "核心詞";
         document.getElementById("pop-zh").textContent = "⭐ 本案重點學習單字！點擊下方打開偵探筆記複習。";
         targetAction.classList.remove("hidden");
+      } else if (phraseFlag && PHRASE_DICT[lower]) {
+        targetAction.classList.add("hidden");
+        const entry = PHRASE_DICT[lower];
+        document.getElementById("pop-pos").textContent = "片語";
+        document.getElementById("pop-zh").textContent = entry.zh;
       } else {
         targetAction.classList.add("hidden");
         const dict = { ...MINI_DICT, ...(AppState.customDict || {}) };
@@ -2770,8 +3014,10 @@
           document.getElementById("pop-pos").textContent = entry.pos;
           document.getElementById("pop-zh").textContent = entry.zh;
         } else {
-          document.getElementById("pop-pos").textContent = "語境詞";
-          document.getElementById("pop-zh").textContent = "點擊右側喇叭可聆聽此單字的英／美發音。";
+          document.getElementById("pop-pos").textContent = phraseFlag ? "片語" : "語境詞";
+          document.getElementById("pop-zh").textContent = phraseFlag
+            ? "點擊右側喇叭可完整聆聽此片語的英／美發音。"
+            : "點擊右側喇叭可聆聽此單字的英／美發音。";
         }
       }
 
@@ -3595,10 +3841,15 @@
       const activeWorld = WORLD_MAPS.find(w => w.id === AppState.activeWorldId) || WORLD_MAPS[1];
       AppState.activeWorldId = activeWorld.id;
 
-      const totalBuiltIn = BUILTIN_CASES.length;
-      const builtInSpades = AppState.spadeClues.filter(id => BUILTIN_CASES.some(b => b.id === id)).length;
-      document.getElementById("spade-progress-text").textContent = `${builtInSpades} / ${totalBuiltIn} ▸`;
-      document.getElementById("spade-progress-bar").style.width = `${Math.min(100, Math.round((builtInSpades / totalBuiltIn) * 100))}%`;
+      const spadeStats = getSpadeProgressStats(activeWorld);
+      const spadePct = spadeStats.totalAll > 0 ? Math.min(100, Math.round((spadeStats.collectedAll / spadeStats.totalAll) * 100)) : 0;
+      document.getElementById("spade-progress-text").textContent = `全庫 ${spadeStats.collectedAll}/${spadeStats.totalAll} • 本區 ${spadeStats.collectedWorld}/${spadeStats.totalWorld} ▸`;
+      document.getElementById("spade-progress-bar").style.width = `${spadePct}%`;
+      const spadeWallBtn = document.getElementById("btn-open-spade-wall");
+      if (spadeWallBtn) {
+        spadeWallBtn.classList.toggle("ring-1", Boolean(justSolvedId));
+        spadeWallBtn.classList.toggle("ring-brass-400/70", Boolean(justSolvedId));
+      }
 
       document.getElementById("office-badge-strip").innerHTML = OFFICE_UPGRADES.map(u => {
         const on = AppState.upgrades[u.id];
@@ -3909,89 +4160,108 @@
       });
     }
 
-    function handleImportCaseJson() {
-      const raw = document.getElementById("input-case-json").value.trim();
-      if (!raw) { showToast("請先貼上案件 JSON", "danger"); return; }
-      try {
-        const parsed = JSON.parse(raw);
-        const cObj = parsed.caseData ? parsed.caseData : parsed;
-        if (!cObj.id || !cObj.level || !cObj.title || !Array.isArray(cObj.vocab) || cObj.vocab.length < 3 || !Array.isArray(cObj.timeline) || cObj.timeline.length < 3 || !Array.isArray(cObj.suspects) || cObj.suspects.length < 3 || !cObj.solution) {
-          showToast("JSON 格式缺少必要欄位（需含 vocab/timeline/suspects/solution）", "danger");
-          return;
-        }
-        cObj.level = cObj.level.toUpperCase();
-        if (!CEFR_META[cObj.level]) cObj.level = "B1";
-        if (!cObj.spadeClue) cObj.spadeClue = `特別檔案（${cObj.level}）：「你又破解了一宗黑桃組織的衍生案件。」`;
+    let spadeWallActiveTab = "origin";
 
-        AppState.customCases = (AppState.customCases || []).filter(x => x.id !== cObj.id);
-        AppState.customCases.push(cObj);
-        if (parsed.miniDictAdditions && typeof parsed.miniDictAdditions === "object") {
-          AppState.customDict = { ...(AppState.customDict || {}), ...parsed.miniDictAdditions };
+    function renderSpadeWallBody(tab = spadeWallActiveTab) {
+      spadeWallActiveTab = tab;
+      const body = document.getElementById("spade-wall-body");
+      const stats = getSpadeProgressStats();
+      const spadeSet = new Set(Array.isArray(AppState.spadeClues) ? AppState.spadeClues : []);
+      const allOriginCollected = BUILTIN_CASES.every(b => spadeSet.has(b.id));
+      const builtinIds = new Set(BUILTIN_CASES.map(b => b.id));
+      const districtCases = getAllCases().filter(c => !builtinIds.has(c.id));
+      const districtCollectedCount = districtCases.filter(c => spadeSet.has(c.id)).length;
+      const totalPct = stats.totalAll > 0 ? Math.min(100, Math.round((stats.collectedAll / stats.totalAll) * 100)) : 0;
+
+      let html = `
+        <div class="rounded-xl bg-noir-900/95 border border-brass-500/30 p-3">
+          <div class="flex items-center justify-between text-[11px]">
+            <span class="font-bold text-brass-300">全庫黑桃密令總進度</span>
+            <span class="font-mono font-bold text-parchment-50">${stats.collectedAll} / ${stats.totalAll} (${totalPct}%)</span>
+          </div>
+          <div class="w-full h-1.5 rounded-full bg-noir-950 mt-1.5 overflow-hidden">
+            <div class="h-full bg-gradient-to-r from-wax-600 via-wax-500 to-brass-400 transition-all duration-500" style="width:${totalPct}%"></div>
+          </div>
+          <div class="grid grid-cols-2 gap-1.5 mt-2.5">
+            <button type="button" data-spade-tab="origin" class="btn-spade-tab py-1.5 px-2 rounded-lg text-[11px] font-bold border transition ${
+              tab === "origin" ? "bg-brass-400 text-noir-950 border-brass-300" : "bg-noir-950/80 text-parchment-200/75 border-brass-500/25"
+            }">♠️ 起源主線 (${stats.collectedOrigin}/${stats.totalOrigin})</button>
+            <button type="button" data-spade-tab="districts" class="btn-spade-tab py-1.5 px-2 rounded-lg text-[11px] font-bold border transition ${
+              tab === "districts" ? "bg-brass-400 text-noir-950 border-brass-300" : "bg-noir-950/80 text-parchment-200/75 border-brass-500/25"
+            }">🗂️ 各世界街區 (${districtCollectedCount}/${districtCases.length})</button>
+          </div>
+        </div>`;
+
+      if (tab === "origin") {
+        if (allOriginCollected) {
+          html += `
+            <div class="parchment-card rounded-2xl p-4 border-2 border-wax-600 relative overflow-hidden animate-fade-up">
+              <div class="text-center">
+                <span class="inline-block px-2.5 py-0.5 rounded bg-wax-600 text-parchment-50 text-[10px] font-bold tracking-widest">HIDDEN FINALE UNLOCKED</span>
+                <h4 class="font-serif text-lg font-black text-noir-950 mt-1.5">《致貝克街偵探的挑戰書》</h4>
+              </div>
+              <p class="font-serif text-xs text-noir-900 leading-relaxed mt-2.5">
+                「親愛的 221B 偵探：從貝克街麵包店到白金漢宮拍賣會，你竟看穿了我佈下的六重語境陷阱。你已證明自己足以與倫敦最銳利的頭腦交鋒。下一季大霧降臨時，鐘樓十二響之際，我在泰晤士河畔等你。—— ♠️ 黑桃先生 (Mr. Spade)」
+              </p>
+            </div>`;
         }
-        AppState.cefrLevel = cObj.level;
-        AppState.activeWorldId = getWorldIdByLevel(cObj.level);
-        saveState();
-        SoundEngine.playClueChime();
-        document.getElementById("input-case-json").value = "";
-        document.getElementById("modal-importer").classList.add("hidden");
-        renderHUD(); renderCaseBoard();
-        showToast(`✅ 成功匯入 ${cObj.level} 案件「${cObj.title}」！`, "success");
-      } catch (e) {
-        showToast("JSON 語法解析失敗，請確認複製完整大括號 { ... }", "danger");
+        html += BUILTIN_CASES.map((c, idx) => {
+          const unlocked = spadeSet.has(c.id);
+          return `
+            <div class="rounded-xl p-3 border ${unlocked ? "bg-noir-900/95 border-brass-400/50" : "bg-noir-950/70 border-noir-700/60 opacity-60"}">
+              <div class="flex items-center justify-between text-[11px]">
+                <span class="font-bold ${unlocked ? "text-brass-300" : "text-parchment-200/50"}">♠️ 起源碎片 #${idx + 1} (${c.level})</span>
+                <span class="text-[10px] ${unlocked ? "text-emerald-400" : "text-parchment-200/40"}">${unlocked ? "已破譯 ✓" : "未解鎖"}</span>
+              </div>
+              <p class="text-xs mt-1 leading-relaxed ${unlocked ? "text-parchment-100 font-serif" : "text-parchment-200/45"}">
+                ${unlocked ? c.spadeClue : `破獲 ${c.level} 案件 ${c.title} 以解鎖此暗號碎片。`}
+              </p>
+            </div>`;
+        }).join("");
+      } else {
+        if (districtCases.length === 0) {
+          html += `
+            <div class="rounded-xl p-4 border border-brass-500/20 bg-noir-950/70 text-center text-xs text-parchment-200/65">
+              目前尚未載入外部街區檔案。
+            </div>`;
+        } else {
+          WORLD_MAPS.forEach((w, wIdx) => {
+            const wCases = districtCases.filter(c => getWorldIdByLevel(c.level) === w.id);
+            if (!wCases.length) return;
+            const wUnlocked = wCases.filter(c => spadeSet.has(c.id));
+            html += `
+              <div class="rounded-xl p-3 border border-brass-500/25 bg-noir-900/80 space-y-2">
+                <div class="flex items-center justify-between text-[11px]">
+                  <span class="font-bold text-brass-300">${w.icon} W${wIdx + 1} ${w.title} (${w.levels.join("-")})</span>
+                  <span class="font-mono text-[10px] text-emerald-300 font-bold">${wUnlocked.length} / ${wCases.length}</span>
+                </div>
+                ${wUnlocked.length > 0 ? wUnlocked.map(c => `
+                  <div class="rounded-lg p-2.5 border bg-noir-950/90 border-brass-500/30">
+                    <div class="flex items-center justify-between text-[10px]">
+                      <span class="font-bold text-brass-300 truncate">${c.title} (${c.level})</span>
+                      <span class="text-emerald-400 shrink-0">已破譯 ✓</span>
+                    </div>
+                    <p class="text-[11px] mt-1 leading-relaxed text-parchment-100/90 font-serif">${c.spadeClue || "已破譯此街區案件的黑桃密令碎片。"}</p>
+                  </div>`).join("") : `<p class="text-[11px] text-parchment-200/50">尚未破譯此世界的街區暗號，前往接案大廳破獲案件即可解鎖。</p>`}
+              </div>`;
+          });
+        }
       }
+
+      body.innerHTML = html;
+      body.querySelectorAll(".btn-spade-tab").forEach(btn => {
+        btn.addEventListener("click", () => {
+          SoundEngine.playPageTurn();
+          renderSpadeWallBody(btn.dataset.spadeTab);
+        });
+      });
     }
 
     function openSpadeWallModal() {
       SoundEngine.playPageTurn();
-      const body = document.getElementById("spade-wall-body");
-      const allCollected = BUILTIN_CASES.every(b => AppState.spadeClues.includes(b.id));
-
-      let html = BUILTIN_CASES.map((c, idx) => {
-        const unlocked = AppState.spadeClues.includes(c.id);
-        return `
-          <div class="rounded-xl p-3 border ${unlocked ? "bg-noir-900/95 border-brass-400/50" : "bg-noir-950/70 border-noir-700/60 opacity-60"}">
-            <div class="flex items-center justify-between text-[11px]">
-              <span class="font-bold ${unlocked ? "text-brass-300" : "text-parchment-200/50"}">♠️ 暗號碎片 #${idx + 1} (${c.level})</span>
-              <span class="text-[10px] ${unlocked ? "text-emerald-400" : "text-parchment-200/40"}">${unlocked ? "已破譯 ✓" : "未解鎖"}</span>
-            </div>
-            <p class="text-xs mt-1 leading-relaxed ${unlocked ? "text-parchment-100 font-serif" : "text-parchment-200/45"}">
-              ${unlocked ? c.spadeClue : `破獲 ${c.level} 案件 ${c.title} 以解鎖此暗號碎片。`}
-            </p>
-          </div>`;
-      }).join("");
-
-      if (allCollected) {
-        html = `
-          <div class="parchment-card rounded-2xl p-4 border-2 border-wax-600 relative overflow-hidden animate-fade-up">
-            <div class="text-center">
-              <span class="inline-block px-2.5 py-0.5 rounded bg-wax-600 text-parchment-50 text-[10px] font-bold tracking-widest">HIDDEN FINALE UNLOCKED</span>
-              <h4 class="font-serif text-lg font-black text-noir-950 mt-1.5">《致貝克街偵探的挑戰書》</h4>
-            </div>
-            <p class="font-serif text-xs text-noir-900 leading-relaxed mt-2.5">
-              「親愛的 221B 偵探：從貝克街麵包店到白金漢宮拍賣會，你竟看穿了我佈下的六重語境陷阱。你已證明自己足以與倫敦最銳利的頭腦交鋒。下一季大霧降臨時，鐘樓十二響之際，我在泰晤士河畔等你。—— ♠️ 黑桃先生 (Mr. Spade)」
-            </p>
-          </div>` + html;
-      }
-
-      const externalCollected = (EXTERNAL_CASES || []).filter(c => AppState.spadeClues.includes(c.id) && c.spadeClue);
-      if (externalCollected.length > 0) {
-        html += `
-          <div class="pt-2 mt-2 border-t border-brass-500/25">
-            <div class="text-[11px] font-bold text-brass-300 mb-2">🗂️ 街區擴充檔案碎片（已收集 ${externalCollected.length} 份）</div>
-            <div class="space-y-2">
-              ${externalCollected.map(c => `
-                <div class="rounded-xl p-2.5 border bg-noir-900/90 border-brass-500/30">
-                  <div class="flex items-center justify-between text-[10px]">
-                    <span class="font-bold text-brass-300 truncate">${c.title} (${c.level})</span>
-                    <span class="text-emerald-400 shrink-0">已破譯 ✓</span>
-                  </div>
-                  <p class="text-[11px] mt-1 leading-relaxed text-parchment-100/90 font-serif">${c.spadeClue}</p>
-                </div>`).join("")}
-            </div>
-          </div>`;
-      }
-
-      body.innerHTML = html;
+      const builtinIds = new Set(BUILTIN_CASES.map(b => b.id));
+      const hasExternalSolved = AppState.spadeClues.some(id => !builtinIds.has(id));
+      renderSpadeWallBody(hasExternalSolved ? "districts" : "origin");
       document.getElementById("modal-spade-wall").classList.remove("hidden");
     }
 
@@ -4036,7 +4306,8 @@
         pressedSuspects: [false, false, false],
         magnifierUsed: false, magnifierTargetIdx: -1,
         selectedSuspectIdx: -1, selectedEventId: null,
-        notebookUsed: false, notebookPenalty: 0
+        notebookUsed: false, notebookPenalty: 0,
+        inspectedHotspots: {}, activeHotspotId: null, sceneImageFailed: false
       };
       enterAct1();
       if (isHardMode) {
@@ -4252,8 +4523,135 @@
       document.getElementById("screen-act2").classList.remove("hidden");
       syncAllPatienceHUD();
       document.getElementById("act2-feedback").classList.add("hidden");
+      renderAct2Scene();
       renderAct2Board();
       if (activeCase.watchLockedFirst) showToast("⏳ 蘇格蘭場懷錶生效：已自動鎖定 ① 最早事件！", "success");
+    }
+
+    /* ---------- [TICKET-903] Optional Act 2 Scene Image & Hotspots (External URL only, zero Base64) ---------- */
+    function renderAct2Scene() {
+      const s = activeCase;
+      const wrap = document.getElementById("act2-scene-wrap");
+      const img = document.getElementById("act2-scene-img");
+      const layer = document.getElementById("act2-hotspots-layer");
+      const clueBox = document.getElementById("act2-hotspot-clue");
+      if (!wrap || !img || !layer || !clueBox) return;
+
+      const rawUrl = s && s.data && typeof s.data.sceneImageUrl === "string" ? s.data.sceneImageUrl.trim() : "";
+      const isValidExternalUrl = Boolean(rawUrl) && !/^data:/i.test(rawUrl);
+
+      if (!isValidExternalUrl || s.sceneImageFailed) {
+        wrap.classList.add("hidden");
+        clueBox.classList.add("hidden");
+        layer.innerHTML = "";
+        img.onload = null;
+        img.onerror = null;
+        img.removeAttribute("src");
+        return;
+      }
+
+      wrap.classList.remove("hidden");
+      img.onerror = () => {
+        if (!activeCase || activeCase !== s) return;
+        s.sceneImageFailed = true;
+        wrap.classList.add("hidden");
+        clueBox.classList.add("hidden");
+        layer.innerHTML = "";
+      };
+      img.onload = () => {
+        if (!activeCase || activeCase !== s || s.sceneImageFailed) return;
+        wrap.classList.remove("hidden");
+        renderAct2Hotspots();
+      };
+      if (img.getAttribute("src") !== rawUrl) {
+        img.setAttribute("src", rawUrl);
+      }
+      renderAct2Hotspots();
+    }
+
+    function renderAct2Hotspots() {
+      const s = activeCase;
+      const layer = document.getElementById("act2-hotspots-layer");
+      const progEl = document.getElementById("act2-hotspot-progress");
+      if (!s || !layer || !progEl) return;
+
+      const hotspots = Array.isArray(s.data.hotspots) ? s.data.hotspots : [];
+      if (!hotspots.length) {
+        layer.innerHTML = "";
+        progEl.textContent = "";
+        renderAct2HotspotClue();
+        return;
+      }
+
+      const inspectedCount = hotspots.filter(h => s.inspectedHotspots[h.id]).length;
+      progEl.textContent = `已搜查 ${inspectedCount} / ${hotspots.length}`;
+
+      layer.innerHTML = hotspots.map((hs, idx) => {
+        const hsId = String(hs.id != null ? hs.id : `hs-${idx}`);
+        const inspected = Boolean(s.inspectedHotspots[hsId]);
+        const clampedX = Math.max(6, Math.min(94, Number(hs.x) || 50));
+        const clampedY = Math.max(10, Math.min(90, Number(hs.y) || 50));
+        const safeLabel = String(hs.label || `線索 ${idx + 1}`).replace(/"/g, "&quot;");
+        return `<button type="button" data-hs-id="${hsId}" class="hotspot-dot ${inspected ? "inspected" : ""}" style="left:${clampedX}%; top:${clampedY}%;" title="${safeLabel}" aria-label="搜查 ${safeLabel}">${inspected ? "✓" : "?"}</button>`;
+      }).join("");
+
+      layer.querySelectorAll(".hotspot-dot").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const hsId = btn.dataset.hsId;
+          const hs = hotspots.find((h, idx) => String(h.id != null ? h.id : `hs-${idx}`) === hsId);
+          if (!hs) return;
+          const isNew = !s.inspectedHotspots[hsId];
+          s.inspectedHotspots[hsId] = true;
+          s.activeHotspotId = hsId;
+          hideMagnifierPopover();
+          if (isNew) {
+            SoundEngine.playClueChime();
+            showToast(`🔍 已搜查現場線索：${hs.label || "現場物證"}`, "success");
+          } else {
+            SoundEngine.playPageTurn();
+          }
+          renderAct2Hotspots();
+          renderAct2HotspotClue();
+        });
+      });
+
+      renderAct2HotspotClue();
+    }
+
+    function renderAct2HotspotClue() {
+      const s = activeCase;
+      const clueBox = document.getElementById("act2-hotspot-clue");
+      if (!s || !clueBox) return;
+      const hotspots = Array.isArray(s.data.hotspots) ? s.data.hotspots : [];
+      const hs = hotspots.find((h, idx) => String(h.id != null ? h.id : `hs-${idx}`) === s.activeHotspotId);
+      if (!hs) {
+        clueBox.classList.add("hidden");
+        clueBox.innerHTML = "";
+        return;
+      }
+
+      const enHtml = hs.clueEn ? tokenizeSentence(hs.clueEn, s.data.vocab, false) : "";
+      const zhHtml = hs.clueZh ? `<p class="text-[11px] text-parchment-200/75 leading-relaxed">${hs.clueZh}</p>` : "";
+      clueBox.innerHTML = `
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-[11px] font-bold text-emerald-300">✓ ${hs.label || "現場線索"}</span>
+          <div class="flex items-center gap-1.5">
+            ${hs.clueEn ? `<button id="btn-hs-speak" type="button" class="px-1.5 py-0.5 rounded bg-noir-900 border border-brass-500/40 text-[10px] text-brass-300 active:scale-95">🔊 朗讀</button>` : ""}
+            <button id="btn-hs-close" type="button" class="px-1.5 py-0.5 rounded bg-noir-900 border border-brass-500/30 text-[10px] text-parchment-200/70 active:scale-95">✕</button>
+          </div>
+        </div>
+        ${enHtml ? `<p class="text-xs text-parchment-100 leading-relaxed font-serif">${enHtml}</p>` : ""}
+        ${zhHtml}
+      `;
+      clueBox.classList.remove("hidden");
+
+      const speakBtn = document.getElementById("btn-hs-speak");
+      if (speakBtn) speakBtn.addEventListener("click", () => SpeechEngine.speak(hs.clueEn));
+      const closeBtn = document.getElementById("btn-hs-close");
+      if (closeBtn) closeBtn.addEventListener("click", () => {
+        s.activeHotspotId = null;
+        clueBox.classList.add("hidden");
+      });
     }
 
     function renderAct2Board() {
@@ -4785,7 +5183,7 @@
       document.getElementById("screen-dossier").classList.remove("hidden");
       renderHUD(true);
 
-      const builtInSpades = AppState.spadeClues.filter(id => BUILTIN_CASES.some(b => b.id === id)).length;
+      const dossierSpadeStats = getSpadeProgressStats();
       document.getElementById("dossier-tag").textContent = s.isColdRetrial ? "COLD CASE SOLVED • 2× £" : `CASE CLOSED • ${s.data.level}`;
       const crownBadge = document.getElementById("dossier-crown-badge");
       if (crownBadge) crownBadge.classList.toggle("hidden", !isPerfectCrown);
@@ -4796,7 +5194,7 @@
       document.getElementById("dossier-confession-en").textContent = `“${s.data.solution.confessionEn}”`;
       document.getElementById("dossier-confession-zh").textContent = s.data.solution.confessionZh;
       document.getElementById("dossier-spade-clue").textContent = s.data.spadeClue;
-      document.getElementById("dossier-spade-count").textContent = `${builtInSpades} / ${BUILTIN_CASES.length}`;
+      document.getElementById("dossier-spade-count").textContent = `${dossierSpadeStats.collectedAll} / ${dossierSpadeStats.totalAll}（起源 ${dossierSpadeStats.collectedOrigin}/${dossierSpadeStats.totalOrigin}）`;
       document.getElementById("dossier-logic-recap").textContent = s.data.solution.explanationZh;
 
       const notes = [];
@@ -5111,7 +5509,7 @@
         const pop = document.getElementById("magnifier-popover");
         if (token) {
           e.stopPropagation();
-          showMagnifierPopover(token, token.dataset.lookupWord, token.dataset.isTarget === "1");
+          showMagnifierPopover(token, token.dataset.lookupWord, token.dataset.isTarget === "1", token.dataset.isPhrase === "1");
           return;
         }
         if (!pop.contains(e.target)) hideMagnifierPopover();
@@ -5260,20 +5658,14 @@
         document.getElementById("modal-tea-review").classList.add("hidden");
       });
 
-      // Spade Wall & AI Importer
+      // Spade Wall
       document.getElementById("btn-open-spade-wall").addEventListener("click", openSpadeWallModal);
       document.getElementById("btn-close-spade-wall").addEventListener("click", () => document.getElementById("modal-spade-wall").classList.add("hidden"));
-      document.getElementById("btn-close-importer").addEventListener("click", () => document.getElementById("modal-importer").classList.add("hidden"));
-      document.getElementById("btn-submit-case-json").addEventListener("click", handleImportCaseJson);
-      document.getElementById("btn-clear-custom-cases").addEventListener("click", () => {
-        AppState.customCases = []; saveState(); renderCaseBoard();
-        showToast("已清除自訂匯入案件", "gold");
-      });
 
       // Profile
       document.getElementById("btn-profile-modal").addEventListener("click", () => {
         SoundEngine.playTypewriter();
-        const builtInSpades = AppState.spadeClues.filter(id => BUILTIN_CASES.some(b => b.id === id)).length;
+        const profSpadeStats = getSpadeProgressStats();
         document.getElementById("prof-name").textContent = AppState.user?.name || "訪客";
         const profModeEl = document.getElementById("prof-mode");
         if (AppState.user?.mode === "google-cloud") {
@@ -5290,7 +5682,7 @@
         }
         const profWorld = WORLD_MAPS.find(w => w.id === AppState.activeWorldId) || WORLD_MAPS.find(w => w.id === getWorldIdByLevel(AppState.cefrLevel)) || WORLD_MAPS[0];
         document.getElementById("prof-cefr").textContent = `${getWorldLevelLabel(profWorld)} (${profWorld.title})`;
-        document.getElementById("prof-spades").textContent = `${builtInSpades} / ${BUILTIN_CASES.length}`;
+        document.getElementById("prof-spades").textContent = `${profSpadeStats.collectedAll} / ${profSpadeStats.totalAll}（起源 ${profSpadeStats.collectedOrigin}/${profSpadeStats.totalOrigin}）`;
         document.getElementById("prof-cases").textContent = `${AppState.solvedCaseIds.length} 宗`;
         const isGoogleAccount = Boolean(AppState.user && AppState.user.uid);
         const showProfileGoogleBtn = !isGoogleAccount || Boolean(AppState.user?.sessionExpired);
